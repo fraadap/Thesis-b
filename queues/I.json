@@ -1981,6 +1981,186 @@
  },
  {
   "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 0,
+  "seed": 3407,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f0__s3407__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 0,
+  "seed": 1,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f0__s1__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 0,
+  "seed": 2,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f0__s2__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 1,
+  "seed": 3407,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f1__s3407__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 1,
+  "seed": 1,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f1__s1__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 1,
+  "seed": 2,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f1__s2__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 2,
+  "seed": 3407,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f2__s3407__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 2,
+  "seed": 1,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f2__s1__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
+  "config": "cbramod_ft_official",
+  "protocol": "split_fm_lco",
+  "fold": 2,
+  "seed": 2,
+  "task": "sr_argmax8",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "cbramod_ft_official__split_fm_lco__f2__s2__sr_argmax8__base"
+ },
+ {
+  "kind": "train",
   "config": "reve_base",
   "protocol": "split_fm",
   "fold": 0,
@@ -1994,9 +2174,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s0__sr_val_bin__base"
@@ -2016,9 +2194,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s1__sr_val_bin__base"
@@ -2038,9 +2214,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s2__sr_val_bin__base"
@@ -2060,9 +2234,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s0__sr_val_bin__base"
@@ -2082,9 +2254,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s1__sr_val_bin__base"
@@ -2104,9 +2274,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s2__sr_val_bin__base"
@@ -2126,9 +2294,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s0__sr_val_bin__base"
@@ -2148,9 +2314,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s1__sr_val_bin__base"
@@ -2170,9 +2334,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s2__sr_val_bin__base"
@@ -2192,9 +2354,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s0__sr_val_bin__base"
@@ -2214,9 +2374,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s1__sr_val_bin__base"
@@ -2236,9 +2394,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s2__sr_val_bin__base"
@@ -2258,9 +2414,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s0__sr_val_bin__perm0"
@@ -2280,9 +2434,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s0__sr_val_bin__perm0"
@@ -2302,9 +2454,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s0__sr_val_bin__perm0"
@@ -2324,9 +2474,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s0__sr_aro_bin__base"
@@ -2346,9 +2494,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s1__sr_aro_bin__base"
@@ -2368,9 +2514,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 45,
   "job_id": "reve_base__split_fm__f0__s2__sr_aro_bin__base"
@@ -2390,9 +2534,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s0__sr_aro_bin__base"
@@ -2412,9 +2554,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s1__sr_aro_bin__base"
@@ -2434,9 +2574,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s2__sr_aro_bin__base"
@@ -2456,9 +2594,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s0__sr_aro_bin__base"
@@ -2478,9 +2614,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s1__sr_aro_bin__base"
@@ -2500,9 +2634,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s2__sr_aro_bin__base"
@@ -2522,9 +2654,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s0__sr_aro_bin__base"
@@ -2544,9 +2674,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s1__sr_aro_bin__base"
@@ -2566,9 +2694,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s2__sr_aro_bin__base"
@@ -2588,9 +2714,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f0__s0__sr_aro_bin__perm0"
@@ -2610,9 +2734,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f1__s0__sr_aro_bin__perm0"
@@ -2632,9 +2754,7 @@
   "shard": 0,
   "probe": false,
   "n_perm": 0,
-  "overrides": {
-   "needs_gate_r": true
-  },
+  "overrides": {},
   "depends_on": [],
   "est_min": 35,
   "job_id": "reve_base__split_fm_lco__f2__s0__sr_aro_bin__perm0"

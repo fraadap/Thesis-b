@@ -634,8 +634,8 @@ def queue_H() -> list[Job]:
 
 def queue_I() -> list[Job]:
     """Notebook I (CBraMod, ricetta ufficiale: la configurazione finale non è ancora decisa) sui target da
-    self-report, in ordine di priorità: valenza, arousal, 10 fold, da zero (opz.), REVE (opz., solo con il Gate R
-    passato; i job si saltano altrimenti)."""
+    self-report, in ordine di priorità: valenza, arousal, 10 fold, da zero (opz.), emozione votata (8 classi),
+    REVE (esplorativo: il Gate R non è passato, scostamento dichiarato)."""
     C = "cbramod_ft_official"
     J = []
     for t in SR_PRIMARY:
@@ -644,7 +644,11 @@ def queue_I() -> list[Job]:
     for t in SR_PRIMARY:
         J += train_jobs(C, ["lnso10_lco"], [3407], task=t)
     J += train_jobs("cbramod_scratch_ft_warmup", ["split_fm_lco"], CBRAMOD_SEEDS3, task="sr_val_bin")
-    gate = {"needs_gate_r": True}
+    # 2026-11-29: emozione votata dal soggetto (item discreto più alto, 8 classi), come DE e TSception in H
+    J += train_jobs(C, ["split_fm_lco"], CBRAMOD_SEEDS3, task="sr_argmax8")
+    # REVE: dal 2026-11-29 esplorativo anche con il Gate R non passato (decisione dell'utente, scostamento
+    # dichiarato; ricetta scelta in validation nel notebook G, registrata nel codice)
+    gate = {}
     E = {"split_fm": 45, "split_fm_lco": 35}
     for t in SR_PRIMARY:
         J += [Job("train", "reve_base", p, f, s, t, overrides=dict(gate), est_min=E[p])

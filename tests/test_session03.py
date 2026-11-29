@@ -186,8 +186,8 @@ def test_queues_session03():
     # priorità: i job della terza famiglia (DE + z-score, lnso10_lco) all'inizio della coda H
     first = H[:60]
     assert all(j.config == "de_asym_lr_zsub" and j.protocol == "lnso10_lco" and j.n_perm == 50 for j in first)
-    assert all(j.overrides.get("needs_gate_r") for j in I if j.config == "reve_base")
-    assert all(not j.overrides.get("needs_gate_r") for j in I if j.config != "reve_base")
+    assert not any(j.overrides.get("needs_gate_r") for j in I)          # REVE esplorativo dal 2026-11-29
+    assert sum(1 for j in I if j.task == "sr_argmax8" and j.config == "cbramod_ft_official") == 9
 
 
 def test_faced_mat_layout_after_remark_singular():
