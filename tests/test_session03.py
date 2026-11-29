@@ -188,6 +188,7 @@ def test_queues_session03():
     assert all(j.config == "de_asym_lr_zsub" and j.protocol == "lnso10_lco" and j.n_perm == 50 for j in first)
     assert not any(j.overrides.get("needs_gate_r") for j in I)          # REVE esplorativo dal 2026-11-29
     assert sum(1 for j in I if j.task == "sr_argmax8" and j.config == "cbramod_ft_official") == 9
+    assert sum(1 for j in I if j.task == "sr_argmax8" and j.config == "reve_base") == 9
 
 
 def test_faced_mat_layout_after_remark_singular():

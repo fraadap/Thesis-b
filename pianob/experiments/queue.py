@@ -655,6 +655,9 @@ def queue_I() -> list[Job]:
               for p in ("split_fm", "split_fm_lco") for f in _folds(p) for s in SEEDS3]
         J += [Job("train", "reve_base", "split_fm_lco", f, 0, t, perm=0, overrides=dict(gate), est_min=35)
               for f in _folds("split_fm_lco")]
+    # emozione votata dal soggetto anche per REVE (2026-11-29), in fondo alla coda
+    J += [Job("train", "reve_base", "split_fm_lco", f, s, "sr_argmax8", est_min=E["split_fm_lco"])
+          for f in _folds("split_fm_lco") for s in SEEDS3]
     return J
 
 
