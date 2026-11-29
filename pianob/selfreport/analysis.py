@@ -98,7 +98,7 @@ def merge_folds(recs: list[dict], key: str = "p") -> dict:
                 out["seen_single"] = df.drop_duplicates(["subject", "clip"])[["subject", "clip", "v"]]
     if "all" in out:      # T_k dentro le clip condivise (stessa definizione della scomposizione)
         for k, clips in heldout_sets().items():
-            out[f"tk{k}"] = out["all"][out["all"].clip.isin(clips)]
+            out[f"tk{k}"] = out["all"][out["all"]["clip"].isin(clips)]
     return out
 
 

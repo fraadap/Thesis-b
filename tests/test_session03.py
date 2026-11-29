@@ -135,6 +135,11 @@ def test_fold_union_unseen_exactly_once():
              "p": np.array([float(f)])} for f in range(2)]
     m = SA.merge_folds(seen)
     assert m["seen"].v.iloc[0] == 0.5 and len(m["seen_single"]) == 1
+    # clip condivise (split_fm): condizione "all" e sottoinsiemi T_k (notebook H e I, 2026-11-29)
+    allr = [{"fold": 0, "subject": np.zeros(28, int), "clip": np.arange(28), "cond": np.array(["all"] * 28),
+             "p": np.linspace(0, 1, 28)}]
+    m = SA.merge_folds(allr)
+    assert sum(len(m[f"tk{k}"]) for k in range(3)) == 28
 
 
 def test_no_leakage_in_residual_targets(votes):
