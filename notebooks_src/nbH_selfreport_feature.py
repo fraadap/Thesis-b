@@ -36,7 +36,8 @@ print(STAGE1)
 # %%
 # H2: rianalisi delle predizioni a 9 classi delle sessioni precedenti (input in sola lettura + stato)
 SOURCES = [p for p in kaggle_env.input_roots()] + [kaggle_env.state_dir()]
-if not (OUT / "reanalysis_h2.json").exists():
+_h2 = OUT / "reanalysis_h2.json"     # rifatta anche se una sessione precedente l'ha salvata vuota (input mancanti)
+if not _h2.exists() or not __import__("json").loads(_h2.read_text()).get("metrics"):
     H2 = SA.reanalyze_emo9(SOURCES, VOTES, n_boot=200 if SYNTHETIC else 2000, n_perm=200 if SYNTHETIC else 5000)
     (OUT / "reanalysis_h2.json").write_text(__import__("json").dumps(H2, indent=1, default=float))
     print("\n".join(SA.session03_markdown([], H2)))
