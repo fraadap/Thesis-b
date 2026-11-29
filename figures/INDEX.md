@@ -8,7 +8,7 @@ File: `fig01_seen_vs_new_clips.pdf`, `fig01_seen_vs_new_clips.png`
 
 Per ogni modello: BA sulle clip viste in training (pieno) e sulle clip nuove (vuoto) nel leave-clip-out; a sinistra split FM (23 soggetti di test), a destra 10 fold sui 123 soggetti. Mostra il rovesciamento della classifica: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.
 
-Numeri principali: `{"REVE (split_fm_lco)": {"seen": 0.455, "new": 0.132}, "CBraMod (split_fm_lco)": {"seen": 0.588, "new": 0.111}, "EEGNet + EA (split_fm_lco)": {"seen": 0.513, "new": 0.115}, "TSception + EA (split_fm_lco)": {"seen": 0.247, "new": 0.13}, "DE + z-score (split_fm_lco)": {"seen": 0.27, "new": 0.145}, "CBraMod (LoRA) (lnso10_lco)": {"seen": 0.696, "new": 0.124}, "TSception + EA (lnso10_lco)": {"seen": 0.281, "new": 0.145}, "DE + z-score (lnso10_lco)": {"seen": 0.323, "new": 0.166}}`
+Numeri principali: `{"REVE (split_fm_lco)": {"seen": 0.454, "new": 0.13}, "CBraMod (split_fm_lco)": {"seen": 0.588, "new": 0.111}, "EEGNet + EA (split_fm_lco)": {"seen": 0.513, "new": 0.115}, "TSception + EA (split_fm_lco)": {"seen": 0.247, "new": 0.13}, "DE + z-score (split_fm_lco)": {"seen": 0.27, "new": 0.145}, "CBraMod (LoRA) (lnso10_lco)": {"seen": 0.696, "new": 0.124}, "TSception + EA (lnso10_lco)": {"seen": 0.281, "new": 0.145}, "DE + z-score (lnso10_lco)": {"seen": 0.323, "new": 0.166}}`
 
 ## F2 — Accuratezza con clip condivise contro accuratezza su clip nuove
 
@@ -16,7 +16,7 @@ File: `fig02_shared_vs_new_clip_accuracy.pdf`, `fig02_shared_vs_new_clip_accurac
 
 Un punto per modello (23 soggetti di test): asse x BA su split FM (clip condivise), asse y BA sulle clip nuove del leave-clip-out; colori per famiglia di modelli. La correlazione tra le due misure riassume il rovesciamento.
 
-Numeri principali: `{"r": -0.633, "DE": {"shared": 0.185, "new": 0.12}, "DE + z-score": {"shared": 0.232, "new": 0.145}, "TSception + EA": {"shared": 0.212, "new": 0.13}, "TSception + EA (10 s)": {"shared": 0.214, "new": 0.143}, "EEGNet": {"shared": 0.257, "new": 0.118}, "EEGNet + EA": {"shared": 0.455, "new": 0.115}, "CBraMod": {"shared": 0.558, "new": 0.111}, "CBraMod (LoRA)": {"shared": 0.557, "new": 0.112}, "REVE": {"shared": 0.423, "new": 0.132}}`
+Numeri principali: `{"r": -0.654, "DE": {"shared": 0.185, "new": 0.12}, "DE + z-score": {"shared": 0.232, "new": 0.145}, "TSception + EA": {"shared": 0.212, "new": 0.13}, "TSception + EA (10 s)": {"shared": 0.214, "new": 0.143}, "EEGNet": {"shared": 0.257, "new": 0.118}, "EEGNet + EA": {"shared": 0.455, "new": 0.115}, "CBraMod": {"shared": 0.558, "new": 0.111}, "CBraMod (LoRA)": {"shared": 0.557, "new": 0.112}, "REVE": {"shared": 0.418, "new": 0.13}}`
 
 ## F3 — Di cosa è fatta l'accuratezza sopra il caso
 
@@ -24,7 +24,7 @@ File: `fig03_accuracy_decomposition.pdf`, `fig03_accuracy_decomposition.png`
 
 Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate.
 
-Numeri principali: `{"DE + z-score": {"memorization": 13.0, "emotion_gain_seen": 2.9, "new_clips_above_chance": 3.4}, "TSception + EA": {"memorization": 14.2, "emotion_gain_seen": -0.6, "new_clips_above_chance": 1.8}, "TSception + EA (10 s)": {"memorization": 12.0, "emotion_gain_seen": 0.2, "new_clips_above_chance": 3.2}, "EEGNet + EA": {"memorization": 38.0, "emotion_gain_seen": 2.2, "new_clips_above_chance": 0.4}, "CBraMod (LoRA)": {"memorization": 44.5, "emotion_gain_seen": 0.3, "new_clips_above_chance": 0.1}, "REVE": {"memorization": 33.1, "emotion_gain_seen": 1.4, "new_clips_above_chance": 2.1}}`
+Numeri principali: `{"DE + z-score": {"memorization": 13.0, "emotion_gain_seen": 2.9, "new_clips_above_chance": 3.4}, "TSception + EA": {"memorization": 14.2, "emotion_gain_seen": -0.6, "new_clips_above_chance": 1.8}, "TSception + EA (10 s)": {"memorization": 12.0, "emotion_gain_seen": 0.2, "new_clips_above_chance": 3.2}, "EEGNet + EA": {"memorization": 38.0, "emotion_gain_seen": 2.2, "new_clips_above_chance": 0.4}, "CBraMod (LoRA)": {"memorization": 44.5, "emotion_gain_seen": 0.3, "new_clips_above_chance": 0.1}}`
 
 ## F4 — L'impronta lenta: curva del passa-alto e bande
 
@@ -48,7 +48,7 @@ File: `fig06_hypotheses_forest_plot.pdf`, `fig06_hypotheses_forest_plot.png`
 
 Effetto di ogni ipotesi pre-registrata in punti di BA con IC al 95%; pieno = significativo dopo Holm. Prima famiglia in blu (H1-H4), seconda in arancione (S1-S4).
 
-Numeri principali: `{"S3_reve_nonviste_vs_caso": {"diff_points": 2.08, "ci95": [1.03, 3.21], "p_holm": 0.004692369811314357}, "S2_cbramod_dueFasi_nonviste_vs_caso": {"diff_points": 0.39, "ci95": [-0.47, 1.29], "p_holm": 0.18476745499062686}, "S1_pretraining_nonviste": {"diff_points": -1.2, "ci95": [-2.36, -0.01], "p_holm": 0.13007259368896484}, "H4_emg_vs_controllo": {"diff_points": 1.99, "ci95": [0.67, 3.23], "p_holm": 0.022356033325195312}, "H3_delta_stim_size_corr": {"diff_points": 2.23, "ci95": [0.81, 3.72], "p_holm": 0.022356033325195312}, "H2_allineamento": {"diff_points": 8.42, "ci95": [6.45, 10.46], "p_holm": 1.9073486328125e-06}, "H1_pretraining": {"diff_points": 0.81, "ci95": [-0.61, 2.21], "p_holm": 0.21228693977949908}}`
+Numeri principali: `{"S3_reve_nonviste_vs_caso": {"diff_points": 1.85, "ci95": [0.48, 3.25], "p_holm": 0.09077739715576172}, "S2_cbramod_dueFasi_nonviste_vs_caso": {"diff_points": 0.39, "ci95": [-0.47, 1.29], "p_holm": 0.18476745499062686}, "S1_pretraining_nonviste": {"diff_points": -1.2, "ci95": [-2.36, -0.01], "p_holm": 0.13007259368896484}, "H4_emg_vs_controllo": {"diff_points": 1.99, "ci95": [0.67, 3.23], "p_holm": 0.022356033325195312}, "H3_delta_stim_size_corr": {"diff_points": 2.23, "ci95": [0.81, 3.72], "p_holm": 0.022356033325195312}, "H2_allineamento": {"diff_points": 8.42, "ci95": [6.45, 10.46], "p_holm": 1.9073486328125e-06}, "H1_pretraining": {"diff_points": 0.81, "ci95": [-0.61, 2.21], "p_holm": 0.21228693977949908}}`
 
 ## F7 — Pretraining: interazione clip viste x clip nuove
 
@@ -134,9 +134,9 @@ Numeri principali: `{"seen_mean_pct": 23.6, "new_mean_pct": 14.4, "by_window_pct
 
 File: `fig11_heatmap_clip_window_reve_base.pdf`, `fig11_heatmap_clip_window_reve_base.png`
 
-Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.
+Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 6 job). Bianco = caso.
 
-Numeri principali: `{"seen_mean_pct": 44.8, "new_mean_pct": 12.9, "by_window_pct": {"seen": [45.1, 44.7, 44.5], "new": [11.7, 13.0, 13.9]}, "best_new_clips": ["Disgust 3", "Disgust 1", "Sadness 1"]}`
+Numeri principali: `{"seen_mean_pct": 45.3, "new_mean_pct": 12.6, "by_window_pct": {"seen": [45.1, 45.3, 45.6], "new": [11.3, 13.1, 13.3]}, "best_new_clips": ["Disgust 3", "Disgust 1", "Sadness 1"]}`
 
 ## CM — Matrici di confusione, DE + z-score
 
@@ -184,4 +184,4 @@ File: `fig_confusion_reve_base.pdf`, `fig_confusion_reve_base.png`
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
-Numeri principali: `{"seen": {"diag_mean_pct": 45.6, "per_class_recall_pct": {"Anger": 43.7, "Disgust": 50.7, "Fear": 50.8, "Sadness": 38.5, "Neutral": 33.2, "Amusement": 55.2, "Inspiration": 47.3, "Joy": 45.7, "Tenderness": 45.3}}, "unseen": {"diag_mean_pct": 13.1, "per_class_recall_pct": {"Anger": 9.2, "Disgust": 22.4, "Fear": 9.7, "Sadness": 15.3, "Neutral": 15.9, "Amusement": 21.7, "Inspiration": 7.2, "Joy": 8.2, "Tenderness": 8.1}}}`
+Numeri principali: `{"seen": {"diag_mean_pct": 45.6, "per_class_recall_pct": {"Anger": 39.3, "Disgust": 46.9, "Fear": 57.7, "Sadness": 35.3, "Neutral": 32.6, "Amusement": 55.7, "Inspiration": 46.0, "Joy": 48.6, "Tenderness": 48.7}}, "unseen": {"diag_mean_pct": 12.8, "per_class_recall_pct": {"Anger": 7.2, "Disgust": 22.0, "Fear": 10.1, "Sadness": 15.0, "Neutral": 13.8, "Amusement": 16.2, "Inspiration": 7.2, "Joy": 12.6, "Tenderness": 10.9}}}`
