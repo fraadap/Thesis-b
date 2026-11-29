@@ -23,9 +23,12 @@ Dataset dei dati e ricostruire lo zip del codice.
 In esecuzione (codice `8b3cd8e`):
 1. notebook F: ✅ completato il 2026-11-28 (63/63, nessun errore). Riselezione su 3 seed: vince il trial 21
    (validation 0.559 di media; il trial 27 collassa sul seed 1). **Regola A.4: F_bis NON si lancia**;
-2. notebook G, quarta sessione: collegare l'output della terza (`results_nbG_reve_1`). Diagnosi chiusa: vince il
-   dropout dello YAML in validation, ma il Gate R2 resta fuori intervallo (0.418): si prosegue dichiarando lo
-   scostamento. Restano 103 job su 126 (circa 90 ore di GPU, 4 sessioni o più); vedi la proposta di taglio;
+2. coda REVE divisa in due notebook paralleli (2026-11-29), circa 45 ore di GPU ciascuno:
+   - **G** (69 job, 50 da fare): leave-clip-out e permutati, parità di dati, bande, R3, REVE da zero. Input:
+     l'output della terza sessione (`results_nbG_reve_1`);
+   - **L** (57 job, 53 da fare): valenza binaria di REVE e CBraMod, canali, LoRA. Prima sessione: dati, codice
+     e l'output di G (così i 4 job già fatti non si ripetono). La ricetta scelta (dropout dello YAML) è anche
+     nel codice (`pianob/hpo/best/reve_recipe.json`), quindi L la applica comunque;
 3. Gate R2: ❌ non passato anche dopo la diagnosi (0.418 con la ricetta scelta in validation), scostamento dichiarato; S4 (bande) dopo i job sulle bande di G;
 4. notebook D: ✅ completato il 2026-11-27 (360/360).
 

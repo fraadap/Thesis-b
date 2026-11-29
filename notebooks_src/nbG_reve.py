@@ -1,9 +1,10 @@
 # %% [markdown]
 # # Piano B — Notebook G: REVE-Base (riproduzione su FACED e tutti i protocolli di CBraMod)
 #
-# Sessione 02, Parte C. Prima il Gate R (R1: solo linear probing; R2: LP+FT, 5 seed, BA pooled 0.548-0.581),
-# poi i blocchi nello stesso ordine di priorità del prompt: leave-clip-out, permutati, parità di dati, bande,
-# canali, sonda della clip, valenza binaria, R3 e opzionali. Coda lunga: 2-3 sessioni con la ripresa.
+# Sessione 02, Parte C. Prima il Gate R (R1: solo linear probing; R2: LP+FT, 5 seed, BA pooled 0.548-0.581) e la
+# diagnosi della ricetta (scelta in validation: dropout dello YAML), poi leave-clip-out, permutati, parità di
+# dati, bande, R3 e REVE da zero. Dal 2026-11-29 la valenza binaria, i canali e LoRA sono nel notebook L, che
+# gira in parallelo su un altro account (coda `L`). Ripresa: l'output della sessione precedente di G.
 #
 # **Impostazioni:** Accelerator **GPU T4 x2**, **Internet ON** (serve per scaricare i pesi), Kaggle Secret
 # `HF_TOKEN` (token Hugging Face dell'account che ha accettato le condizioni di `brain-bzh/reve-base`).

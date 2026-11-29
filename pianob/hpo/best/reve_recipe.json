@@ -1,0 +1,36 @@
+{
+ "study": "reve_recipe",
+ "winner": "reve_base_yamldropout",
+ "patch": {
+  "dropout_lp": 0.05,
+  "dropout_ft": 0.1
+ },
+ "t": 1795895034.9919212,
+ "scores": {
+  "reve_base": {
+   "mean_val": 0.45190329218106995,
+   "per_seed": {
+    "s42": 0.4564814814814815,
+    "s43": 0.44135802469135804,
+    "s44": 0.45787037037037037
+   }
+  },
+  "reve_base_yamldropout": {
+   "mean_val": 0.47458847736625515,
+   "per_seed": {
+    "s42": 0.4679012345679012,
+    "s43": 0.48827160493827154,
+    "s44": 0.46759259259259256
+   }
+  },
+  "reve_base_gradscaler": {
+   "mean_val": 0.45900205761316865,
+   "per_seed": {
+    "s42": 0.4680555555555555,
+    "s43": 0.44953703703703696,
+    "s44": 0.45941358024691353
+   }
+  }
+ },
+ "rule": "BA media di validation sui seed; una variante sostituisce reve_base solo se la supera di almeno 0.01"
+}

@@ -311,3 +311,15 @@ def test_clip_identity_and_within_subject_jobs(tmp_path, monkeypatch):
     cm = next(j for j in jobs if "clip28" in j["job_id"])["confusion_all"]
     assert len(cm) == 28
     assert len(QUEUES["K"]()) == 40
+
+
+def test_reve_queue_split_into_G_and_L():
+    """G e L sono disgiunti e insieme danno la coda REVE completa (stessi job_id); L non aspetta la scelta della
+    ricetta, che esiste già nel codice."""
+    from pianob.experiments import queue as Q
+    G, L, full = Q.QUEUES["G"](), Q.QUEUES["L"](), Q._queue_reve_all()
+    ids = lambda js: {j.job_id for j in js}
+    assert not ids(G) & ids(L) and ids(G) | ids(L) == ids(full)
+    assert all(not j.depends_on for j in L) and L[0].task == "val2"
+    assert any(j.job_id == f"select__{Q.RECIPE_STUDY}" for j in G)
+    assert Q.recipe_choice() is not None

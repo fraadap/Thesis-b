@@ -140,9 +140,13 @@ def set_recipe_choice(choice: dict | None) -> None:
 
 
 def recipe_choice() -> dict | None:
+    """Scelta della ricetta di REVE: stato corrente, altrimenti la copia nel codice (pianob/hpo/best, registrata
+    dopo la scelta del 2026-11-29), così anche il notebook L, che non ha lo stato di G, usa la stessa ricetta."""
     if _recipe_override is not None:
         return _recipe_override
     p = kaggle_env.state_dir() / "hpo_best" / f"{RECIPE_STUDY}.json"
+    if not p.exists():
+        p = Path(__file__).resolve().parents[1] / "hpo" / "best" / f"{RECIPE_STUDY}.json"
     if not p.exists():
         return None
     key = (str(p), p.stat().st_mtime)
@@ -511,7 +515,27 @@ REVE_SEEDS_GATE = [42, 43, 44, 45, 46]
 REVE_SEEDS_GATE_R3 = [47, 48, 49, 50, 51]
 
 
+def _to_L(j: Job) -> bool:
+    """Divisione della coda REVE in due notebook paralleli (2026-11-29): a L valenza binaria (REVE e CBraMod),
+    canali e LoRA; a G tutto il resto (Gate, diagnosi, leave-clip-out, permutati, parità di dati, bande, R3,
+    da zero). Stessi job_id di prima: i job già completati restano validi."""
+    return j.task == "val2" or j.drop is not None or j.config == "reve_base_lora16"
+
+
 def queue_G() -> list[Job]:
+    return [j for j in _queue_reve_all() if not _to_L(j)]
+
+
+def queue_L() -> list[Job]:
+    """Notebook L: la parte della coda REVE spostata da G. La dipendenza dalla scelta della ricetta si toglie:
+    la scelta è già fatta (copia nel codice), quindi L non ha bisogno dello stato di G."""
+    sel = f"select__{RECIPE_STUDY}"
+    L = [dataclasses_replace(j, depends_on=[d for d in j.depends_on if d != sel]) for j in _queue_reve_all() if _to_L(j)]
+    # priorità: valenza binaria (segnale di CBraMod sulle clip nuove da confermare), poi canali, poi LoRA
+    return sorted(L, key=lambda j: (j.task != "val2", j.config == "reve_base_lora16"))
+
+
+def _queue_reve_all() -> list[Job]:
     """Notebook G (REVE-Base), in ordine di priorità (§C.3): se il tempo finisce, i blocchi 1-4 devono essere
     completi. Stesse definizioni di CBraMod: soggetti, fold di clip, seed, mappe di permutazione (indice della
     permutazione), estrazioni del controllo a parità di dati, insiemi di canali, tagli di banda.
@@ -653,7 +677,7 @@ def queue_K() -> list[Job]:
 
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
-          "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I,
+          "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
           "K": queue_K}
 
 
