@@ -10,6 +10,11 @@ import pandas as pd
 from .metrics import balanced_accuracy, trial_aggregate
 
 
+def n_classes_of(task: str) -> int:
+    """Numero di classi del task (livello di caso 1/K): 9 emozioni, 28 clip, 8 emozioni votate, altrimenti binario."""
+    return {"emo9": 9, "clip28": 28, "sr_argmax8": 8}.get(task, 2)
+
+
 def _subject_means(df: pd.DataFrame, metric: str) -> pd.Series:
     """Media per soggetto su seed e fold."""
     return df.groupby("subject")[metric].mean()
@@ -34,7 +39,7 @@ def delta_stim(df: pd.DataFrame, config: str, protocol: str, metric: str = "ba_w
     d = df[(df.config == config) & (df.protocol == protocol) & (df.task == task)]
     if d.empty:
         return {}
-    K = 9 if task == "emo9" else 2
+    K = n_classes_of(task)
 
     def per_subject(sub):
         piv = sub.pivot_table(index=["subject", "fold", "seed"], columns="test_condition", values=metric)
@@ -176,7 +181,7 @@ def stim_decomposition(df: pd.DataFrame, config: str, base_protocol: str = "spli
     l'effetto della diversità degli stimoli in training: va riportato anche se diverge.
     """
     from .stats import paired_test
-    K = 9 if task == "emo9" else 2
+    K = n_classes_of(task)
     lco, sm = base_protocol + "_lco", base_protocol + "_sizematched"
     d = df[(df.config == config) & (df.task == task)]
     v = d.variant.astype(str)
