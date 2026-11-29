@@ -221,10 +221,12 @@ def fig_seen_vs_new(df, out):
                ["Clips seen in training", "New clips"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
     files = _save(fig, out, "fig01_seen_vs_new_clips")
     return {"id": "F1", "files": files, "title": "Clip viste contro clip nuove per modello",
-            "desc": "Per ogni modello: BA sulle clip viste in training (pieno) e sulle clip nuove (vuoto) nel "
-                    "leave-clip-out; a sinistra split FM (23 soggetti di test), a destra 10 fold sui 123 "
-                    "soggetti. Mostra il rovesciamento della classifica: i modelli più accurati sulle clip viste "
-                    "sono i peggiori sulle nuove.", "numbers": nums}
+            "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a "
+                    "destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), "
+                    "cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il "
+                    "valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.454 qui contro 0.418 in F2), perché "
+                    "il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i "
+                    "modelli più accurati sulle clip viste sono i peggiori sulle nuove.", "numbers": nums}
 
 
 # ------------------------------------------------------------------ F2: clip condivise contro clip nuove
@@ -257,8 +259,8 @@ def fig_shared_vs_new(df, out):
     ax.axvline(CHANCE9, color=TEXT2, ls="--", lw=1)
     xs, ys = np.array([p[1] for p in pts]), np.array([p[3] for p in pts])
     r = float(np.corrcoef(xs, ys)[0, 1])
-    ax.set_xlabel("Balanced accuracy, clips shared with training")
-    ax.set_ylabel("Balanced accuracy, new clips")
+    ax.set_xlabel("Balanced accuracy, clips shared with training (standard split)")
+    ax.set_ylabel("Balanced accuracy, new clips (leave-clip-out)")
     ax.set_title(f"Higher accuracy on shared clips does not transfer to new clips (r = {r:.2f})", loc="left",
                  fontsize=9)
     from matplotlib.lines import Line2D
@@ -267,9 +269,11 @@ def fig_shared_vs_new(df, out):
               [FAMILY[f][0] for f in fams], loc="upper right")
     files = _save(fig, out, "fig02_shared_vs_new_clip_accuracy")
     return {"id": "F2", "files": files, "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
-            "desc": "Un punto per modello (23 soggetti di test): asse x BA su split FM (clip condivise), asse y "
-                    "BA sulle clip nuove del leave-clip-out; colori per famiglia di modelli. La correlazione "
-                    "tra le due misure riassume il rovesciamento.",
+            "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti "
+                    "di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto "
+                    "per modello, colori per famiglia. Il valore x di REVE (0.418) è la BA di split FM, diverso dalle "
+                    "'clip viste' del leave-clip-out di F1 (0.454). La correlazione tra le due misure riassume il "
+                    "rovesciamento.",
             "numbers": {"r": round(r, 3), **{label(p[0]): {"shared": round(p[1], 3), "new": round(p[3], 3)} for p in pts}}}
 
 
@@ -611,7 +615,8 @@ def fig_heatmap(preds, out, config, protocol):
     seen_m, new_m = float(np.nanmean(t["seen"])), float(np.nanmean(t["new"]))
     by_w = {cond: [round(float(x), 1) for x in np.nanmean(t[cond], axis=0)] for cond in ("seen", "new")}
     best_new = [names[order.index(c)] for c in np.argsort(-np.nanmean(t["new"], axis=1))[:3]]
-    return {"id": "F11", "files": files, "title": f"Heatmap clip x finestra, {label(config)}",
+    fid = "F11" + "abcdefgh"[[c for c, _ in HEAT_MODELS].index(config)]
+    return {"id": fid, "configs": [config], "files": files, "title": f"Heatmap clip x finestra, {label(config)}",
             "desc": f"Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 "
                     f"clip (righe, per categoria) e delle {n_w} finestre da {30 / n_w:g} s (colonne); a sinistra clip viste in "
                     f"training, a destra clip nuove ({protocol}, {t['n_jobs']} job). Bianco = caso.",
@@ -666,7 +671,8 @@ def fig_confusion(jobs, out, config, protocol):
     proto = "123 subjects" if protocol.startswith("lnso10") else "23 test subjects"
     fig.suptitle(f"{label(config)}: confusion matrices ({proto}, leave-clip-out)", x=0.02, ha="left", fontsize=10)
     files = _save(fig, out, f"fig_confusion_{config}")
-    return {"id": "CM", "files": files, "title": f"Matrici di confusione, {label(config)}",
+    fid = "CM" + "abcdefgh"[[c for c, _ in CM_MODELS].index(config)]
+    return {"id": fid, "configs": [config], "files": files, "title": f"Matrici di confusione, {label(config)}",
             "desc": f"Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), "
                     f"clip viste a sinistra e clip nuove a destra ({protocol}, somma su fold e seed). La diagonale "
                     f"media è la recall media per classe.", "numbers": nums}
@@ -810,6 +816,79 @@ def fig_selfreport_variance(paths, out):
 
 
 # ------------------------------------------------------------------ tutto
+# Sezione della tesi proposta per ogni figura (modificabile qui; i numeri di sezione seguono la bozza dei capitoli)
+THESIS_SECTION = {
+    "F9": "4.1 Protocolli di valutazione e accuratezza riportata",
+    "F1": "4.2 Generalizzazione a clip nuove", "F2": "4.2 Generalizzazione a clip nuove",
+    "F5": "4.2 Generalizzazione a clip nuove",
+    "F3": "4.3 Memorizzazione dello stimolo", "F10": "4.3 Memorizzazione dello stimolo",
+    "F11": "4.3 Memorizzazione dello stimolo", "CM": "4.3 Memorizzazione dello stimolo",
+    "F4": "4.4 Origine dell'impronta della clip (bande e finestre)",
+    "F13": "4.4 Origine dell'impronta della clip (bande e finestre)",
+    "F7": "4.5 Pretraining e allineamento per soggetto", "F8": "4.5 Pretraining e allineamento per soggetto",
+    "F6": "4.6 Ipotesi pre-registrate",
+    "F12": "5.1 Voti dei soggetti: componente della clip e componente individuale",
+}
+# configurazioni usate da ogni figura (per fonti e stato)
+FIG_CONFIGS = {
+    "F1": [c for _, _, cs in F1_SETS for c in cs], "F2": F2_CFGS, "F3": [c for c, _ in F3_CFGS],
+    "F4": ["cbramod_lora_r2", "eegnet_lawhern_ea", "tsception_ea"],
+    "F5": ["de_asym_lr_zsub", "tsception_ea", "cbramod_lora_r2"],
+    "F6": ["cbramod_ft_official", "cbramod_scratch_ft_warmup", "tsception_ea", "cbramod_lora_r2",
+           "cbramod_twophase_pre", "reve_base"],
+    "F7": ["cbramod_ft_official", "cbramod_scratch_ft_warmup"],
+    "F8": [c for _, a, b in F8_PAIRS for c in (a, b)], "F9": LADDER_CFGS + ["_within"],
+    "F10": LADDER_CFGS + ["tsception_ea", "_clip28"],
+    "F13": ["de_asym_lr_zsub", "tsception_ding_ea", "cbramod_ft_official", "_windows"], "F12": ["_votes"],
+}
+# configurazioni con run ancora in corso: le figure che le usano sono provvisorie
+IN_PROGRESS = {"reve_base": "coda REVE (notebook G e L) in corso"}
+PENDING_NOTES = {"F6": "S3 (REVE) provvisoria e S4 (bande di REVE) non ancora disponibile",
+                 "F3": "REVE assente finché i suoi modelli permutati non sono ripetuti con la ricetta scelta"}
+
+
+def notebooks_of(config: str) -> list[str]:
+    if config == "_within" or config == "_clip28" or config == "_windows":
+        return ["K"]
+    if config == "_votes":
+        return ["H", "I"]
+    if config.startswith("reve"):
+        return ["G", "L"]
+    if config.startswith("cbramod_twophase"):
+        return ["F"]
+    if config in ("cbramod_scratch_ft_warmup", "cbramod_ft_official_warmup"):
+        return ["B", "F"]
+    if config.startswith("cbramod"):
+        return ["B", "C", "D"]
+    if config.startswith(("eegnet_lawhern", "tsception_ding")):
+        return ["E"]
+    if config.startswith(("tsception", "de_")):
+        return ["A", "D"]
+    return ["?"]
+
+
+def annotate(r: dict, code_version: str, inputs: list[str], date: str) -> dict:
+    base = r["id"].rstrip("abcdefgh") if r["id"].startswith(("F11", "CM")) else r["id"]
+    cfgs = r.get("configs") or FIG_CONFIGS.get(base, [])
+    nbs = sorted({n for c in cfgs for n in notebooks_of(c)})
+    reasons = [IN_PROGRESS[c] for c in cfgs if c in IN_PROGRESS] + ([PENDING_NOTES[base]] if base in PENDING_NOTES else [])
+    r.update(section=THESIS_SECTION.get(base, "da assegnare"), status="provvisoria" if reasons else "definitiva",
+             status_reason="; ".join(dict.fromkeys(reasons)),
+             source={"notebooks": nbs, "inputs": [i for i in inputs if any(f"nb{n}" in i or f"_{n}_" in i for n in nbs)]
+                     or inputs, "numbers": "index.json", "code": code_version, "date": date})
+    return r
+
+
+def _code_version() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                              cwd=Path(__file__).resolve().parents[1]).stdout.strip() or "sconosciuta"
+    except Exception:
+        from . import kaggle_env
+        return kaggle_env.code_version()
+
+
 def make_all(df, jobs, paths, out: Path, log=print) -> list[dict]:
     out = Path(out)
     valid = {j["job_id"] for j in jobs}
@@ -833,16 +912,32 @@ def make_all(df, jobs, paths, out: Path, log=print) -> list[dict]:
         if r:
             made.append(r)
             log(f"[figure] {r['id']}: {', '.join(r['files'])}")
-    write_index(made, out)
+    import time
+    inputs = [Path(p).name for p in paths]
+    code, date = _code_version(), time.strftime("%Y-%m-%d")
+    made = [annotate(r, code, inputs, date) for r in made]
+    write_index(made, out, code, inputs, date)
     return made
 
 
-def write_index(made: list[dict], out: Path) -> None:
+def write_index(made: list[dict], out: Path, code: str = "", inputs=(), date: str = "") -> None:
     md = ["# Figure della tesi\n", "Generate da `tools/make_figures.py` (testi delle figure in inglese). BA = balanced "
-          "accuracy per finestra, media per soggetto; IC al 95% sui soggetti.\n"]
+          "accuracy per finestra, media per soggetto; IC al 95% sui soggetti.\n",
+          f"Generazione: {date}, codice `{code}`. Input: {', '.join('`' + i + '`' for i in inputs)}.\n",
+          "| ID | Sezione della tesi | Stato | File |\n|---|---|---|---|"]
+    md += [f"| {r['id']} | {r.get('section', '')} | {r.get('status', '')} | `{r['files'][0].rsplit('.', 1)[0]}` |"
+           for r in made]
+    md.append("")
     for r in made:
         md.append(f"## {r['id']} — {r['title']}\n")
         md.append(f"File: {', '.join('`' + f + '`' for f in r['files'])}\n")
+        if r.get("section"):
+            src = r["source"]
+            md.append(f"- Sezione della tesi: {r['section']}")
+            md.append(f"- Stato: **{r['status']}**" + (f" ({r['status_reason']})" if r.get("status_reason") else ""))
+            md.append(f"- Fonte dei numeri: notebook {', '.join(src['notebooks'])}; input "
+                      f"{', '.join('`' + i + '`' for i in src['inputs'])}; valori in `{src['numbers']}`; "
+                      f"codice `{src['code']}` ({src['date']})\n")
         md.append(r["desc"] + "\n")
         md.append("Numeri principali: `" + json.dumps(r["numbers"], ensure_ascii=False, default=str) + "`\n")
     (out / "INDEX.md").write_text("\n".join(md))
