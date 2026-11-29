@@ -6,7 +6,7 @@
    "fig01_seen_vs_new_clips.png"
   ],
   "title": "Clip viste contro clip nuove per modello",
-  "desc": "Per ogni modello: BA sulle clip viste in training (pieno) e sulle clip nuove (vuoto) nel leave-clip-out; a sinistra split FM (23 soggetti di test), a destra 10 fold sui 123 soggetti. Mostra il rovesciamento della classifica: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.",
+  "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.454 qui contro 0.418 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.",
   "numbers": {
    "REVE (split_fm_lco)": {
     "seen": 0.454,
@@ -40,6 +40,48 @@
     "seen": 0.323,
     "new": 0.166
    }
+  },
+  "section": "4.2 Generalizzazione a clip nuove",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "11460f02-results_nbG_reve.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -49,7 +91,7 @@
    "fig02_shared_vs_new_clip_accuracy.png"
   ],
   "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
-  "desc": "Un punto per modello (23 soggetti di test): asse x BA su split FM (clip condivise), asse y BA sulle clip nuove del leave-clip-out; colori per famiglia di modelli. La correlazione tra le due misure riassume il rovesciamento.",
+  "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto per modello, colori per famiglia. Il valore x di REVE (0.418) è la BA di split FM, diverso dalle 'clip viste' del leave-clip-out di F1 (0.454). La correlazione tra le due misure riassume il rovesciamento.",
   "numbers": {
    "r": -0.654,
    "DE": {
@@ -88,6 +130,48 @@
     "shared": 0.418,
     "new": 0.13
    }
+  },
+  "section": "4.2 Generalizzazione a clip nuove",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "11460f02-results_nbG_reve.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -124,6 +208,48 @@
     "emotion_gain_seen": 0.3,
     "new_clips_above_chance": 0.1
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso; REVE assente finché i suoi modelli permutati non sono ripetuti con la ricetta scelta",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "11460f02-results_nbG_reve.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -159,6 +285,44 @@
     "bp4-47": 0.195,
     "bp0-30": 0.227
    }
+  },
+  "section": "4.4 Origine dell'impronta della clip (bande e finestre)",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -185,6 +349,39 @@
     "frac_above_chance": 0.602,
     "n": 123
    }
+  },
+  "section": "4.2 Generalizzazione a clip nuove",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -252,6 +449,46 @@
     ],
     "p_holm": 0.21228693977949908
    }
+  },
+  "section": "4.6 Ipotesi pre-registrate",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso; S3 (REVE) provvisoria e S4 (bande di REVE) non ancora disponibile",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "11460f02-results_nbG_reve.zip",
+    "1f5c46e0-results_nbF_ricetta_pretraining_1.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fa6dd679-results_nbF_ricetta_pretraining.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -267,6 +504,35 @@
    "new": -1.2,
    "p_seen": 0.02332472801208496,
    "p_new": 0.06503629684448242
+  },
+  "section": "4.5 Pretraining e allineamento per soggetto",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D",
+    "F"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "1f5c46e0-results_nbF_ricetta_pretraining_1.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fa6dd679-results_nbF_ricetta_pretraining.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -298,6 +564,44 @@
     "diff_points": 4.68,
     "p": 0.004046094748723528
    }
+  },
+  "section": "4.5 Pretraining e allineamento per soggetto",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -329,6 +633,46 @@
     "split_fm": 0.558,
     "split_fm_lco": 0.111
    }
+  },
+  "section": "4.1 Protocolli di valutazione e accuratezza riportata",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "K"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0a581a1e-results_nbK_confronti.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -360,6 +704,46 @@
     "clip_identity_ba": 0.144,
     "emotion_seen_ba": 0.247
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "K"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0a581a1e-results_nbK_confronti.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -405,6 +789,46 @@
      "10s": 0.111
     }
    }
+  },
+  "section": "4.4 Origine dell'impronta della clip (bande e finestre)",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "K"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0a581a1e-results_nbK_confronti.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "28180021-results_account3_nbE_3.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "e540bc51-results_account3_nbE.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
@@ -488,10 +912,29 @@
     "individual": 50.3,
     "icc2k": 0.989
    }
+  },
+  "section": "5.1 Voti dei soggetti: componente della clip e componente individuale",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "H",
+    "I"
+   ],
+   "inputs": [
+    "24bea583-results_nbI_selfreport_cbramod.zip",
+    "2a7f1b9e-results_nbH_selfreport_feature.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11a",
+  "configs": [
+   "cbramod_lora_r2"
+  ],
   "files": [
    "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",
    "fig11_heatmap_clip_window_cbramod_lora_r2.png"
@@ -518,10 +961,39 @@
     "Neutral 2",
     "Neutral 4"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11b",
+  "configs": [
+   "tsception_ea"
+  ],
   "files": [
    "fig11_heatmap_clip_window_tsception_ea.pdf",
    "fig11_heatmap_clip_window_tsception_ea.png"
@@ -552,10 +1024,36 @@
     "Disgust 2",
     "Disgust 1"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11c",
+  "configs": [
+   "cbramod_ft_official"
+  ],
   "files": [
    "fig11_heatmap_clip_window_cbramod_ft_official.pdf",
    "fig11_heatmap_clip_window_cbramod_ft_official.png"
@@ -582,10 +1080,39 @@
     "Neutral 3",
     "Neutral 2"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11d",
+  "configs": [
+   "eegnet_lawhern_ea"
+  ],
   "files": [
    "fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf",
    "fig11_heatmap_clip_window_eegnet_lawhern_ea.png"
@@ -612,10 +1139,30 @@
     "Disgust 1",
     "Neutral 2"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "28180021-results_account3_nbE_3.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "e540bc51-results_account3_nbE.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11e",
+  "configs": [
+   "tsception_ding_ea"
+  ],
   "files": [
    "fig11_heatmap_clip_window_tsception_ding_ea.pdf",
    "fig11_heatmap_clip_window_tsception_ding_ea.png"
@@ -642,10 +1189,30 @@
     "Neutral 2",
     "Tenderness 2"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "28180021-results_account3_nbE_3.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "e540bc51-results_account3_nbE.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "F11",
+  "id": "F11f",
+  "configs": [
+   "reve_base"
+  ],
   "files": [
    "fig11_heatmap_clip_window_reve_base.pdf",
    "fig11_heatmap_clip_window_reve_base.png"
@@ -672,10 +1239,29 @@
     "Disgust 1",
     "Sadness 1"
    ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso",
+  "source": {
+   "notebooks": [
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "11460f02-results_nbG_reve.zip",
+    "cdd42114-results_nbG_reve_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMa",
+  "configs": [
+   "de_asym_lr_zsub"
+  ],
   "files": [
    "fig_confusion_de_asym_lr_zsub.pdf",
    "fig_confusion_de_asym_lr_zsub.png"
@@ -711,10 +1297,36 @@
      "Tenderness": 17.1
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMb",
+  "configs": [
+   "tsception_ea"
+  ],
   "files": [
    "fig_confusion_tsception_ea.pdf",
    "fig_confusion_tsception_ea.png"
@@ -750,10 +1362,36 @@
      "Tenderness": 17.0
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMc",
+  "configs": [
+   "cbramod_lora_r2"
+  ],
   "files": [
    "fig_confusion_cbramod_lora_r2.pdf",
    "fig_confusion_cbramod_lora_r2.png"
@@ -789,10 +1427,39 @@
      "Tenderness": 6.1
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMd",
+  "configs": [
+   "eegnet_lawhern_ea"
+  ],
   "files": [
    "fig_confusion_eegnet_lawhern_ea.pdf",
    "fig_confusion_eegnet_lawhern_ea.png"
@@ -828,10 +1495,30 @@
      "Tenderness": 6.6
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "28180021-results_account3_nbE_3.zip",
+    "6df6e247-results_account3_nbE_1.zip",
+    "78082f45-results_account3_nbE_2.zip",
+    "e540bc51-results_account3_nbE.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMe",
+  "configs": [
+   "cbramod_ft_official"
+  ],
   "files": [
    "fig_confusion_cbramod_ft_official.pdf",
    "fig_confusion_cbramod_ft_official.png"
@@ -867,10 +1554,39 @@
      "Tenderness": 6.2
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "032143a5-results_account2_nbB_6.zip",
+    "03319853-results_account2_nbB_5.zip",
+    "0602c72e-results_account2_nbB_2.zip",
+    "0be26af3-results_account3_nbC_2.zip",
+    "2d6d2a81-results_account3_nbC.zip",
+    "6214a785-results_account2_nbB_1.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "c24d3175-results_account2_nbB_3.zip",
+    "f2ceb877-results_account2_nbB.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  },
  {
-  "id": "CM",
+  "id": "CMf",
+  "configs": [
+   "reve_base"
+  ],
   "files": [
    "fig_confusion_reve_base.pdf",
    "fig_confusion_reve_base.png"
@@ -906,6 +1622,22 @@
      "Tenderness": 10.9
     }
    }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "provvisoria",
+  "status_reason": "coda REVE (notebook G e L) in corso",
+  "source": {
+   "notebooks": [
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "11460f02-results_nbG_reve.zip",
+    "cdd42114-results_nbG_reve_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "2155711",
+   "date": "2026-11-29"
   }
  }
 ]
