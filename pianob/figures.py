@@ -791,7 +791,7 @@ def fig_selfreport_variance(paths, out):
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     x = np.arange(len(rows))
     bottom = np.zeros(len(rows))
-    for k, (name, col) in enumerate((("Clip", VIOLET), ("Subject", ORANGE), ("Subject x clip (individual)", BLUE))):
+    for k, (name, col) in enumerate((("Clip", VIOLET), ("Subject", ORANGE), ("Subject x clip (individual + noise)", BLUE))):
         v = np.array([r[1 + k] for r in rows]) * 100
         ax.bar(x, v, 0.7, bottom=bottom, color=col, label=name, edgecolor="white", lw=1, zorder=2)
         bottom += v
@@ -803,7 +803,8 @@ def fig_selfreport_variance(paths, out):
     files = _save(fig, out, "fig12_rating_variance_components")
     return {"id": "F12", "files": files, "title": "Voti: varianza della clip, del soggetto e individuale",
             "desc": "Per ogni item dei voti, quota di varianza attribuita alla clip, al soggetto e all'interazione "
-                    "soggetto x clip (componente individuale), da ANOVA a due vie a effetti casuali.",
+                    "soggetto x clip (componente individuale), da ANOVA a due vie a effetti casuali. Senza ripetizioni dello "
+                    "stesso voto l'interazione contiene anche il rumore di misura: è un tetto della componente individuale.",
             "numbers": {r[0]: {"clip": round(r[1] * 100, 1), "subject": round(r[2] * 100, 1),
                                "individual": round(r[3] * 100, 1), "icc2k": round(r[4], 3)} for r in rows}}
 

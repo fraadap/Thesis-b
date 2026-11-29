@@ -408,6 +408,89 @@
   }
  },
  {
+  "id": "F12",
+  "files": [
+   "fig12_rating_variance_components.pdf",
+   "fig12_rating_variance_components.png"
+  ],
+  "title": "Voti: varianza della clip, del soggetto e individuale",
+  "desc": "Per ogni item dei voti, quota di varianza attribuita alla clip, al soggetto e all'interazione soggetto x clip (componente individuale), da ANOVA a due vie a effetti casuali. Senza ripetizioni dello stesso voto l'interazione contiene anche il rumore di misura: è un tetto della componente individuale.",
+  "numbers": {
+   "joy": {
+    "clip": 51.9,
+    "subject": 12.2,
+    "individual": 35.9,
+    "icc2k": 0.993
+   },
+   "tenderness": {
+    "clip": 45.0,
+    "subject": 13.5,
+    "individual": 41.5,
+    "icc2k": 0.99
+   },
+   "inspiration": {
+    "clip": 42.1,
+    "subject": 16.4,
+    "individual": 41.5,
+    "icc2k": 0.989
+   },
+   "amusement": {
+    "clip": 44.1,
+    "subject": 17.3,
+    "individual": 38.6,
+    "icc2k": 0.99
+   },
+   "anger": {
+    "clip": 47.1,
+    "subject": 13.8,
+    "individual": 39.1,
+    "icc2k": 0.991
+   },
+   "disgust": {
+    "clip": 49.7,
+    "subject": 9.5,
+    "individual": 40.8,
+    "icc2k": 0.992
+   },
+   "fear": {
+    "clip": 43.5,
+    "subject": 13.7,
+    "individual": 42.8,
+    "icc2k": 0.99
+   },
+   "sadness": {
+    "clip": 45.2,
+    "subject": 11.7,
+    "individual": 43.0,
+    "icc2k": 0.99
+   },
+   "arousal": {
+    "clip": 23.4,
+    "subject": 19.0,
+    "individual": 57.6,
+    "icc2k": 0.974
+   },
+   "valence": {
+    "clip": 42.3,
+    "subject": 8.4,
+    "individual": 49.3,
+    "icc2k": 0.989
+   },
+   "familiarity": {
+    "clip": 22.5,
+    "subject": 19.0,
+    "individual": 58.5,
+    "icc2k": 0.973
+   },
+   "liking": {
+    "clip": 41.2,
+    "subject": 8.5,
+    "individual": 50.3,
+    "icc2k": 0.989
+   }
+  }
+ },
+ {
   "id": "F11",
   "files": [
    "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",

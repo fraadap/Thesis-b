@@ -50,7 +50,7 @@ MIN_CONCORDANCE = 0.2         # §1.2: sotto questa media (caso 1/8 = 0.125) la 
 MIN_COLUMN_MATCHES = 4      # item discreti con il massimo sulla propria categoria (caso ~1/8 con colonne permutate);
                             # 6 era troppo severo: con 3 soggetti paura e tristezza sono più alte sulle clip di disgusto
 # Hash del contenuto canonico della tabella registrato dopo la prima esecuzione reale (None = da registrare).
-EXPECTED_SELFREPORT_SHA: str | None = None
+EXPECTED_SELFREPORT_SHA: str | None = "8a310d48e962bdf874911c596b65391c58dd099f0741b65fa6e62273677d6cf9"   # primo passo 0 reale (notebook I, 2026-11-29)
 
 
 class SelfReportError(RuntimeError):
@@ -364,7 +364,7 @@ def write_outputs(df, task_df, meta, out_dir: Path, log=print) -> dict:
 
 
 def verify_hash(meta: dict) -> None:
-    if EXPECTED_SELFREPORT_SHA and meta["sha256"] != EXPECTED_SELFREPORT_SHA:
+    if EXPECTED_SELFREPORT_SHA and not meta.get("synthetic") and meta["sha256"] != EXPECTED_SELFREPORT_SHA:
         raise SelfReportError(f"hash della tabella dei voti {meta['sha256']} diverso da quello registrato "
                               f"{EXPECTED_SELFREPORT_SHA}: i due notebook non userebbero gli stessi voti")
 
