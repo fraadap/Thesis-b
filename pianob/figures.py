@@ -714,10 +714,13 @@ def fig_clip_identity(df, out):
         x, hx = mci(subj(df, c, task="clip28"))
         y, hy = mci(subj(df, c, "split_fm_lco", "seen")) if subj(df, c, "split_fm_lco", "seen") is not None else mci(subj(df, c))
         ax.errorbar(x, y, xerr=hx, yerr=hy, fmt="o", color=color(c), ms=8, mec="white", mew=1.5, elinewidth=1)
-        ax.annotate(label(c), (x, y), xytext=(6, 4), textcoords="offset points", fontsize=8)
+        dx, dy = {"tsception_ding_ea": (6, -12), "tsception_ea": (-6, 6)}.get(c, (6, 4))
+        ax.annotate(label(c), (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8,
+                    ha="right" if dx < 0 else "left")
         nums[label(c)] = {"clip_identity_ba": round(x, 3), "emotion_seen_ba": round(y, 3)}
     ax.axvline(1 / 28, color=TEXT2, ls="--", lw=1)
-    ax.text(1 / 28, 1.0, " Chance (1/28)", transform=ax.get_xaxis_transform(), fontsize=8, color=TEXT2, va="bottom")
+    ax.text(1 / 28, 0.5, " Chance (1/28)", transform=ax.get_xaxis_transform(), fontsize=8, color=TEXT2, va="center",
+            rotation=90)
     _chance(ax, axis="y", text="Chance (1/9)")
     ax.set_xlabel("Balanced accuracy, which of the 28 clips (other subjects)")
     ax.set_ylabel("Balanced accuracy, emotion on seen clips")
@@ -744,7 +747,8 @@ def fig_window_length(df, out):
     for ax, cond, title in ((axes[0], "seen", "Clips seen in training"), (axes[1], "unseen", "New clips")):
         for g, v in have.items():
             x, m, h = zip(*[(L, *mci(subj(df, c, "split_fm_lco", cond))) for L, c in sorted(v)])
-            ax.errorbar(x, m, yerr=h, marker="o", color=color(g), ms=7, capsize=0, elinewidth=1, label=label(g))
+            lab = {"tsception_ding_ea": "TSception + EA"}.get(g, label(g))
+            ax.errorbar(x, m, yerr=h, marker="o", color=color(g), ms=7, capsize=0, elinewidth=1, label=lab)
             nums.setdefault(label(g), {})[cond] = {f"{L}s": round(mm, 3) for L, mm in zip(x, m)}
         ax.set_xticks([2, 4, 10], ["2 s", "4 s", "10 s"])
         ax.set_xlabel("Window length")

@@ -66,6 +66,30 @@ Differenza appaiata (allineato meno non allineato) su split FM, con IC al 95%: E
 
 Numeri principali: `{"CBraMod: EA": {"diff_points": -16.01, "p": 2.384185791015625e-07}, "CBraMod: z-score": {"diff_points": -1.72, "p": 0.052229881286621094}, "EEGNet: EA": {"diff_points": 19.8, "p": 2.384185791015625e-07}, "TSception: EA": {"diff_points": 8.42, "p": 4.76837158203125e-07}, "DE: z-score": {"diff_points": 4.68, "p": 0.004046094748723528}}`
 
+## F9 — Scala dei protocolli di valutazione
+
+File: `fig09_protocol_ladder.pdf`, `fig09_protocol_ladder.png`
+
+BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con clip nuove (leave-clip-out). 23 soggetti di test.
+
+Numeri principali: `{"DE + z-score": {"split_fm_within": 0.275, "split_fm": 0.232, "split_fm_lco": 0.145}, "TSception + EA (10 s)": {"split_fm_within": 0.308, "split_fm": 0.214, "split_fm_lco": 0.143}, "EEGNet + EA": {"split_fm_within": 0.457, "split_fm": 0.455, "split_fm_lco": 0.115}, "CBraMod": {"split_fm_within": 0.573, "split_fm": 0.558, "split_fm_lco": 0.111}}`
+
+## F10 — Riconoscimento della clip contro riconoscimento dell'emozione
+
+File: `fig10_clip_identity_vs_emotion.pdf`, `fig10_clip_identity_vs_emotion.png`
+
+Asse x: BA nel riconoscere quale delle 28 clip si sta guardando (soggetti di test di split FM); asse y: BA sulle emozioni con clip viste. Un punto per modello.
+
+Numeri principali: `{"DE + z-score": {"clip_identity_ba": 0.174, "emotion_seen_ba": 0.27}, "TSception + EA (10 s)": {"clip_identity_ba": 0.141, "emotion_seen_ba": 0.234}, "EEGNet + EA": {"clip_identity_ba": 0.515, "emotion_seen_ba": 0.513}, "CBraMod": {"clip_identity_ba": 0.598, "emotion_seen_ba": 0.588}, "TSception + EA": {"clip_identity_ba": 0.144, "emotion_seen_ba": 0.247}}`
+
+## F13 — Lunghezza della finestra: clip viste e clip nuove
+
+File: `fig13_window_length.pdf`, `fig13_window_length.png`
+
+BA nel leave-clip-out su split FM con finestre da 2, 4 e 10 s, clip viste e clip nuove.
+
+Numeri principali: `{"DE + z-score": {"seen": {"2s": 0.206, "4s": 0.238, "10s": 0.27}, "unseen": {"2s": 0.138, "4s": 0.142, "10s": 0.145}}, "TSception + EA (10 s)": {"seen": {"2s": 0.195, "4s": 0.214, "10s": 0.234}, "unseen": {"2s": 0.13, "4s": 0.135, "10s": 0.143}}, "CBraMod": {"seen": {"4s": 0.362, "10s": 0.588}, "unseen": {"4s": 0.11, "10s": 0.111}}}`
+
 ## F11 — Heatmap clip x finestra, CBraMod (LoRA)
 
 File: `fig11_heatmap_clip_window_cbramod_lora_r2.pdf`, `fig11_heatmap_clip_window_cbramod_lora_r2.png`
@@ -112,7 +136,7 @@ File: `fig11_heatmap_clip_window_reve_base.pdf`, `fig11_heatmap_clip_window_reve
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.
 
-Numeri principali: `{"seen_mean_pct": 45.2, "new_mean_pct": 13.2, "by_window_pct": {"seen": [45.9, 45.0, 44.6], "new": [11.6, 12.6, 15.3]}, "best_new_clips": ["Amusement 1", "Disgust 3", "Sadness 1"]}`
+Numeri principali: `{"seen_mean_pct": 44.8, "new_mean_pct": 12.9, "by_window_pct": {"seen": [45.1, 44.7, 44.5], "new": [11.7, 13.0, 13.9]}, "best_new_clips": ["Disgust 3", "Disgust 1", "Sadness 1"]}`
 
 ## CM — Matrici di confusione, DE + z-score
 
