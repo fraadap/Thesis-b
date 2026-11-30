@@ -55,6 +55,12 @@ def label(cfg: str) -> str:
     return MODELS.get(cfg, (cfg, TEXT2))[0]
 
 
+def wlabel(cfg: str, width: int = 18) -> str:
+    """Etichetta su più righe, per gli assi con molti modelli affiancati."""
+    import textwrap
+    return "\n".join(textwrap.wrap(label(cfg), width))
+
+
 def color(cfg: str) -> str:
     return MODELS.get(cfg, (cfg, TEXT2))[1]
 
@@ -212,13 +218,19 @@ def fig_seen_vs_new(df, out):
         ax.set_yticks(range(len(cfgs)), [label(c) for c in cfgs[::-1]])
         ax.set_xlim(0.0, max(0.8, ax.get_xlim()[1]))
         ax.grid(axis="y", visible=False)
-        _chance(ax)
+        _chance(ax, text="")
         ax.set_xlabel("Balanced accuracy")
         ax.set_title(title, loc="left")
     from matplotlib.lines import Line2D
     fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
                 Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7)],
                ["Clips seen in training", "New clips"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
+    fig.legends[-1].remove()
+    fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
+                Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7),
+                Line2D([], [], color=TEXT2, ls="--", lw=1)],
+               ["Clips seen in training", "New clips", "Chance level (1/9)"], loc="upper center", ncol=3,
+               bbox_to_anchor=(0.5, 1.06))
     files = _save(fig, out, "fig01_seen_vs_new_clips")
     return {"id": "F1", "files": files, "title": "Clip viste contro clip nuove per modello",
             "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a "
@@ -276,7 +288,7 @@ def fig_shared_vs_new(df, out):
     return {"id": "F2", "files": files, "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
             "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti "
                     "di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto "
-                    "per modello, colori per famiglia. Il valore x di REVE (0.420) è la BA di split FM, diverso dalle "
+                    "per modello, numerato accanto al punto con il nome in legenda; colori per famiglia. Il valore x di REVE (0.420) è la BA di split FM, diverso dalle "
                     "'clip viste' del leave-clip-out di F1 (0.449). La correlazione tra le due misure riassume il "
                     "rovesciamento.",
             "numbers": {"r": round(r, 3), **{label(p[0]): {"shared": round(p[1], 3), "new": round(p[3], 3)} for p in pts}}}
@@ -309,7 +321,7 @@ def fig_decomposition(df, out):
     names = ["Clip memorization\n(seen clips, shuffled labels)", "Emotion gain on seen clips\n(true - shuffled labels)",
              "Generalization to new clips\n(above chance)"]
     cols = [YELLOW, ORANGE, BLUE]
-    fig, ax = plt.subplots(figsize=(1.25 * len(comps) + 2.5, 3.8))
+    fig, ax = plt.subplots(figsize=(1.45 * len(comps) + 2.5, 3.8))
     w = 0.26
     x = np.arange(len(comps))
     nums = {}
@@ -322,11 +334,11 @@ def fig_decomposition(df, out):
         nums[label(cc[0])] = {"memorization": round(cc[1][0] * 100, 1), "emotion_gain_seen": round(cc[2][0] * 100, 1),
                               "new_clips_above_chance": round(cc[3][0] * 100, 1)}
     ax.axhline(0, color=TEXT2, lw=1)
-    ax.set_xticks(x, [label(cc[0]) for cc in comps], rotation=20, ha="right")
+    ax.set_xticks(x, [wlabel(cc[0], 15) for cc in comps], fontsize=8)
     ax.grid(axis="x", visible=False)
     ax.set_ylabel("Balanced accuracy points above chance")
     ax.set_title("What the accuracy above chance is made of (23 test subjects, leave-clip-out)", loc="left")
-    ax.legend(loc="upper left", fontsize=7.5, ncol=3, bbox_to_anchor=(0, -0.28))
+    ax.legend(loc="upper left", fontsize=7.5, ncol=3, bbox_to_anchor=(0, -0.2))
     files = _save(fig, out, "fig03_accuracy_decomposition")
     return {"id": "F3", "files": files, "title": "Di cosa è fatta l'accuratezza sopra il caso",
             "desc": "Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label "
@@ -402,7 +414,7 @@ def fig_per_subject(df, out):
         ax.scatter(i + rng.uniform(-0.18, 0.18, len(s)), s, s=10, color=color(c), alpha=0.75, lw=0, zorder=3)
         frac = float((s > CHANCE9).mean())
         nums[label(c)] = {"mean": round(float(s.mean()), 3), "frac_above_chance": round(frac, 3), "n": len(s)}
-    ax.set_xticks(range(len(cfgs)), [f"{label(c)}\n{nums[label(c)]['frac_above_chance']:.0%} of subjects\nabove chance"
+    ax.set_xticks(range(len(cfgs)), [f"{wlabel(c, 22)}\n{nums[label(c)]['frac_above_chance']:.0%} of subjects\nabove chance"
                                      for c in cfgs])
     ax.grid(axis="x", visible=False)
     _chance(ax, axis="y")
@@ -497,7 +509,7 @@ def fig_pretraining(df, out):
     _chance(ax, axis="y")
     ax.set_ylabel("Balanced accuracy")
     ax.set_title("CBraMod: pretraining helps only on familiar clips", loc="left", fontsize=9)
-    ax.legend(loc="upper right")
+    ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.42))
     files = _save(fig, out, "fig07_pretraining_seen_vs_new")
     return {"id": "F7", "files": files, "title": "Pretraining: interazione clip viste x clip nuove",
             "desc": "CBraMod pre-addestrato (ricetta ufficiale) contro da zero (ricetta con warm-up, scelte in "
@@ -715,7 +727,7 @@ def fig_protocol_ladder(df, out):
     _chance(ax, axis="y")
     ax.set_ylabel("Balanced accuracy")
     ax.set_title("The evaluation protocol decides the accuracy", loc="left")
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))
     files = _save(fig, out, "fig09_protocol_ladder")
     return {"id": "F9", "files": files, "title": "Scala dei protocolli di valutazione",
             "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della "
@@ -734,9 +746,10 @@ def fig_clip_identity(df, out):
         x, hx = mci(subj(df, c, task="clip28"))
         y, hy = mci(subj(df, c, "split_fm_lco", "seen")) if subj(df, c, "split_fm_lco", "seen") is not None else mci(subj(df, c))
         ax.errorbar(x, y, xerr=hx, yerr=hy, fmt="o", color=color(c), ms=8, mec="white", mew=1.5, elinewidth=1)
-        dx, dy = {"tsception_ding_ea": (6, -12), "tsception_ea": (-6, 6)}.get(c, (6, 4))
+        dx, dy = {"tsception_ding_ea": (6, -12), "tsception_ea": (45, 8), "de_asym_lr_zsub": (6, 12)}.get(c, (6, 4))
         ax.annotate(label(c), (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8,
-                    ha="right" if dx < 0 else "left")
+                    ha="right" if dx < 0 else "left", va="center",
+                    arrowprops={"arrowstyle": "-", "color": TEXT2, "lw": 0.6} if abs(dx) > 20 else None)
         nums[label(c)] = {"clip_identity_ba": round(x, 3), "emotion_seen_ba": round(y, 3)}
     ax.axvline(1 / 28, color=TEXT2, ls="--", lw=1)
     ax.text(1 / 28, 0.5, " Chance (1/28)", transform=ax.get_xaxis_transform(), fontsize=8, color=TEXT2, va="center",

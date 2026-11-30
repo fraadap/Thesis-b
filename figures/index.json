@@ -6,44 +6,44 @@
    "fig01_seen_vs_new_clips.png"
   ],
   "title": "Clip viste contro clip nuove per modello",
-  "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.454 qui contro 0.418 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.",
+  "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.",
   "numbers": {
    "REVE (split_fm_lco)": {
-    "seen": 0.454,
-    "new": 0.13
+    "seen": 0.449,
+    "new": 0.128
    },
    "CBraMod (split_fm_lco)": {
     "seen": 0.588,
     "new": 0.111
    },
-   "EEGNet + EA (split_fm_lco)": {
+   "EEGNet + Euclidean alignment (split_fm_lco)": {
     "seen": 0.513,
     "new": 0.115
    },
-   "TSception + EA (split_fm_lco)": {
+   "TSception + Euclidean alignment (split_fm_lco)": {
     "seen": 0.247,
     "new": 0.13
    },
-   "DE + z-score (split_fm_lco)": {
+   "Differential entropy + z-score (split_fm_lco)": {
     "seen": 0.27,
     "new": 0.145
    },
-   "CBraMod (LoRA) (lnso10_lco)": {
+   "CBraMod (low-rank adaptation) (lnso10_lco)": {
     "seen": 0.696,
     "new": 0.124
    },
-   "TSception + EA (lnso10_lco)": {
+   "TSception + Euclidean alignment (lnso10_lco)": {
     "seen": 0.281,
     "new": 0.145
    },
-   "DE + z-score (lnso10_lco)": {
+   "Differential entropy + z-score (lnso10_lco)": {
     "seen": 0.323,
     "new": 0.166
    }
   },
   "section": "4.2 Generalizzazione a clip nuove",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "A",
@@ -66,6 +66,7 @@
     "69469c2c-results_account1_nbA_1.zip",
     "6d21ce9f-results_account1_nbA.zip",
     "6df6e247-results_account3_nbE_1.zip",
+    "745d55d4-results_nbL_reve_2.zip",
     "78082f45-results_account3_nbE_2.zip",
     "7fd16747-results_rotation_nbD_3.zip",
     "aead8b57-results_account1_nbA_4.zip",
@@ -74,14 +75,15 @@
     "c445a764-results_account1_nbA_3.zip",
     "cdd42114-results_nbG_reve_1.zip",
     "dd043cc7-results_account1_nbA_2.zip",
+    "ddd5fed5-results_nbG_reve_5.zip",
     "e540bc51-results_account3_nbE.zip",
     "f2ceb877-results_account2_nbB.zip",
     "f892e24a-results_rotation_nbD_2.zip",
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -91,22 +93,22 @@
    "fig02_shared_vs_new_clip_accuracy.png"
   ],
   "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
-  "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto per modello, colori per famiglia. Il valore x di REVE (0.418) è la BA di split FM, diverso dalle 'clip viste' del leave-clip-out di F1 (0.454). La correlazione tra le due misure riassume il rovesciamento.",
+  "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto per modello, numerato accanto al punto con il nome in legenda; colori per famiglia. Il valore x di REVE (0.420) è la BA di split FM, diverso dalle 'clip viste' del leave-clip-out di F1 (0.449). La correlazione tra le due misure riassume il rovesciamento.",
   "numbers": {
-   "r": -0.654,
-   "DE": {
+   "r": -0.667,
+   "Differential entropy": {
     "shared": 0.185,
     "new": 0.12
    },
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "shared": 0.232,
     "new": 0.145
    },
-   "TSception + EA": {
+   "TSception + Euclidean alignment": {
     "shared": 0.212,
     "new": 0.13
    },
-   "TSception + EA (10 s)": {
+   "TSception + Euclidean alignment (10-s windows)": {
     "shared": 0.214,
     "new": 0.143
    },
@@ -114,7 +116,7 @@
     "shared": 0.257,
     "new": 0.118
    },
-   "EEGNet + EA": {
+   "EEGNet + Euclidean alignment": {
     "shared": 0.455,
     "new": 0.115
    },
@@ -122,18 +124,18 @@
     "shared": 0.558,
     "new": 0.111
    },
-   "CBraMod (LoRA)": {
+   "CBraMod (low-rank adaptation)": {
     "shared": 0.557,
     "new": 0.112
    },
    "REVE": {
-    "shared": 0.418,
-    "new": 0.13
+    "shared": 0.42,
+    "new": 0.128
    }
   },
   "section": "4.2 Generalizzazione a clip nuove",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "A",
@@ -156,6 +158,7 @@
     "69469c2c-results_account1_nbA_1.zip",
     "6d21ce9f-results_account1_nbA.zip",
     "6df6e247-results_account3_nbE_1.zip",
+    "745d55d4-results_nbL_reve_2.zip",
     "78082f45-results_account3_nbE_2.zip",
     "7fd16747-results_rotation_nbD_3.zip",
     "aead8b57-results_account1_nbA_4.zip",
@@ -164,14 +167,15 @@
     "c445a764-results_account1_nbA_3.zip",
     "cdd42114-results_nbG_reve_1.zip",
     "dd043cc7-results_account1_nbA_2.zip",
+    "ddd5fed5-results_nbG_reve_5.zip",
     "e540bc51-results_account3_nbE.zip",
     "f2ceb877-results_account2_nbB.zip",
     "f892e24a-results_rotation_nbD_2.zip",
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -183,35 +187,40 @@
   "title": "Di cosa è fatta l'accuratezza sopra il caso",
   "desc": "Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate.",
   "numbers": {
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "memorization": 13.0,
     "emotion_gain_seen": 2.9,
     "new_clips_above_chance": 3.4
    },
-   "TSception + EA": {
+   "TSception + Euclidean alignment": {
     "memorization": 14.2,
     "emotion_gain_seen": -0.6,
     "new_clips_above_chance": 1.8
    },
-   "TSception + EA (10 s)": {
+   "TSception + Euclidean alignment (10-s windows)": {
     "memorization": 12.0,
     "emotion_gain_seen": 0.2,
     "new_clips_above_chance": 3.2
    },
-   "EEGNet + EA": {
+   "EEGNet + Euclidean alignment": {
     "memorization": 38.0,
     "emotion_gain_seen": 2.2,
     "new_clips_above_chance": 0.4
    },
-   "CBraMod (LoRA)": {
+   "CBraMod (low-rank adaptation)": {
     "memorization": 44.5,
     "emotion_gain_seen": 0.3,
     "new_clips_above_chance": 0.1
+   },
+   "REVE": {
+    "memorization": 34.1,
+    "emotion_gain_seen": -0.3,
+    "new_clips_above_chance": 1.6
    }
   },
   "section": "4.3 Memorizzazione dello stimolo",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso; REVE assente finché i suoi modelli permutati non sono ripetuti con la ricetta scelta",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "A",
@@ -234,6 +243,7 @@
     "69469c2c-results_account1_nbA_1.zip",
     "6d21ce9f-results_account1_nbA.zip",
     "6df6e247-results_account3_nbE_1.zip",
+    "745d55d4-results_nbL_reve_2.zip",
     "78082f45-results_account3_nbE_2.zip",
     "7fd16747-results_rotation_nbD_3.zip",
     "aead8b57-results_account1_nbA_4.zip",
@@ -242,14 +252,15 @@
     "c445a764-results_account1_nbA_3.zip",
     "cdd42114-results_nbG_reve_1.zip",
     "dd043cc7-results_account1_nbA_2.zip",
+    "ddd5fed5-results_nbG_reve_5.zip",
     "e540bc51-results_account3_nbE.zip",
     "f2ceb877-results_account2_nbB.zip",
     "f892e24a-results_rotation_nbD_2.zip",
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -261,7 +272,7 @@
   "title": "L'impronta lenta: curva del passa-alto e bande",
   "desc": "A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta sotto 4 Hz, in gran parte sotto 1 Hz; sopra 30 Hz (EMG) non serve.",
   "numbers": {
-   "CBraMod (LoRA)": {
+   "CBraMod (low-rank adaptation)": {
     "highpass_0Hz": 0.557,
     "highpass_1Hz": 0.259,
     "highpass_2Hz": 0.201,
@@ -271,14 +282,14 @@
     "bp4-47": 0.177,
     "bp0-30": 0.567
    },
-   "EEGNet + EA": {
+   "EEGNet + Euclidean alignment": {
     "highpass_0Hz": 0.455,
     "highpass_4Hz": 0.273,
     "base": 0.455,
     "bp0-4": 0.45,
     "bp4-47": 0.273
    },
-   "TSception + EA": {
+   "TSception + Euclidean alignment": {
     "highpass_0Hz": 0.212,
     "highpass_4Hz": 0.195,
     "base": 0.212,
@@ -321,8 +332,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -334,17 +345,17 @@
   "title": "Clip nuove: distribuzione per soggetto",
   "desc": "BA sulle clip nuove per ciascuno dei 123 soggetti (leave-clip-out con 10 fold di soggetti), con box plot e quota di soggetti sopra il caso.",
   "numbers": {
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "mean": 0.166,
     "frac_above_chance": 0.829,
     "n": 123
    },
-   "TSception + EA": {
+   "TSception + Euclidean alignment": {
     "mean": 0.145,
     "frac_above_chance": 0.854,
     "n": 123
    },
-   "CBraMod (LoRA)": {
+   "CBraMod (low-rank adaptation)": {
     "mean": 0.124,
     "frac_above_chance": 0.602,
     "n": 123
@@ -380,8 +391,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -391,15 +402,23 @@
    "fig06_hypotheses_forest_plot.png"
   ],
   "title": "Forest plot delle ipotesi (prima e seconda famiglia)",
-  "desc": "Effetto di ogni ipotesi pre-registrata in punti di BA con IC al 95%; pieno = significativo dopo Holm. Prima famiglia in blu (H1-H4), seconda in arancione (S1-S4).",
+  "desc": "Effetto di ogni ipotesi in punti di BA con IC al 95%; marcatore pieno = significativo dopo Holm (correzione separata per ciascun gruppo di quattro). In blu le ipotesi principali pre-registrate (H1 pretraining di CBraMod, H2 allineamento euclideo di TSception, H3 vantaggio sulle clip viste oltre la memorizzazione, H4 canali di bordo contro canali casuali); in arancione quelle aggiunte dopo (S1 pretraining sulle clip nuove, S2 CBraMod a due fasi sopra il caso sulle nuove, S3 REVE sopra il caso sulle nuove, S4 REVE dipende dal contenuto fuori 4-30 Hz). Nella figura le ipotesi sono indicate per esteso, senza sigle.",
   "numbers": {
-   "S3_reve_nonviste_vs_caso": {
-    "diff_points": 1.85,
+   "S4_reve_fuori_4_30Hz": {
+    "diff_points": 21.53,
     "ci95": [
-     0.48,
-     3.25
+     18.6,
+     24.22
     ],
-    "p_holm": 0.09077739715576172
+    "p_holm": 4.76837158203125e-07
+   },
+   "S3_reve_nonviste_vs_caso": {
+    "diff_points": 1.65,
+    "ci95": [
+     0.38,
+     2.93
+    ],
+    "p_holm": 0.04620703658057339
    },
    "S2_cbramod_dueFasi_nonviste_vs_caso": {
     "diff_points": 0.39,
@@ -451,8 +470,8 @@
    }
   },
   "section": "4.6 Ipotesi pre-registrate",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso; S3 (REVE) provvisoria e S4 (bande di REVE) non ancora disponibile",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "A",
@@ -474,6 +493,7 @@
     "6214a785-results_account2_nbB_1.zip",
     "69469c2c-results_account1_nbA_1.zip",
     "6d21ce9f-results_account1_nbA.zip",
+    "745d55d4-results_nbL_reve_2.zip",
     "7fd16747-results_rotation_nbD_3.zip",
     "aead8b57-results_account1_nbA_4.zip",
     "b1b644ab-results_account1_nbA_3.zip",
@@ -481,14 +501,15 @@
     "c445a764-results_account1_nbA_3.zip",
     "cdd42114-results_nbG_reve_1.zip",
     "dd043cc7-results_account1_nbA_2.zip",
+    "ddd5fed5-results_nbG_reve_5.zip",
     "f2ceb877-results_account2_nbB.zip",
     "f892e24a-results_rotation_nbD_2.zip",
     "fa6dd679-results_nbF_ricetta_pretraining.zip",
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -531,8 +552,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -544,23 +565,23 @@
   "title": "Effetto dell'allineamento per soggetto per famiglia di modelli",
   "desc": "Differenza appaiata (allineato meno non allineato) su split FM, con IC al 95%: EA e z-score per soggetto su feature, modelli compatti e CBraMod.",
   "numbers": {
-   "CBraMod: EA": {
+   "CBraMod: Euclidean alignment": {
     "diff_points": -16.01,
     "p": 2.384185791015625e-07
    },
-   "CBraMod: z-score": {
+   "CBraMod: per-subject z-score": {
     "diff_points": -1.72,
     "p": 0.052229881286621094
    },
-   "EEGNet: EA": {
+   "EEGNet: Euclidean alignment": {
     "diff_points": 19.8,
     "p": 2.384185791015625e-07
    },
-   "TSception: EA": {
+   "TSception: Euclidean alignment": {
     "diff_points": 8.42,
     "p": 4.76837158203125e-07
    },
-   "DE: z-score": {
+   "Differential entropy: per-subject z-score": {
     "diff_points": 4.68,
     "p": 0.004046094748723528
    }
@@ -600,8 +621,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -613,17 +634,17 @@
   "title": "Scala dei protocolli di valutazione",
   "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con clip nuove (leave-clip-out). 23 soggetti di test.",
   "numbers": {
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "split_fm_within": 0.275,
     "split_fm": 0.232,
     "split_fm_lco": 0.145
    },
-   "TSception + EA (10 s)": {
+   "TSception + Euclidean alignment (10-s windows)": {
     "split_fm_within": 0.308,
     "split_fm": 0.214,
     "split_fm_lco": 0.143
    },
-   "EEGNet + EA": {
+   "EEGNet + Euclidean alignment": {
     "split_fm_within": 0.457,
     "split_fm": 0.455,
     "split_fm_lco": 0.115
@@ -671,8 +692,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -684,15 +705,15 @@
   "title": "Riconoscimento della clip contro riconoscimento dell'emozione",
   "desc": "Asse x: BA nel riconoscere quale delle 28 clip si sta guardando (soggetti di test di split FM); asse y: BA sulle emozioni con clip viste. Un punto per modello.",
   "numbers": {
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "clip_identity_ba": 0.174,
     "emotion_seen_ba": 0.27
    },
-   "TSception + EA (10 s)": {
+   "TSception + Euclidean alignment (10-s windows)": {
     "clip_identity_ba": 0.141,
     "emotion_seen_ba": 0.234
    },
-   "EEGNet + EA": {
+   "EEGNet + Euclidean alignment": {
     "clip_identity_ba": 0.515,
     "emotion_seen_ba": 0.513
    },
@@ -700,7 +721,7 @@
     "clip_identity_ba": 0.598,
     "emotion_seen_ba": 0.588
    },
-   "TSception + EA": {
+   "TSception + Euclidean alignment": {
     "clip_identity_ba": 0.144,
     "emotion_seen_ba": 0.247
    }
@@ -742,8 +763,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -755,7 +776,7 @@
   "title": "Lunghezza della finestra: clip viste e clip nuove",
   "desc": "BA nel leave-clip-out su split FM con finestre da 2, 4 e 10 s, clip viste e clip nuove.",
   "numbers": {
-   "DE + z-score": {
+   "Differential entropy + z-score": {
     "seen": {
      "2s": 0.206,
      "4s": 0.238,
@@ -767,7 +788,7 @@
      "10s": 0.145
     }
    },
-   "TSception + EA (10 s)": {
+   "TSception + Euclidean alignment (10-s windows)": {
     "seen": {
      "2s": 0.195,
      "4s": 0.214,
@@ -827,8 +848,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -922,12 +943,13 @@
     "I"
    ],
    "inputs": [
+    "13da8c9b-results_nbH_selfreport_feature_3.zip",
     "24bea583-results_nbI_selfreport_cbramod.zip",
     "2a7f1b9e-results_nbH_selfreport_feature.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -939,7 +961,7 @@
    "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",
    "fig11_heatmap_clip_window_cbramod_lora_r2.png"
   ],
-  "title": "Heatmap clip x finestra, CBraMod (LoRA)",
+  "title": "Heatmap clip x finestra, CBraMod (low-rank adaptation)",
   "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
   "numbers": {
    "seen_mean_pct": 69.2,
@@ -985,8 +1007,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -998,7 +1020,7 @@
    "fig11_heatmap_clip_window_tsception_ea.pdf",
    "fig11_heatmap_clip_window_tsception_ea.png"
   ],
-  "title": "Heatmap clip x finestra, TSception + EA",
+  "title": "Heatmap clip x finestra, TSception + Euclidean alignment",
   "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 5 finestre da 6 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 90 job). Bianco = caso.",
   "numbers": {
    "seen_mean_pct": 28.2,
@@ -1045,8 +1067,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1104,8 +1126,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1117,7 +1139,7 @@
    "fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf",
    "fig11_heatmap_clip_window_eegnet_lawhern_ea.png"
   ],
-  "title": "Heatmap clip x finestra, EEGNet + EA",
+  "title": "Heatmap clip x finestra, EEGNet + Euclidean alignment",
   "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
   "numbers": {
    "seen_mean_pct": 51.1,
@@ -1154,8 +1176,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1167,7 +1189,7 @@
    "fig11_heatmap_clip_window_tsception_ding_ea.pdf",
    "fig11_heatmap_clip_window_tsception_ding_ea.png"
   ],
-  "title": "Heatmap clip x finestra, TSception + EA (10 s)",
+  "title": "Heatmap clip x finestra, TSception + Euclidean alignment (10-s windows)",
   "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
   "numbers": {
    "seen_mean_pct": 23.6,
@@ -1204,8 +1226,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1218,20 +1240,20 @@
    "fig11_heatmap_clip_window_reve_base.png"
   ],
   "title": "Heatmap clip x finestra, REVE",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 6 job). Bianco = caso.",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
   "numbers": {
-   "seen_mean_pct": 45.3,
-   "new_mean_pct": 12.6,
+   "seen_mean_pct": 44.4,
+   "new_mean_pct": 13.1,
    "by_window_pct": {
     "seen": [
-     45.1,
-     45.3,
-     45.6
+     44.7,
+     44.7,
+     43.9
     ],
     "new": [
-     11.3,
-     13.1,
-     13.3
+     12.1,
+     12.9,
+     14.3
     ]
    },
    "best_new_clips": [
@@ -1241,8 +1263,8 @@
    ]
   },
   "section": "4.3 Memorizzazione dello stimolo",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "G",
@@ -1250,11 +1272,13 @@
    ],
    "inputs": [
     "11460f02-results_nbG_reve.zip",
-    "cdd42114-results_nbG_reve_1.zip"
+    "745d55d4-results_nbL_reve_2.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1266,7 +1290,7 @@
    "fig_confusion_de_asym_lr_zsub.pdf",
    "fig_confusion_de_asym_lr_zsub.png"
   ],
-  "title": "Matrici di confusione, DE + z-score",
+  "title": "Matrici di confusione, Differential entropy + z-score",
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
@@ -1318,8 +1342,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1331,7 +1355,7 @@
    "fig_confusion_tsception_ea.pdf",
    "fig_confusion_tsception_ea.png"
   ],
-  "title": "Matrici di confusione, TSception + EA",
+  "title": "Matrici di confusione, TSception + Euclidean alignment",
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
@@ -1383,8 +1407,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1396,7 +1420,7 @@
    "fig_confusion_cbramod_lora_r2.pdf",
    "fig_confusion_cbramod_lora_r2.png"
   ],
-  "title": "Matrici di confusione, CBraMod (LoRA)",
+  "title": "Matrici di confusione, CBraMod (low-rank adaptation)",
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
@@ -1451,8 +1475,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1464,7 +1488,7 @@
    "fig_confusion_eegnet_lawhern_ea.pdf",
    "fig_confusion_eegnet_lawhern_ea.png"
   ],
-  "title": "Matrici di confusione, EEGNet + EA",
+  "title": "Matrici di confusione, EEGNet + Euclidean alignment",
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
@@ -1510,8 +1534,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1578,8 +1602,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  },
  {
@@ -1595,37 +1619,37 @@
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
-    "diag_mean_pct": 45.6,
+    "diag_mean_pct": 45.1,
     "per_class_recall_pct": {
-     "Anger": 39.3,
-     "Disgust": 46.9,
-     "Fear": 57.7,
-     "Sadness": 35.3,
-     "Neutral": 32.6,
-     "Amusement": 55.7,
-     "Inspiration": 46.0,
-     "Joy": 48.6,
-     "Tenderness": 48.7
+     "Anger": 38.4,
+     "Disgust": 48.0,
+     "Fear": 52.3,
+     "Sadness": 38.5,
+     "Neutral": 32.2,
+     "Amusement": 53.8,
+     "Inspiration": 46.4,
+     "Joy": 47.3,
+     "Tenderness": 48.8
     }
    },
    "unseen": {
-    "diag_mean_pct": 12.8,
+    "diag_mean_pct": 12.6,
     "per_class_recall_pct": {
-     "Anger": 7.2,
-     "Disgust": 22.0,
-     "Fear": 10.1,
-     "Sadness": 15.0,
-     "Neutral": 13.8,
-     "Amusement": 16.2,
+     "Anger": 6.4,
+     "Disgust": 22.5,
+     "Fear": 9.5,
+     "Sadness": 16.3,
+     "Neutral": 14.3,
+     "Amusement": 16.7,
      "Inspiration": 7.2,
-     "Joy": 12.6,
-     "Tenderness": 10.9
+     "Joy": 11.0,
+     "Tenderness": 9.7
     }
    }
   },
   "section": "4.3 Memorizzazione dello stimolo",
-  "status": "provvisoria",
-  "status_reason": "coda REVE (notebook G e L) in corso",
+  "status": "definitiva",
+  "status_reason": "",
   "source": {
    "notebooks": [
     "G",
@@ -1633,11 +1657,13 @@
    ],
    "inputs": [
     "11460f02-results_nbG_reve.zip",
-    "cdd42114-results_nbG_reve_1.zip"
+    "745d55d4-results_nbL_reve_2.zip",
+    "cdd42114-results_nbG_reve_1.zip",
+    "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "2155711",
-   "date": "2026-11-29"
+   "code": "4c9abc4",
+   "date": "2026-11-30"
   }
  }
 ]
