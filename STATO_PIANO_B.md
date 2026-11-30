@@ -10,8 +10,9 @@ Ultimo aggiornamento: 2026-11-30 (code G e L di REVE chiuse; notebook H chiuso; 
   `selfreport/`; rianalisi H2 da `analysis/reanalysis_h2_2026-11-29.json`; correlazione r = −0.67 e numeri delle
   figure da `figures/index.json`. I valori delle prime sessioni (log-power, reti senza allineamento,
   BN-α e n0 scelto, recall per classe dell'EMG, Optuna) sono ricalcolati nella sezione «Valori delle prime sessioni»
-  dello stesso `test_clip_nuove_e_paper.md`. Nota: `pianob/hpo/best/cbramod_twophase.json` contiene ancora il trial 27
-  di Optuna; la configurazione usata è il trial 21 della riselezione (§7.4, riga 25 del registro).
+  dello stesso `test_clip_nuove_e_paper.md`. Nota: per la ricetta a due fasi
+  di CBraMod la configurazione usata è il trial 21 della riselezione (§7.4, riga 25 del registro); il file
+  `pianob/hpo/best/cbramod_twophase.json` registra il miglior trial di Optuna (27), poi scartato.
 - La sezione 10 elenca i **valori di passaggio superati** (stime provvisorie, run invalidate, ricette poi cambiate):
   non vanno citati come risultati.
 - La sezione 13 raccoglie i dettagli di implementazione per il capitolo sui metodi.
@@ -156,8 +157,7 @@ split FM per seed, come il codice ufficiale di CBraMod e di REVE (`report.gate1`
 `analysis/finale_2026-11-30/test_clip_nuove_e_paper.md` e nella riga «Gate R» di `risultati.md`). Su split FM ogni
 soggetto ha lo stesso numero di finestre per classe, quindi la BA pooled coincide esattamente con la media per soggetto:
 CBraMod 0.5579 pooled = 0.558 per soggetto; REVE 0.4181 (5 seed del Gate) e 0.4205 (10 seed) in entrambe le
-metriche. Si confrontano con 0.5509 e 0.5646 dei paper. Numero di seed del valore di REVE nel paper: [DA VERIFICARE
-sul paper]. Nelle tabelle REVE «0.420» è la media su 10 seed.
+metriche. Si confrontano con 0.5509 e 0.5646 dei paper. Nelle tabelle REVE «0.420» è la media su 10 seed.
 
 ## 5. Risultati definitivi a 9 classi
 
