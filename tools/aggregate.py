@@ -324,6 +324,81 @@ def new_clip_tests(df) -> list[str]:
     return md
 
 
+def legacy_values(df, jobs) -> list[str]:
+    """Valori delle prime sessioni (notebook A-E) ricalcolati dagli stessi input: log-power, reti senza
+    allineamento, BN-α (n0 scelto in validation), recall per classe nell'ablazione EMG, migliori trial di Optuna."""
+    import json as _json
+    from pianob.eval.stats import paired_test
+    from pianob.data import faced_meta as FM
+
+    def sub(c, p="split_fm", cond="all", v="base", task="emo9"):
+        d = df[(df.config == c) & (df.protocol == p) & (df.test_condition == cond) & (df.task == task)
+               & (df.variant.astype(str) == v)]
+        return (d.groupby("subject").ba_win.mean(), d.seed.nunique()) if not d.empty else (None, 0)
+
+    def fmt(r):
+        return f"diff {r['mean_diff']:+.4f}, IC95 {np.round(r['ci95'], 4).tolist()}, p {r['p']:.3g}"
+
+    md = ["\n## Valori delle prime sessioni ricalcolati (notebook A-E)\n", "### BA per configurazione\n"]
+    for c in ["logpower5_lr", "de_asym_lr", "eegnet_noalign", "eegnet_ea", "tsception_noalign", "tsception_ea",
+              "tsception_ding", "tsception_ding_ea", "eegnet_lawhern", "eegnet_lawhern_ea", "eegnet_cbramod_recipe",
+              "eegnet_lawhern_ea_w4", "eegnet_lawhern_ea_long"]:
+        parts = []
+        for p, cond in (("split_fm", "all"), ("split_fm_lco", "seen"), ("split_fm_lco", "unseen")):
+            x, ns = sub(c, p, cond)
+            if x is not None:
+                t = ""
+                if cond == "unseen":
+                    r = paired_test(x.values, np.full(len(x), 1 / 9), alternative="greater")
+                    t = f" (sopra il caso {fmt(r)}, unilaterale)"
+                parts.append(f"{p}/{cond} {x.mean():.4f} [n {len(x)}, seed {ns}]{t}")
+        if parts:
+            md.append(f"- {c}: " + "; ".join(parts))
+    md.append("\n### Allineamento e BN-α (appaiati, split FM)\n")
+    for a, b in (("eegnet_ea", "eegnet_noalign"), ("tsception_ea", "tsception_noalign"),
+                 ("tsception_ding_ea", "tsception_ding"), ("eegnet_lawhern_ea", "eegnet_lawhern"),
+                 ("eegnet_lawhern", "eegnet_cbramod_recipe"), ("eegnet_lawhern_ea", "eegnet_lawhern_ea_w4")):
+        x, _ = sub(a)
+        y, _ = sub(b)
+        if x is not None and y is not None:
+            j = x.index.intersection(y.index)
+            md.append(f"- {a} - {b}: {fmt(paired_test(x[j].values, y[j].values))}, n {len(j)}")
+    for c, base in (("tsception_ea_bnalpha", "tsception_ea"), ("eegnet_ea_bnalpha", "eegnet_ea")):
+        for p, cond in (("split_fm", "all"), ("split_fm_lco", "unseen"), ("lnso10", "all"), ("lnso10_lco", "unseen")):
+            x, ns = sub(c, p, cond, "bnalpha_session_n0sel")
+            y, _ = sub(base, p, cond)
+            if x is not None and y is not None:
+                j = x.index.intersection(y.index)
+                md.append(f"- {c} (sessione, n0 scelto in validation) [{p}/{cond}]: {x.mean():.4f}; contro {base}: "
+                          f"{fmt(paired_test(x[j].values, y[j].values))}, n {len(j)}")
+    sel = [max(j["bnalpha_val"], key=j["bnalpha_val"].get).rsplit("_n0", 1)[1] for j in jobs
+           if j.get("bnalpha_val") and "__split_fm__" in j["job_id"]]
+    if sel:
+        from collections import Counter
+        md.append(f"- n0 scelto in validation (job su split FM): {dict(Counter(sel))}")
+    md.append("\n### Recall per classe nell'ablazione EMG (split FM, somma delle matrici di confusione dei seed)\n")
+    names = [c.capitalize() for c in FM.CATEGORIES]
+    for c in ("tsception_ea", "cbramod_lora_r2"):
+        for v in ("base", "bp4-30", "bp4-30_noedge"):
+            M = None
+            for j in jobs:
+                q = j["job_id"].split("__")
+                if len(q) == 6 and q[0] == c and q[1] == "split_fm" and q[4] == "emo9" and q[5] == v \
+                        and "confusion_all" in j:
+                    C = np.asarray(j["confusion_all"], float)
+                    M = C if M is None else M + C
+            if M is not None:
+                rec = np.diag(M) / M.sum(1)
+                md.append(f"- {c} [{v}]: " + ", ".join(f"{n} {r:.2f}" for n, r in zip(names, rec)))
+    md.append("\n### Optuna (migliori trial, `pianob/hpo/best/`)\n")
+    for f in sorted((Path(__file__).resolve().parents[1] / "pianob" / "hpo" / "best").glob("*.json")):
+        d = _json.loads(f.read_text())
+        if "params" in d:
+            md.append(f"- {f.stem}: validation {d.get('value', float('nan')):.4f}, trial {d.get('trial')}, completati "
+                      f"{d.get('n_complete')}, potati {d.get('n_pruned')}, parametri {d['params']}")
+    return md
+
+
 def paper_metrics(jobs) -> list[str]:
     """Metriche confrontabili con i paper: BA pooled sulle finestre di test di split FM per seed (come il codice
     ufficiale di CBraMod e di REVE) e media per soggetto. Su split FM ogni soggetto ha lo stesso numero di finestre
@@ -413,6 +488,7 @@ def main():
     md += new_clip_tests(df)
     if jobs:
         md += paper_metrics(jobs)
+        md += legacy_values(df, jobs)
     probes = {j["job_id"]: j["clip_probe"] for j in jobs if "clip_probe" in j}
     for c in compact:
         for k, v in c.get("job_extra", {}).items():

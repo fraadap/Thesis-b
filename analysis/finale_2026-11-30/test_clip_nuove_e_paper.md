@@ -31,3 +31,53 @@
 - cbramod_ft_official (Gate 1, 3 seed; paper CBraMod 0.5509): BA pooled per seed [0.5578, 0.5546, 0.5613], media 0.5579, sd 0.0034
 - reve_base (Gate R2, seed 42-46; paper REVE 0.5646): BA pooled per seed [0.4318, 0.4309, 0.4018, 0.4, 0.4259], media 0.4181, sd 0.0159
 - reve_base (R3, seed 42-51; paper REVE 0.5646): BA pooled per seed [0.4318, 0.4309, 0.4018, 0.4, 0.4259, 0.4313, 0.4199, 0.4194, 0.4287, 0.4151], media 0.4205, sd 0.0118
+
+## Valori delle prime sessioni ricalcolati (notebook A-E)
+
+### BA per configurazione
+
+- logpower5_lr: split_fm/all 0.2002 [n 23, seed 1]; split_fm_lco/seen 0.2133 [n 23, seed 1]; split_fm_lco/unseen 0.1312 [n 23, seed 1] (sopra il caso diff +0.0201, IC95 [0.007, 0.0341], p 0.0121, unilaterale)
+- de_asym_lr: split_fm/all 0.1852 [n 23, seed 1]; split_fm_lco/seen 0.1957 [n 23, seed 1]; split_fm_lco/unseen 0.1197 [n 23, seed 1] (sopra il caso diff +0.0086, IC95 [-0.0086, 0.0276], p 0.416, unilaterale)
+- eegnet_noalign: split_fm/all 0.1312 [n 23, seed 5]
+- eegnet_ea: split_fm/all 0.2290 [n 23, seed 5]; split_fm_lco/seen 0.2601 [n 23, seed 5]; split_fm_lco/unseen 0.1213 [n 23, seed 5] (sopra il caso diff +0.0102, IC95 [-0.0003, 0.021], p 0.0801, unilaterale)
+- tsception_noalign: split_fm/all 0.1282 [n 23, seed 5]
+- tsception_ea: split_fm/all 0.2124 [n 23, seed 5]; split_fm_lco/seen 0.2466 [n 23, seed 5]; split_fm_lco/unseen 0.1295 [n 23, seed 5] (sopra il caso diff +0.0184, IC95 [0.007, 0.0303], p 0.00676, unilaterale)
+- tsception_ding: split_fm/all 0.1376 [n 23, seed 3]
+- tsception_ding_ea: split_fm/all 0.2141 [n 23, seed 3]; split_fm_lco/seen 0.2337 [n 23, seed 3]; split_fm_lco/unseen 0.1427 [n 23, seed 3] (sopra il caso diff +0.0316, IC95 [0.0181, 0.045], p 0.000483, unilaterale)
+- eegnet_lawhern: split_fm/all 0.2573 [n 23, seed 3]; split_fm_lco/seen 0.2424 [n 23, seed 3]; split_fm_lco/unseen 0.1180 [n 23, seed 3] (sopra il caso diff +0.0069, IC95 [-0.0034, 0.0171], p 0.137, unilaterale)
+- eegnet_lawhern_ea: split_fm/all 0.4553 [n 23, seed 3]; split_fm_lco/seen 0.5132 [n 23, seed 3]; split_fm_lco/unseen 0.1149 [n 23, seed 3] (sopra il caso diff +0.0038, IC95 [-0.0053, 0.0123], p 0.158, unilaterale)
+- eegnet_cbramod_recipe: split_fm/all 0.2215 [n 23, seed 3]; split_fm_lco/seen 0.2188 [n 23, seed 3]; split_fm_lco/unseen 0.1194 [n 23, seed 3] (sopra il caso diff +0.0083, IC95 [-0.0023, 0.0191], p 0.112, unilaterale)
+- eegnet_lawhern_ea_w4: split_fm/all 0.2643 [n 23, seed 3]
+- eegnet_lawhern_ea_long: split_fm/all 0.4549 [n 23, seed 3]
+
+### Allineamento e BN-α (appaiati, split FM)
+
+- eegnet_ea - eegnet_noalign: diff +0.0978, IC95 [0.0808, 0.1161], p 2.38e-07, n 23
+- tsception_ea - tsception_noalign: diff +0.0842, IC95 [0.0645, 0.1046], p 4.77e-07, n 23
+- tsception_ding_ea - tsception_ding: diff +0.0765, IC95 [0.053, 0.1007], p 1.03e-05, n 23
+- eegnet_lawhern_ea - eegnet_lawhern: diff +0.1980, IC95 [0.1729, 0.2228], p 2.38e-07, n 23
+- eegnet_lawhern - eegnet_cbramod_recipe: diff +0.0358, IC95 [0.0255, 0.0464], p 4.53e-06, n 23
+- eegnet_lawhern_ea - eegnet_lawhern_ea_w4: diff +0.1909, IC95 [0.1643, 0.2157], p 2.38e-07, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [split_fm/all]: 0.2348; contro tsception_ea: diff +0.0224, IC95 [0.0151, 0.0299], p 9.89e-05, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [split_fm_lco/unseen]: 0.1389; contro tsception_ea: diff +0.0094, IC95 [0.0037, 0.0152], p 0.00345, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [lnso10/all]: 0.2868; contro tsception_ea: diff +0.0276, IC95 [0.0233, 0.0318], p 1.13e-18, n 123
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [lnso10_lco/unseen]: 0.1540; contro tsception_ea: diff +0.0089, IC95 [0.0054, 0.0125], p 1.56e-05, n 123
+- eegnet_ea_bnalpha (sessione, n0 scelto in validation) [split_fm/all]: 0.2396; contro eegnet_ea: diff +0.0107, IC95 [0.0059, 0.0151], p 0.000866, n 23
+- eegnet_ea_bnalpha (sessione, n0 scelto in validation) [split_fm_lco/unseen]: 0.1219; contro eegnet_ea: diff +0.0006, IC95 [-0.0045, 0.0058], p 0.917, n 23
+- n0 scelto in validation (job su split FM): {'32': 28, '128': 14, '8': 46}
+
+### Recall per classe nell'ablazione EMG (split FM, somma delle matrici di confusione dei seed)
+
+- tsception_ea [base]: Anger 0.18, Disgust 0.29, Fear 0.19, Sadness 0.11, Neutral 0.22, Amusement 0.32, Inspiration 0.06, Joy 0.14, Tenderness 0.40
+- tsception_ea [bp4-30]: Anger 0.17, Disgust 0.40, Fear 0.15, Sadness 0.07, Neutral 0.29, Amusement 0.28, Inspiration 0.04, Joy 0.08, Tenderness 0.42
+- tsception_ea [bp4-30_noedge]: Anger 0.18, Disgust 0.37, Fear 0.15, Sadness 0.12, Neutral 0.35, Amusement 0.27, Inspiration 0.03, Joy 0.08, Tenderness 0.34
+- cbramod_lora_r2 [base]: Anger 0.49, Disgust 0.58, Fear 0.72, Sadness 0.38, Neutral 0.42, Amusement 0.63, Inspiration 0.52, Joy 0.65, Tenderness 0.62
+- cbramod_lora_r2 [bp4-30]: Anger 0.18, Disgust 0.31, Fear 0.16, Sadness 0.09, Neutral 0.17, Amusement 0.19, Inspiration 0.14, Joy 0.24, Tenderness 0.16
+- cbramod_lora_r2 [bp4-30_noedge]: Anger 0.18, Disgust 0.10, Fear 0.14, Sadness 0.12, Neutral 0.12, Amusement 0.18, Inspiration 0.17, Joy 0.16, Tenderness 0.26
+
+### Optuna (migliori trial, `pianob/hpo/best/`)
+
+- cbramod_lora_r2: validation 0.6005, trial 21, completati 13, potati 18, parametri {'lr_head': 0.0008154651085285596, 'lr_lora': 0.0003078166541139131, 'lora_rank': 4, 'lora_dropout': 0.2708281123104386, 'weight_decay': 0.0034313566209118397, 'label_smoothing': 0.2, 'warmup_head_epochs': 3, 'head': 'all_patch_reps'}
+- cbramod_twophase: validation 0.6068, trial 27, completati 16, potati 15, parametri {'head': 'flat_official', 'lp_epochs': 3, 'ft_epochs': 50, 'lr_head_lp': 0.002322504041186585, 'lr_backbone_ft': 9.846858230769367e-05, 'lr_head_ft': 0.0005344318145710877, 'warmup_frac': 0.05, 'label_smoothing': 0.1, 'dropout': 0.3222104032339131}
+- eegnet_ea: validation 0.2729, trial 35, completati 20, potati 21, parametri {'lr': 0.002307285984914344, 'weight_decay': 0.0005711167027691999, 'dropout': 0.1105342297586926, 'F1': 8, 'D': 2, 'window_s': 4}
+- tsception_ea: validation 0.2392, trial 50, completati 36, potati 25, parametri {'lr': 0.0021191427603596117, 'weight_decay': 0.000443130164060437, 'dropout': 0.4504366650214302, 'num_T': 9, 'num_S': 15, 'window_s': 6, 'label_smoothing': 0.2, 'batch_size': 32}

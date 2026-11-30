@@ -8,9 +8,10 @@ Ultimo aggiornamento: 2026-11-30 (code G e L di REVE chiuse; notebook H chiuso; 
   ipotesi S, scomposizioni, memorizzazione, confronti appaiati, sonde, Gate R e bande da `risultati.md`; test delle
   clip nuove contro il caso, appaiati sulle clip nuove e metriche dei gate da `test_clip_nuove_e_paper.md`; voti da
   `selfreport/`; rianalisi H2 da `analysis/reanalysis_h2_2026-11-29.json`; correlazione r = −0.67 e numeri delle
-  figure da `figures/index.json`. Fanno eccezione alcuni valori delle sessioni del notebook A–E non rianalizzati
-  dall'aggregatore finale (log-power, BN-α, EEGNet nostro senza EA, per-classe dell'EMG, Optuna): la fonte è la riga
-  del registro (§14) e il rapporto di quella sessione.
+  figure da `figures/index.json`. I valori delle prime sessioni (log-power, reti senza allineamento,
+  BN-α e n0 scelto, recall per classe dell'EMG, Optuna) sono ricalcolati nella sezione «Valori delle prime sessioni»
+  dello stesso `test_clip_nuove_e_paper.md`. Nota: `pianob/hpo/best/cbramod_twophase.json` contiene ancora il trial 27
+  di Optuna; la configurazione usata è il trial 21 della riselezione (§7.4, riga 25 del registro).
 - La sezione 10 elenca i **valori di passaggio superati** (stime provvisorie, run invalidate, ricette poi cambiate):
   non vanno citati come risultati.
 - La sezione 13 raccoglie i dettagli di implementazione per il capitolo sui metodi.
@@ -189,13 +190,13 @@ nessun ottimismo visibile.
 | Modello | Clip viste | Clip nuove | Sopra il caso |
 |---|---|---|---|
 | **23 soggetti** | | | |
-| log-power + LR | 0.213 | 0.131 | +2.0 (p 0.02) |
-| DE | 0.196 | 0.120 | +0.9 (n.s.) |
-| DE + z-score | 0.270 | **0.145** | +3.4 (p 0.006) |
-| EEGNet (nostro) + EA | 0.260 | 0.121 | +1.0 (n.s.) |
-| EEGNet originale (senza EA / + EA) | 0.242 / 0.513 | 0.118 / 0.115 | +0.7 / +0.4 (n.s.) |
-| TSception + EA (6 s) | 0.247 | 0.130 | +1.8 (p 0.01) |
-| TSception originale + EA (10 s) | 0.234 | 0.143 | +3.2 (p 0.001) |
+| log-power + LR | 0.213 | 0.131 | +2.0 (p 0.012) |
+| DE | 0.196 | 0.120 | +0.9 (p 0.42) |
+| DE + z-score | 0.270 | **0.145** | +3.4 (p 0.003) |
+| EEGNet (nostro) + EA | 0.260 | 0.121 | +1.0 (p 0.08) |
+| EEGNet originale (senza EA / + EA) | 0.242 / 0.513 | 0.118 / 0.115 | +0.7 (p 0.14) / +0.4 (p 0.16) |
+| TSception + EA (6 s) | 0.247 | 0.130 | +1.8 (p 0.007) |
+| TSception originale + EA (10 s) | 0.234 | 0.143 | +3.2 (p 5e-4) |
 | CBraMod, ricetta ufficiale | 0.588 | **0.111** | −0.05 (p 0.94) |
 | CBraMod LoRA | 0.558 | 0.112 | n.s. |
 | CBraMod LoRA + EA | 0.450 | 0.123 | +1.2 (p 0.07) |
