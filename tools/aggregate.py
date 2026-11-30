@@ -284,6 +284,65 @@ def plots(df, out: Path):
         plt.close(fig)
 
 
+def new_clip_tests(df) -> list[str]:
+    """Clip nuove contro il caso (Wilcoxon unilaterale per soggetto, IC bootstrap) e confronti appaiati sugli stessi
+    soggetti, per la valenza binaria (caso 0.5) e le 9 classi (caso 1/9)."""
+    from pianob.eval.stats import paired_test
+
+    def sub(c, p, task):
+        d = df[(df.config == c) & (df.protocol == p) & (df.test_condition == "unseen") & (df.task == task)
+               & (df.variant.astype(str) == "base")]
+        return (d.groupby("subject").ba_win.mean(), d.seed.nunique()) if not d.empty else (None, 0)
+
+    md = []
+    for task, ch, cfgs, pairs in (
+            ("val2", 0.5, ["cbramod_ft_official", "reve_base", "de_asym_lr_zsub", "de_asym_lr", "tsception_ea",
+                           "tsception_ea_bnalpha"],
+             [("de_asym_lr_zsub", "cbramod_ft_official"), ("de_asym_lr_zsub", "reve_base"),
+              ("cbramod_ft_official", "reve_base")]),
+            ("emo9", 1 / 9, ["cbramod_ft_official", "cbramod_lora_r2", "reve_base", "de_asym_lr_zsub", "tsception_ea"],
+             [("reve_base", "cbramod_lora_r2"), ("de_asym_lr_zsub", "cbramod_ft_official"),
+              ("de_asym_lr_zsub", "reve_base")])):
+        md.append(f"\n## Clip nuove contro il caso: {task} (caso {ch:.3f}; Wilcoxon unilaterale, IC bootstrap)\n")
+        for p in ("split_fm_lco", "lnso10_lco"):
+            for c in cfgs:
+                s, ns = sub(c, p, task)
+                if s is None:
+                    continue
+                r = paired_test(s.values, np.full(len(s), ch), alternative="greater")
+                md.append(f"- {c} [{p}]: BA {s.mean():.4f}, sopra il caso {r['mean_diff']:+.4f}, IC95 "
+                          f"{np.round(r['ci95'], 4).tolist()}, p {r['p']:.3g}, n {len(s)}, seed {ns}")
+        for a, b in pairs:
+            x, _ = sub(a, "split_fm_lco", task)
+            y, _ = sub(b, "split_fm_lco", task)
+            if x is None or y is None:
+                continue
+            j = x.index.intersection(y.index)
+            r = paired_test(x[j].values, y[j].values)
+            md.append(f"- appaiato {a} - {b} [split_fm_lco]: diff {r['mean_diff']:+.4f}, IC95 "
+                      f"{np.round(r['ci95'], 4).tolist()}, p {r['p']:.3g} (bilaterale), n {len(j)}")
+    return md
+
+
+def paper_metrics(jobs) -> list[str]:
+    """Metriche confrontabili con i paper: BA pooled sulle finestre di test di split FM per seed (come il codice
+    ufficiale di CBraMod e di REVE) e media per soggetto. Su split FM ogni soggetto ha lo stesso numero di finestre
+    per classe, quindi le due coincidono esattamente (stessa media delle recall per classe)."""
+    md = ["\n## Metriche confrontabili con i paper (split FM, 9 classi)\n"]
+    for cfg, ref, groups in (("cbramod_ft_official", "CBraMod 0.5509", [("Gate 1, 3 seed", None)]),
+                             ("reve_base", "REVE 0.5646", [("Gate R2, seed 42-46", range(42, 47)),
+                                                           ("R3, seed 42-51", range(42, 52))])):
+        v = {int(j["job_id"].split("__")[3][1:]): j["pooled_all"]["ba_win"] for j in jobs
+             if j.get("config") == cfg and "__split_fm__" in j["job_id"] and j["job_id"].endswith("__emo9__base")
+             and "pooled_all" in j}
+        for name, rng in groups:
+            x = [v[s] for s in sorted(v) if rng is None or s in rng]
+            if x:
+                md.append(f"- {cfg} ({name}; paper {ref}): BA pooled per seed {[round(a, 4) for a in x]}, media "
+                          f"{np.mean(x):.4f}, sd {np.std(x, ddof=1) if len(x) > 1 else 0:.4f}")
+    return md
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inputs", nargs="+")
@@ -351,6 +410,9 @@ def main():
             md.append(f"- {k}: diff {v['mean_diff']:+.4f}, IC95 {np.round(v['ci95'], 4).tolist()}, "
                       f"peggiorati {v['frac_worse']:.2f}, p {v['p']:.3g} ({v['test']}), n {v['n']}")
     md.append(f"\n## Gate di potenza (lnso10)\n\n{power_gate(df)}\n")
+    md += new_clip_tests(df)
+    if jobs:
+        md += paper_metrics(jobs)
     probes = {j["job_id"]: j["clip_probe"] for j in jobs if "clip_probe" in j}
     for c in compact:
         for k, v in c.get("job_extra", {}).items():
