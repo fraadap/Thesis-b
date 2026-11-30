@@ -842,9 +842,8 @@ FIG_CONFIGS = {
     "F13": ["de_asym_lr_zsub", "tsception_ding_ea", "cbramod_ft_official", "_windows"], "F12": ["_votes"],
 }
 # configurazioni con run ancora in corso: le figure che le usano sono provvisorie
-IN_PROGRESS = {"reve_base": "coda REVE (notebook G e L) in corso"}
-PENDING_NOTES = {"F6": "S3 (REVE) provvisoria e S4 (bande di REVE) non ancora disponibile",
-                 "F3": "REVE assente finché i suoi modelli permutati non sono ripetuti con la ricetta scelta"}
+IN_PROGRESS: dict[str, str] = {}        # config -> motivo (coda ancora in corso)
+PENDING_NOTES: dict[str, str] = {}      # ID figura -> parte ancora mancante
 
 
 def notebooks_of(config: str) -> list[str]:
