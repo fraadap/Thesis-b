@@ -195,8 +195,8 @@ def fig_seen_vs_new(df, out):
     sets = [s for s in sets if s[2]]
     if not sets:
         return None
-    fig, axes = plt.subplots(1, len(sets), figsize=(4.2 * len(sets), 0.55 * max(len(s[2]) for s in sets) + 1.6),
-                             squeeze=False)
+    fig, axes = plt.subplots(1, len(sets), figsize=(5.4 * len(sets), 0.55 * max(len(s[2]) for s in sets) + 1.6),
+                             squeeze=False, gridspec_kw={"wspace": 1.15})
     nums = {}
     for ax, (title, proto, cfgs) in zip(axes[0], sets):
         for i, c in enumerate(cfgs[::-1]):
@@ -234,8 +234,8 @@ F2_CFGS = ["de_asym_lr", "de_asym_lr_zsub", "tsception_noalign", "tsception_ea",
            "eegnet_lawhern", "eegnet_lawhern_ea", "cbramod_ft_official", "cbramod_lora_r2", "reve_base"]
 
 
-F2_OFFSETS = {"tsception_ding_ea": (6, -10), "de_asym_lr_zsub": (6, 6), "cbramod_ft_official": (6, -12),
-              "cbramod_lora_r2": (6, 6), "eegnet_lawhern_ea": (-6, 6)}
+F2_OFFSETS = {"cbramod_ft_official": (5, -11), "cbramod_lora_r2": (5, 4), "tsception_ea": (-5, -10),
+              "tsception_ding_ea": (-5, 4), "eegnet_lawhern": (5, -10)}
 
 
 def fig_shared_vs_new(df, out):
@@ -248,13 +248,14 @@ def fig_shared_vs_new(df, out):
     if len(pts) < 3:
         return None
     fig, ax = plt.subplots(figsize=(5.6, 4.2))
-    for c, x, hx, y, hy in pts:
+    for c, x, hx, y, hy in pts:  # numero accanto al punto, nome in legenda (niente sovrapposizioni)
         col = FAMILY[family(c)][1]
         ax.errorbar(x, y, xerr=hx, yerr=hy, fmt="o", color=col, ms=8, mec="white", mew=1.5, elinewidth=1,
                     capsize=0, zorder=3)
-        dx, dy = F2_OFFSETS.get(c, (6, 4))
-        ax.annotate(label(c), (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8, color=TEXT,
-                    ha="right" if dx < 0 else "left")
+        n = [p[0] for p in pts].index(c) + 1
+        dx, dy = F2_OFFSETS.get(c, (5, 4))
+        ax.annotate(str(n), (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8, color=TEXT,
+                    fontweight="bold", ha="right" if dx < 0 else "left")
     _chance(ax, axis="y", text="Chance")
     ax.axvline(CHANCE9, color=TEXT2, ls="--", lw=1)
     xs, ys = np.array([p[1] for p in pts]), np.array([p[3] for p in pts])
@@ -265,8 +266,12 @@ def fig_shared_vs_new(df, out):
                  fontsize=9)
     from matplotlib.lines import Line2D
     fams = sorted({family(p[0]) for p in pts}, key=list(FAMILY).index)
-    ax.legend([Line2D([], [], marker="o", ls="", color=FAMILY[f][1], ms=7) for f in fams],
-              [FAMILY[f][0] for f in fams], loc="upper right")
+    leg = ax.legend([Line2D([], [], marker="o", ls="", color=FAMILY[f][1], ms=7) for f in fams],
+                    [FAMILY[f][0] for f in fams], loc="upper right")
+    ax.add_artist(leg)
+    ax.legend([Line2D([], [], ls="") for _ in pts], [f"{i + 1}  {label(p[0])}" for i, p in enumerate(pts)],
+              loc="upper left", bbox_to_anchor=(1.02, 1.0), handlelength=0, fontsize=8, title="Models",
+              title_fontsize=8, alignment="left")
     files = _save(fig, out, "fig02_shared_vs_new_clip_accuracy")
     return {"id": "F2", "files": files, "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
             "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti "
@@ -452,7 +457,7 @@ def fig_hypotheses(df, jobs, out, best="cbramod_lora_r2"):
                  fontsize=9)
     from matplotlib.lines import Line2D
     ax.legend([Line2D([], [], marker="o", ls="-", color=c, ms=7) for c in (BLUE, ORANGE)], [g for g, _ in fam],
-              loc="lower right")
+              loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
     files = _save(fig, out, "fig06_hypotheses_forest_plot")
     return {"id": "F6", "files": files, "title": "Forest plot delle ipotesi (prima e seconda famiglia)",
             "desc": "Effetto di ogni ipotesi in punti di BA con IC al 95%; marcatore pieno = significativo dopo Holm "
