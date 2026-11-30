@@ -224,7 +224,7 @@ def fig_seen_vs_new(df, out):
             "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a "
                     "destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), "
                     "cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il "
-                    "valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.454 qui contro 0.418 in F2), perché "
+                    "valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché "
                     "il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i "
                     "modelli più accurati sulle clip viste sono i peggiori sulle nuove.", "numbers": nums}
 
@@ -271,8 +271,8 @@ def fig_shared_vs_new(df, out):
     return {"id": "F2", "files": files, "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
             "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti "
                     "di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto "
-                    "per modello, colori per famiglia. Il valore x di REVE (0.418) è la BA di split FM, diverso dalle "
-                    "'clip viste' del leave-clip-out di F1 (0.454). La correlazione tra le due misure riassume il "
+                    "per modello, colori per famiglia. Il valore x di REVE (0.420) è la BA di split FM, diverso dalle "
+                    "'clip viste' del leave-clip-out di F1 (0.449). La correlazione tra le due misure riassume il "
                     "rovesciamento.",
             "numbers": {"r": round(r, 3), **{label(p[0]): {"shared": round(p[1], 3), "new": round(p[3], 3)} for p in pts}}}
 
@@ -418,7 +418,7 @@ HYP_LABELS = {
     "S1_pretraining_nonviste": "S1  Pretraining helps on new clips",
     "S2_cbramod_dueFasi_nonviste_vs_caso": "S2  CBraMod (LP-FT) above chance, new clips",
     "S3_reve_nonviste_vs_caso": "S3  REVE above chance, new clips",
-    "S4_reve_bande": "S4  REVE uses activity outside 4-30 Hz",
+    "S4_reve_fuori_4_30Hz": "S4  REVE relies on activity outside 4-30 Hz",
 }
 
 
