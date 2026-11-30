@@ -31,15 +31,15 @@ BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = (
 TEXT, TEXT2, GRID, NEUTRAL = "#191919", "#666666", "#e6e6e6", "#efefef"
 
 MODELS = {   # config -> (etichetta, colore)
-    "de_asym_lr": ("DE", BLUE),
-    "de_asym_lr_zsub": ("DE + z-score", BLUE),
+    "de_asym_lr": ("Differential entropy", BLUE),
+    "de_asym_lr_zsub": ("Differential entropy + z-score", BLUE),
     "tsception_noalign": ("TSception", ORANGE),
-    "tsception_ea": ("TSception + EA", ORANGE),
-    "tsception_ding_ea": ("TSception + EA (10 s)", ORANGE),
+    "tsception_ea": ("TSception + Euclidean alignment", ORANGE),
+    "tsception_ding_ea": ("TSception + Euclidean alignment (10-s windows)", ORANGE),
     "eegnet_lawhern": ("EEGNet", AQUA),
-    "eegnet_lawhern_ea": ("EEGNet + EA", AQUA),
+    "eegnet_lawhern_ea": ("EEGNet + Euclidean alignment", AQUA),
     "cbramod_ft_official": ("CBraMod", VIOLET),
-    "cbramod_lora_r2": ("CBraMod (LoRA)", VIOLET),
+    "cbramod_lora_r2": ("CBraMod (low-rank adaptation)", VIOLET),
     "cbramod_scratch_ft_warmup": ("CBraMod, no pretraining", VIOLET),
     "reve_base": ("REVE", MAGENTA),
 }
@@ -410,15 +410,15 @@ def fig_per_subject(df, out):
 
 
 # ------------------------------------------------------------------ F6: forest plot delle ipotesi
-HYP_LABELS = {
-    "H1_pretraining": "H1  Pretraining helps (shared clips)",
-    "H2_allineamento": "H2  Alignment helps (TSception)",
-    "H3_delta_stim_size_corr": "H3  Seen-clip advantage beyond memorization",
-    "H4_emg_vs_controllo": "H4  Edge channels beyond random channels",
-    "S1_pretraining_nonviste": "S1  Pretraining helps on new clips",
-    "S2_cbramod_dueFasi_nonviste_vs_caso": "S2  CBraMod (LP-FT) above chance, new clips",
-    "S3_reve_nonviste_vs_caso": "S3  REVE above chance, new clips",
-    "S4_reve_fuori_4_30Hz": "S4  REVE relies on activity outside 4-30 Hz",
+HYP_LABELS = {   # testi in inglese, senza sigle (le sigle H1-H4 / S1-S4 restano solo nei nomi interni)
+    "H1_pretraining": "Pretraining helps CBraMod (shared clips)",
+    "H2_allineamento": "Euclidean alignment helps TSception",
+    "H3_delta_stim_size_corr": "Seen-clip advantage beyond memorization",
+    "H4_emg_vs_controllo": "Removing edge channels costs more than random channels",
+    "S1_pretraining_nonviste": "Pretraining helps CBraMod on new clips",
+    "S2_cbramod_dueFasi_nonviste_vs_caso": "CBraMod (linear probing, then fine-tuning)\nabove chance on new clips",
+    "S3_reve_nonviste_vs_caso": "REVE above chance on new clips",
+    "S4_reve_fuori_4_30Hz": "REVE relies on activity outside 4-30 Hz",
 }
 
 
@@ -428,8 +428,8 @@ def fig_hypotheses(df, jobs, out, best="cbramod_lora_r2"):
     from aggregate import primary_hypotheses
     from .eval.session02 import second_family
     plt = _plt()
-    fam = [("Main family (Holm, 4 tests)", primary_hypotheses(df, best, jobs)),
-           ("Second family (Holm, 4 tests)", second_family(df, jobs))]
+    fam = [("Main hypotheses (pre-registered)", primary_hypotheses(df, best, jobs)),
+           ("Additional hypotheses (added later)", second_family(df, jobs))]
     rows = [(g, k, v) for g, d in fam for k, v in d.items() if isinstance(v, dict) and "ci95" in v]
     if not rows:
         return None
@@ -441,18 +441,27 @@ def fig_hypotheses(df, jobs, out, best="cbramod_lora_r2"):
         col = BLUE if g.startswith("Main") else ORANGE
         ax.plot([lo, hi], [i, i], color=col, lw=2, solid_capstyle="round")
         ax.plot(m, i, "o", ms=8, color=col if sig else "white", mec=col, mew=2)
-        ax.text(1.02, i, f"{m:+.1f}  p(Holm) {v.get('p_holm', float('nan')):.2g}", transform=ax.get_yaxis_transform(),
+        ax.text(1.02, i, f"{m:+.1f} points, Holm-adjusted p = {v.get('p_holm', float('nan')):.2g}", transform=ax.get_yaxis_transform(),
                 va="center", fontsize=8, color=TEXT2)
         nums[k] = {"diff_points": round(m, 2), "ci95": [round(lo, 2), round(hi, 2)], "p_holm": v.get("p_holm")}
     ax.set_yticks(range(len(rows)), [HYP_LABELS.get(k, k) for _, k, _ in rows[::-1]])
     ax.axvline(0, color=TEXT2, lw=1)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Effect (balanced accuracy points, 95% CI); filled = significant after Holm")
-    ax.set_title("Pre-registered hypotheses", loc="left")
+    ax.set_xlabel("Effect in balanced accuracy points (95% confidence interval)")
+    ax.set_title("Hypothesis tests (filled marker = significant after Holm correction, each group of four)", loc="left",
+                 fontsize=9)
+    from matplotlib.lines import Line2D
+    ax.legend([Line2D([], [], marker="o", ls="-", color=c, ms=7) for c in (BLUE, ORANGE)], [g for g, _ in fam],
+              loc="lower right")
     files = _save(fig, out, "fig06_hypotheses_forest_plot")
     return {"id": "F6", "files": files, "title": "Forest plot delle ipotesi (prima e seconda famiglia)",
-            "desc": "Effetto di ogni ipotesi pre-registrata in punti di BA con IC al 95%; pieno = significativo "
-                    "dopo Holm. Prima famiglia in blu (H1-H4), seconda in arancione (S1-S4).", "numbers": nums}
+            "desc": "Effetto di ogni ipotesi in punti di BA con IC al 95%; marcatore pieno = significativo dopo Holm "
+                    "(correzione separata per ciascun gruppo di quattro). In blu le ipotesi principali pre-registrate "
+                    "(H1 pretraining di CBraMod, H2 allineamento euclideo di TSception, H3 vantaggio sulle clip viste "
+                    "oltre la memorizzazione, H4 canali di bordo contro canali casuali); in arancione quelle aggiunte "
+                    "dopo (S1 pretraining sulle clip nuove, S2 CBraMod a due fasi sopra il caso sulle nuove, S3 REVE "
+                    "sopra il caso sulle nuove, S4 REVE dipende dal contenuto fuori 4-30 Hz). Nella figura le "
+                    "ipotesi sono indicate per esteso, senza sigle.", "numbers": nums}
 
 
 # ------------------------------------------------------------------ F7: pretraining, viste contro nuove
@@ -475,7 +484,7 @@ def fig_pretraining(df, out):
     for x, d in ((0, d_seen), (1, d_new)):
         if d:
             y = np.mean([vals[a][x][0], vals[b][x][0]]) + (0 if x == 0 else 0.05)
-            ax.text(x + (0.1 if x == 0 else -0.1), y, f"pretrained {d['mean_diff'] * 100:+.1f} pts\np = {d['p']:.2g}",
+            ax.text(x + (0.1 if x == 0 else -0.1), y, f"pretrained {d['mean_diff'] * 100:+.1f} points\np = {d['p']:.2g}",
                     ha="left" if x == 0 else "right", va="center", fontsize=8, color=TEXT2)
     ax.set_xticks([0, 1], ["Clips seen in training", "New clips"])
     ax.set_xlim(-0.4, 1.4)
@@ -494,11 +503,11 @@ def fig_pretraining(df, out):
 
 
 # ------------------------------------------------------------------ F8: allineamento per famiglia
-F8_PAIRS = [("DE: z-score", "de_asym_lr_zsub", "de_asym_lr"),
-            ("TSception: EA", "tsception_ea", "tsception_noalign"),
-            ("EEGNet: EA", "eegnet_lawhern_ea", "eegnet_lawhern"),
-            ("CBraMod: z-score", "cbramod_lora_r2_zsub", "cbramod_lora_r2"),
-            ("CBraMod: EA", "cbramod_lora_r2_ea", "cbramod_lora_r2")]
+F8_PAIRS = [("Differential entropy: per-subject z-score", "de_asym_lr_zsub", "de_asym_lr"),
+            ("TSception: Euclidean alignment", "tsception_ea", "tsception_noalign"),
+            ("EEGNet: Euclidean alignment", "eegnet_lawhern_ea", "eegnet_lawhern"),
+            ("CBraMod: per-subject z-score", "cbramod_lora_r2_zsub", "cbramod_lora_r2"),
+            ("CBraMod: Euclidean alignment", "cbramod_lora_r2_ea", "cbramod_lora_r2")]
 
 
 def fig_alignment(df, out):
@@ -753,7 +762,7 @@ def fig_window_length(df, out):
     for ax, cond, title in ((axes[0], "seen", "Clips seen in training"), (axes[1], "unseen", "New clips")):
         for g, v in have.items():
             x, m, h = zip(*[(L, *mci(subj(df, c, "split_fm_lco", cond))) for L, c in sorted(v)])
-            lab = {"tsception_ding_ea": "TSception + EA"}.get(g, label(g))
+            lab = {"tsception_ding_ea": "TSception + Euclidean alignment"}.get(g, label(g))
             ax.errorbar(x, m, yerr=h, marker="o", color=color(g), ms=7, capsize=0, elinewidth=1, label=lab)
             nums.setdefault(label(g), {})[cond] = {f"{L}s": round(mm, 3) for L, mm in zip(x, m)}
         ax.set_xticks([2, 4, 10], ["2 s", "4 s", "10 s"])
@@ -920,16 +929,31 @@ def make_all(df, jobs, paths, out: Path, log=print) -> list[dict]:
 
 
 def write_index(made: list[dict], out: Path, code: str = "", inputs=(), date: str = "") -> None:
-    md = ["# Figure della tesi\n", "Generate da `tools/make_figures.py` (testi delle figure in inglese). BA = balanced "
-          "accuracy per finestra, media per soggetto; IC al 95% sui soggetti.\n",
+    d = out.name
+    md = ["# Figure della tesi\n",
+          "Generate da `tools/make_figures.py`. I testi dentro le figure sono in inglese e senza sigle; le descrizioni "
+          "qui sotto sono in italiano. Ogni figura esiste in PDF (vettoriale, per la tesi) e PNG a 300 dpi, nella "
+          f"cartella `{d}/`.\n",
           f"Generazione: {date}, codice `{code}`. Input: {', '.join('`' + i + '`' for i in inputs)}.\n",
-          "| ID | Sezione della tesi | Stato | File |\n|---|---|---|---|"]
-    md += [f"| {r['id']} | {r.get('section', '')} | {r.get('status', '')} | `{r['files'][0].rsplit('.', 1)[0]}` |"
-           for r in made]
+          "Sigle usate solo in questo indice (non nelle figure): BA = balanced accuracy per finestra, media per "
+          "soggetto; IC = intervallo di confidenza al 95% sui soggetti; split FM = protocollo standard con tutte le 28 "
+          "clip in training e test (23 soggetti di test); leave-clip-out = 1/3 delle clip escluse dal training "
+          "(`split_fm_lco` con 23 soggetti di test, `lnso10_lco` con 10 fold sui 123 soggetti); H1-H4 e S1-S4 = "
+          "ipotesi della prima e della seconda famiglia (vedi F6).\n",
+          "## Nomi dei modelli nelle figure\n", "| Nome nella figura | Configurazione |\n|---|---|"]
+    md += [f"| {lab} | `{cfg}` |" for cfg, (lab, _) in MODELS.items()]
+    md += ["", "## Elenco\n", "| ID | Sezione della tesi | Stato | Titolo | PDF | PNG |\n|---|---|---|---|---|---|"]
+    for r in made:
+        pdf = next((f for f in r["files"] if f.endswith(".pdf")), r["files"][0])
+        png = next((f for f in r["files"] if f.endswith(".png")), r["files"][-1])
+        md.append(f"| [{r['id']}](#{r['id'].lower()}) | {r.get('section', '')} | {r.get('status', '')} | {r['title']} | "
+                  f"[`{d}/{pdf}`]({pdf}) | [`{d}/{png}`]({png}) |")
     md.append("")
     for r in made:
-        md.append(f"## {r['id']} — {r['title']}\n")
-        md.append(f"File: {', '.join('`' + f + '`' for f in r['files'])}\n")
+        md.append(f'<a id="{r["id"].lower()}"></a>\n\n## {r["id"]} — {r["title"]}\n')
+        md.append(f"File: {', '.join(f'[`{d}/{f}`]({f})' for f in r['files'])}\n")
+        if any(f.endswith(".png") for f in r["files"]):
+            md.append(f"![{r['id']}]({next(f for f in r['files'] if f.endswith('.png'))})\n")
         if r.get("section"):
             src = r["source"]
             md.append(f"- Sezione della tesi: {r['section']}")
