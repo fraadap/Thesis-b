@@ -186,6 +186,13 @@ def analyze_sr(sources, votes, n_boot=2000, n_perm=5000, conds=("all", "seen", "
             continue
         Zfull = zmatrix(votes, spec["item"])
         L = bin_label_matrix(votes, task, n_slots)
+        # solo i seed con tutti i fold (un seed con un fold fallito coprirebbe meno clip e le matrici dei seed
+        # non sarebbero confrontabili); i seed incompleti si segnalano e si escludono
+        nmax = max(len(r) for r in by_seed.values())
+        incomplete = sorted(s for s, r in by_seed.items() if len(r) < nmax)
+        if incomplete:
+            log(f"[selfreport] {config}|{protocol}|{task}|{variant}: seed {incomplete} con fold mancanti, esclusi")
+        by_seed = {s: r for s, r in by_seed.items() if len(r) == nmax}
         merged = {s: merge_folds(recs) for s, recs in by_seed.items()}
         perm_merged = {}
         for s, recs in by_seed.items():          # modelli riaddestrati con i residui permutati (feature)
@@ -199,6 +206,8 @@ def analyze_sr(sources, votes, n_boot=2000, n_perm=5000, conds=("all", "seen", "
                 continue
             subj = sorted(set.intersection(*[set(x[2]) for x in mats]))
             clips = mats[0][3]
+            mats = [x for x in mats if np.array_equal(x[3], clips)]          # stesse clip in tutti i seed
+            subj = sorted(set.intersection(*[set(x[2]) for x in mats]))
             Ps = [x[0][np.isin(x[2], subj)] for x in mats]
             Z = mats[0][1][np.isin(mats[0][2], subj)]
             lab = L[np.asarray(subj)][:, clips] if L is not None else None
