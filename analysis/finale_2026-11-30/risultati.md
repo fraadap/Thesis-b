@@ -13,6 +13,8 @@
 | cbramod_ft_official | split_fm | val2 | base | all | 23 | 3 | 0.7285 ± 0.075 (seed sd 0.001) | 0.8062 | 0.4569 | 0.7242 |
 | cbramod_ft_official | split_fm_lco | emo9 | base | seen | 23 | 5 | 0.5885 ± 0.114 (seed sd 0.008) | 0.7684 | 0.5350 | 0.5803 |
 | cbramod_ft_official | split_fm_lco | emo9 | base | unseen | 23 | 5 | 0.1106 ± 0.025 (seed sd 0.005) | 0.1143 | 0.0010 | 0.0988 |
+| cbramod_ft_official | split_fm_lco | sr_argmax8 | base | seen | 23 | 3 | 0.2769 ± 0.104 (seed sd 0.005) | 0.3408 | 0.1467 | 0.2775 |
+| cbramod_ft_official | split_fm_lco | sr_argmax8 | base | unseen | 23 | 3 | 0.1425 ± 0.032 (seed sd 0.009) | 0.1501 | 0.0095 | 0.1711 |
 | cbramod_ft_official | split_fm_lco | sr_aro_bin | base | seen | 23 | 3 | 0.5339 ± 0.035 (seed sd 0.004) | 0.5479 | 0.0664 | 0.5290 |
 | cbramod_ft_official | split_fm_lco | sr_aro_bin | base | unseen | 23 | 3 | 0.5187 ± 0.045 (seed sd 0.015) | 0.5246 | 0.0333 | 0.5243 |
 | cbramod_ft_official | split_fm_lco | sr_val_bin | base | seen | 23 | 3 | 0.5541 ± 0.079 (seed sd 0.006) | 0.5792 | 0.1078 | 0.5500 |
@@ -242,9 +244,15 @@
 | reve_base | split_fm | emo9 | rand8d1 | all | 23 | 1 | 0.4263 ± 0.072 | 0.5648 | 0.3529 | 0.4032 |
 | reve_base | split_fm | emo9 | rand8d2 | all | 23 | 1 | 0.4314 ± 0.083 | 0.5849 | 0.3575 | 0.4140 |
 | reve_base | split_fm | emo9 | temporal4 | all | 23 | 3 | 0.4267 ± 0.083 (seed sd 0.020) | 0.5780 | 0.3499 | 0.4032 |
+| reve_base | split_fm | sr_aro_bin | base | all | 23 | 3 | 0.5317 ± 0.037 (seed sd 0.015) | 0.5419 | 0.0635 | 0.4995 |
+| reve_base | split_fm | sr_val_bin | base | all | 23 | 3 | 0.5438 ± 0.069 (seed sd 0.005) | 0.5631 | 0.0876 | 0.5338 |
 | reve_base | split_fm | val2 | base | all | 23 | 3 | 0.6733 ± 0.051 (seed sd 0.012) | 0.7403 | 0.3466 | 0.6691 |
 | reve_base | split_fm_lco | emo9 | base | seen | 23 | 3 | 0.4495 ± 0.081 (seed sd 0.020) | 0.5575 | 0.3764 | 0.4249 |
 | reve_base | split_fm_lco | emo9 | base | unseen | 23 | 3 | 0.1276 ± 0.033 (seed sd 0.003) | 0.1334 | 0.0184 | 0.0996 |
+| reve_base | split_fm_lco | sr_aro_bin | base | seen | 23 | 3 | 0.5362 ± 0.033 (seed sd 0.015) | 0.5501 | 0.0713 | 0.5112 |
+| reve_base | split_fm_lco | sr_aro_bin | base | unseen | 23 | 3 | 0.5066 ± 0.031 (seed sd 0.005) | 0.5185 | 0.0157 | 0.4973 |
+| reve_base | split_fm_lco | sr_val_bin | base | seen | 23 | 3 | 0.5447 ± 0.067 (seed sd 0.011) | 0.5645 | 0.0891 | 0.5301 |
+| reve_base | split_fm_lco | sr_val_bin | base | unseen | 23 | 3 | 0.5164 ± 0.046 (seed sd 0.004) | 0.5241 | 0.0341 | 0.5102 |
 | reve_base | split_fm_lco | val2 | base | seen | 23 | 3 | 0.7020 ± 0.059 (seed sd 0.002) | 0.7696 | 0.4040 | 0.6946 |
 | reve_base | split_fm_lco | val2 | base | unseen | 23 | 3 | 0.5449 ± 0.039 (seed sd 0.007) | 0.5761 | 0.0898 | 0.5298 |
 | reve_base | split_fm_sizematched | emo9 | draw0 | tk0 | 23 | 3 | 0.3443 ± 0.103 (seed sd 0.008) | 0.4227 | 0.2636 | 0.3023 |
@@ -578,6 +586,7 @@
 ## Indici di scorciatoia
 
 - Δstim cbramod_ft_official [split_fm_lco, emo9]: viste 0.588, non viste 0.111, grezzo 0.4778
+- Δstim cbramod_ft_official [split_fm_lco, sr_argmax8]: viste 0.277, non viste 0.143, grezzo 0.1343
 - Δstim cbramod_ft_official [split_fm_lco, sr_aro_bin]: viste 0.534, non viste 0.519, grezzo 0.0152; permutate viste 0.514 / non viste 0.500; memorizzazione 0.0141; corretto (vs caso) 0.0010; corretto (prompt) 0.0007
 - Δstim cbramod_ft_official [lnso10_lco, sr_aro_bin]: viste 0.542, non viste 0.506, grezzo 0.0355
 - Δstim cbramod_ft_official [split_fm_lco, sr_val_bin]: viste 0.554, non viste 0.508, grezzo 0.0465; permutate viste 0.558 / non viste 0.528; memorizzazione 0.0581; corretto (vs caso) -0.0116; corretto (prompt) 0.0160
@@ -630,6 +639,8 @@
 - Δstim eegnet_lawhern_ea [split_fm_lco, emo9]: viste 0.513, non viste 0.115, grezzo 0.3983; permutate viste 0.491 / non viste 0.092; memorizzazione 0.3798; corretto (vs caso) 0.0185; corretto (prompt) -0.0006
 - Δstim logpower5_lr [split_fm_lco, emo9]: viste 0.213, non viste 0.131, grezzo 0.0820; permutate viste 0.201 / non viste 0.077; memorizzazione 0.0901; corretto (vs caso) -0.0081; corretto (prompt) -0.0422
 - Δstim reve_base [split_fm_lco, emo9]: viste 0.449, non viste 0.128, grezzo 0.3219; permutate viste 0.452 / non viste 0.096; memorizzazione 0.3409; corretto (vs caso) -0.0190; corretto (prompt) -0.0342
+- Δstim reve_base [split_fm_lco, sr_aro_bin]: viste 0.536, non viste 0.507, grezzo 0.0296
+- Δstim reve_base [split_fm_lco, sr_val_bin]: viste 0.545, non viste 0.516, grezzo 0.0283; permutate viste 0.563 / non viste 0.519; memorizzazione 0.0628; corretto (vs caso) -0.0345; corretto (prompt) -0.0159
 - Δstim reve_base [split_fm_lco, val2]: viste 0.702, non viste 0.545, grezzo 0.1571
 - Δstim reve_base_lora16 [split_fm_lco, emo9]: viste 0.452, non viste 0.130, grezzo 0.3216
 - Δstim reve_base_scratch [split_fm_lco, emo9]: viste 0.121, non viste 0.111, grezzo 0.0099
@@ -713,6 +724,88 @@
 
 {'configs': ['tsception_ea', 'de_asym_lr'], 'n': 123, 'sd_diff': 0.058582080411533226, 'mde': 0.014917779705547802, 'mde_over_2pt': False, 'nadeau_bengio': {'k': 10, 'mean': 0.050757149999999994, 't': 7.838838205936604, 'p': 2.6033167891351012e-05}}
 
+
+## Clip nuove contro il caso: val2 (caso 0.500; Wilcoxon unilaterale, IC bootstrap)
+
+- cbramod_ft_official [split_fm_lco]: BA 0.5489, sopra il caso +0.0489, IC95 [0.0266, 0.0721], p 0.000568, n 23, seed 3
+- reve_base [split_fm_lco]: BA 0.5449, sopra il caso +0.0449, IC95 [0.0296, 0.0602], p 7.17e-05, n 23, seed 3
+- de_asym_lr_zsub [split_fm_lco]: BA 0.5471, sopra il caso +0.0471, IC95 [0.0193, 0.0755], p 0.00443, n 23, seed 1
+- de_asym_lr [split_fm_lco]: BA 0.5091, sopra il caso +0.0091, IC95 [-0.0121, 0.0302], p 0.3, n 23, seed 1
+- tsception_ea [split_fm_lco]: BA 0.5147, sopra il caso +0.0147, IC95 [-0.0097, 0.0394], p 0.133, n 23, seed 3
+- de_asym_lr_zsub [lnso10_lco]: BA 0.5575, sopra il caso +0.0575, IC95 [0.0444, 0.0707], p 1.03e-12, n 123, seed 1
+- appaiato de_asym_lr_zsub - cbramod_ft_official [split_fm_lco]: diff -0.0018, IC95 [-0.0306, 0.028], p 0.622 (bilaterale), n 23
+- appaiato de_asym_lr_zsub - reve_base [split_fm_lco]: diff +0.0022, IC95 [-0.0296, 0.0354], p 0.846 (bilaterale), n 23
+- appaiato cbramod_ft_official - reve_base [split_fm_lco]: diff +0.0040, IC95 [-0.0183, 0.0252], p 0.553 (bilaterale), n 23
+
+## Clip nuove contro il caso: emo9 (caso 0.111; Wilcoxon unilaterale, IC bootstrap)
+
+- cbramod_ft_official [split_fm_lco]: BA 0.1106, sopra il caso -0.0005, IC95 [-0.0106, 0.009], p 0.47, n 23, seed 5
+- cbramod_lora_r2 [split_fm_lco]: BA 0.1125, sopra il caso +0.0013, IC95 [-0.0079, 0.0105], p 0.47, n 23, seed 5
+- reve_base [split_fm_lco]: BA 0.1276, sopra il caso +0.0165, IC95 [0.0038, 0.0293], p 0.0154, n 23, seed 3
+- de_asym_lr_zsub [split_fm_lco]: BA 0.1449, sopra il caso +0.0338, IC95 [0.0158, 0.0521], p 0.00281, n 23, seed 1
+- tsception_ea [split_fm_lco]: BA 0.1295, sopra il caso +0.0184, IC95 [0.007, 0.0303], p 0.00676, n 23, seed 5
+- cbramod_lora_r2 [lnso10_lco]: BA 0.1242, sopra il caso +0.0131, IC95 [0.0065, 0.0196], p 0.000111, n 123, seed 1
+- de_asym_lr_zsub [lnso10_lco]: BA 0.1659, sopra il caso +0.0548, IC95 [0.0467, 0.063], p 9.4e-19, n 123, seed 1
+- tsception_ea [lnso10_lco]: BA 0.1451, sopra il caso +0.0340, IC95 [0.0285, 0.0395], p 1.21e-17, n 123, seed 3
+- appaiato reve_base - cbramod_lora_r2 [split_fm_lco]: diff +0.0151, IC95 [0.0024, 0.0283], p 0.0415 (bilaterale), n 23
+- appaiato de_asym_lr_zsub - cbramod_ft_official [split_fm_lco]: diff +0.0343, IC95 [0.0153, 0.0541], p 0.000849 (bilaterale), n 23
+- appaiato de_asym_lr_zsub - reve_base [split_fm_lco]: diff +0.0174, IC95 [-0.0015, 0.0361], p 0.0918 (bilaterale), n 23
+
+## Metriche confrontabili con i paper (split FM, 9 classi)
+
+- cbramod_ft_official (Gate 1, 3 seed; paper CBraMod 0.5509): BA pooled per seed [0.5578, 0.5546, 0.5613], media 0.5579, sd 0.0034
+- reve_base (Gate R2, seed 42-46; paper REVE 0.5646): BA pooled per seed [0.4318, 0.4309, 0.4018, 0.4, 0.4259], media 0.4181, sd 0.0159
+- reve_base (R3, seed 42-51; paper REVE 0.5646): BA pooled per seed [0.4318, 0.4309, 0.4018, 0.4, 0.4259, 0.4313, 0.4199, 0.4194, 0.4287, 0.4151], media 0.4205, sd 0.0118
+
+## Valori delle prime sessioni ricalcolati (notebook A-E)
+
+### BA per configurazione
+
+- logpower5_lr: split_fm/all 0.2002 [n 23, seed 1]; split_fm_lco/seen 0.2133 [n 23, seed 1]; split_fm_lco/unseen 0.1312 [n 23, seed 1] (sopra il caso diff +0.0201, IC95 [0.007, 0.0341], p 0.0121, unilaterale)
+- de_asym_lr: split_fm/all 0.1852 [n 23, seed 1]; split_fm_lco/seen 0.1957 [n 23, seed 1]; split_fm_lco/unseen 0.1197 [n 23, seed 1] (sopra il caso diff +0.0086, IC95 [-0.0086, 0.0276], p 0.416, unilaterale)
+- eegnet_noalign: split_fm/all 0.1312 [n 23, seed 5]
+- eegnet_ea: split_fm/all 0.2290 [n 23, seed 5]; split_fm_lco/seen 0.2601 [n 23, seed 5]; split_fm_lco/unseen 0.1213 [n 23, seed 5] (sopra il caso diff +0.0102, IC95 [-0.0003, 0.021], p 0.0801, unilaterale)
+- tsception_noalign: split_fm/all 0.1282 [n 23, seed 5]
+- tsception_ea: split_fm/all 0.2124 [n 23, seed 5]; split_fm_lco/seen 0.2466 [n 23, seed 5]; split_fm_lco/unseen 0.1295 [n 23, seed 5] (sopra il caso diff +0.0184, IC95 [0.007, 0.0303], p 0.00676, unilaterale)
+- tsception_ding: split_fm/all 0.1376 [n 23, seed 3]
+- tsception_ding_ea: split_fm/all 0.2141 [n 23, seed 3]; split_fm_lco/seen 0.2337 [n 23, seed 3]; split_fm_lco/unseen 0.1427 [n 23, seed 3] (sopra il caso diff +0.0316, IC95 [0.0181, 0.045], p 0.000483, unilaterale)
+- eegnet_lawhern: split_fm/all 0.2573 [n 23, seed 3]; split_fm_lco/seen 0.2424 [n 23, seed 3]; split_fm_lco/unseen 0.1180 [n 23, seed 3] (sopra il caso diff +0.0069, IC95 [-0.0034, 0.0171], p 0.137, unilaterale)
+- eegnet_lawhern_ea: split_fm/all 0.4553 [n 23, seed 3]; split_fm_lco/seen 0.5132 [n 23, seed 3]; split_fm_lco/unseen 0.1149 [n 23, seed 3] (sopra il caso diff +0.0038, IC95 [-0.0053, 0.0123], p 0.158, unilaterale)
+- eegnet_cbramod_recipe: split_fm/all 0.2215 [n 23, seed 3]; split_fm_lco/seen 0.2188 [n 23, seed 3]; split_fm_lco/unseen 0.1194 [n 23, seed 3] (sopra il caso diff +0.0083, IC95 [-0.0023, 0.0191], p 0.112, unilaterale)
+- eegnet_lawhern_ea_w4: split_fm/all 0.2643 [n 23, seed 3]
+- eegnet_lawhern_ea_long: split_fm/all 0.4549 [n 23, seed 3]
+
+### Allineamento e BN-α (appaiati, split FM)
+
+- eegnet_ea - eegnet_noalign: diff +0.0978, IC95 [0.0808, 0.1161], p 2.38e-07, n 23
+- tsception_ea - tsception_noalign: diff +0.0842, IC95 [0.0645, 0.1046], p 4.77e-07, n 23
+- tsception_ding_ea - tsception_ding: diff +0.0765, IC95 [0.053, 0.1007], p 1.03e-05, n 23
+- eegnet_lawhern_ea - eegnet_lawhern: diff +0.1980, IC95 [0.1729, 0.2228], p 2.38e-07, n 23
+- eegnet_lawhern - eegnet_cbramod_recipe: diff +0.0358, IC95 [0.0255, 0.0464], p 4.53e-06, n 23
+- eegnet_lawhern_ea - eegnet_lawhern_ea_w4: diff +0.1909, IC95 [0.1643, 0.2157], p 2.38e-07, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [split_fm/all]: 0.2348; contro tsception_ea: diff +0.0224, IC95 [0.0151, 0.0299], p 9.89e-05, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [split_fm_lco/unseen]: 0.1389; contro tsception_ea: diff +0.0094, IC95 [0.0037, 0.0152], p 0.00345, n 23
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [lnso10/all]: 0.2868; contro tsception_ea: diff +0.0276, IC95 [0.0233, 0.0318], p 1.13e-18, n 123
+- tsception_ea_bnalpha (sessione, n0 scelto in validation) [lnso10_lco/unseen]: 0.1540; contro tsception_ea: diff +0.0089, IC95 [0.0054, 0.0125], p 1.56e-05, n 123
+- eegnet_ea_bnalpha (sessione, n0 scelto in validation) [split_fm/all]: 0.2396; contro eegnet_ea: diff +0.0107, IC95 [0.0059, 0.0151], p 0.000866, n 23
+- eegnet_ea_bnalpha (sessione, n0 scelto in validation) [split_fm_lco/unseen]: 0.1219; contro eegnet_ea: diff +0.0006, IC95 [-0.0045, 0.0058], p 0.917, n 23
+- n0 scelto in validation (job su split FM): {'32': 28, '128': 14, '8': 46}
+
+### Recall per classe nell'ablazione EMG (split FM, somma delle matrici di confusione dei seed)
+
+- tsception_ea [base]: Anger 0.18, Disgust 0.29, Fear 0.19, Sadness 0.11, Neutral 0.22, Amusement 0.32, Inspiration 0.06, Joy 0.14, Tenderness 0.40
+- tsception_ea [bp4-30]: Anger 0.17, Disgust 0.40, Fear 0.15, Sadness 0.07, Neutral 0.29, Amusement 0.28, Inspiration 0.04, Joy 0.08, Tenderness 0.42
+- tsception_ea [bp4-30_noedge]: Anger 0.18, Disgust 0.37, Fear 0.15, Sadness 0.12, Neutral 0.35, Amusement 0.27, Inspiration 0.03, Joy 0.08, Tenderness 0.34
+- cbramod_lora_r2 [base]: Anger 0.49, Disgust 0.58, Fear 0.72, Sadness 0.38, Neutral 0.42, Amusement 0.63, Inspiration 0.52, Joy 0.65, Tenderness 0.62
+- cbramod_lora_r2 [bp4-30]: Anger 0.18, Disgust 0.31, Fear 0.16, Sadness 0.09, Neutral 0.17, Amusement 0.19, Inspiration 0.14, Joy 0.24, Tenderness 0.16
+- cbramod_lora_r2 [bp4-30_noedge]: Anger 0.18, Disgust 0.10, Fear 0.14, Sadness 0.12, Neutral 0.12, Amusement 0.18, Inspiration 0.17, Joy 0.16, Tenderness 0.26
+
+### Optuna (migliori trial, `pianob/hpo/best/`)
+
+- cbramod_lora_r2: validation 0.6005, trial 21, completati 13, potati 18, parametri {'lr_head': 0.0008154651085285596, 'lr_lora': 0.0003078166541139131, 'lora_rank': 4, 'lora_dropout': 0.2708281123104386, 'weight_decay': 0.0034313566209118397, 'label_smoothing': 0.2, 'warmup_head_epochs': 3, 'head': 'all_patch_reps'}
+- cbramod_twophase: validation 0.6068, trial 27, completati 16, potati 15, parametri {'head': 'flat_official', 'lp_epochs': 3, 'ft_epochs': 50, 'lr_head_lp': 0.002322504041186585, 'lr_backbone_ft': 9.846858230769367e-05, 'lr_head_ft': 0.0005344318145710877, 'warmup_frac': 0.05, 'label_smoothing': 0.1, 'dropout': 0.3222104032339131}
+- eegnet_ea: validation 0.2729, trial 35, completati 20, potati 21, parametri {'lr': 0.002307285984914344, 'weight_decay': 0.0005711167027691999, 'dropout': 0.1105342297586926, 'F1': 8, 'D': 2, 'window_s': 4}
+- tsception_ea: validation 0.2392, trial 50, completati 36, potati 25, parametri {'lr': 0.0021191427603596117, 'weight_decay': 0.000443130164060437, 'dropout': 0.4504366650214302, 'num_T': 9, 'num_S': 15, 'window_s': 6, 'label_smoothing': 0.2, 'batch_size': 32}
 ## Sonda dell'identità della clip
 
 - tsception_ea__split_fm__f0__s0__emo9__probe: accuratezza clip 0.105 (caso 0.036), BA da clip->categoria 0.209
@@ -791,7 +884,7 @@
 |---|---|---|---|---|---|
 | cbramod_twophase_pre | 30 | 24.9 | {'lp': 0.8, 'ft': 23.8} | {'lp': 3.0, 'ft': 41.7} | 34.1 |
 | cbramod_twophase_scratch | 12 | 6.4 | {'lp': 0.7, 'ft': 5.5} | {'lp': 3.0, 'ft': 11.2} | 3.2 |
-| reve_base | 82 | 58.2 | {'lp': 13.6, 'ft': 44.1} | {'lp': 20.0, 'ft': 23.3} | 31.3 |
+| reve_base | 108 | 56.0 | {'lp': 13.6, 'ft': 42.0} | {'lp': 19.9, 'ft': 22.2} | 30.1 |
 | reve_base_gradscaler | 3 | 87.5 | {'lp': 17.7, 'ft': 69.4} | {'lp': 20.0, 'ft': 28.3} | 36.3 |
 | reve_base_lora16 | 12 | 50.5 | {'lp': 13.5, 'lora': 36.5} | {'lp': 20.0, 'lora': 24.0} | 32.0 |
 | reve_base_lp | 1 | 17.4 | {'lp': 16.9} | {'lp': 20.0} | 19.0 |
@@ -843,6 +936,11 @@
 | de_asym_lr_zsub_clipres | lnso10_lco | sr_val_res | base | +0.030 | -0.018 | +0.025 / +0.016 | -0.005 / -0.005 | 0.6022795440911818 | 0.56 | -0.000 |
 | de_asym_lr_zsub_clipres | split_fm_lco | sr_aro_res | base | +0.314 | -0.216 | +0.033 / +0.005 | +0.065 / +0.034 | 0.060587882423515295 | 0.85 | -0.022 |
 | de_asym_lr_zsub_clipres | split_fm_lco | sr_val_res | base | -0.050 | +0.003 | -0.004 / -0.007 | +0.005 / +0.013 | 0.45030993801239755 | 0.88 | +0.010 |
+| reve_base | split_fm | sr_aro_bin | base | +0.532 | — | -0.029 / -0.009 | — | — | 0.85 | — |
+| reve_base | split_fm | sr_val_bin | base | +0.626 | — | +0.051 / +0.034 | — | — | 0.88 | — |
+| reve_base | split_fm_lco | sr_aro_bin | base | +0.396 | +0.130 | -0.044 / -0.028 | -0.010 / -0.010 | 0.6822635472905418 | 0.85 | — |
+| reve_base | split_fm_lco | sr_val_bin | base | +0.710 | -0.008 | +0.064 / +0.043 | +0.039 / +0.022 | 0.13017396520695862 | 0.88 | — |
+| reve_base | split_fm_lco | sr_val_bin | perm0 | +0.685 | -0.106 | +0.088 / +0.046 | +0.054 / +0.021 | 0.08418316336732654 | 0.88 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_bin | base | +0.673 | +0.377 | +0.039 / +0.055 | +0.009 / +0.018 | 0.29874025194961007 | 0.70 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_bin | perm0 | +0.650 | +0.048 | +0.009 / +0.022 | -0.017 / +0.008 | 0.8244351129774046 | 0.70 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_res | base | +0.356 | +0.340 | +0.055 / +0.054 | +0.019 / +0.012 | 0.1347730453909218 | 0.70 | — |
@@ -891,12 +989,12 @@
 | de_asym_lr_zsub | split_fm | tk2 | 0.570 | nan |
 | de_asym_lr_zsub | split_fm_lco | seen | 0.545 | 0.588 |
 | de_asym_lr_zsub | split_fm_lco | unseen | 0.522 | 0.547 |
-| reve_base | split_fm | all | nan | 0.673 |
-| reve_base | split_fm | tk0 | nan | 0.690 |
-| reve_base | split_fm | tk1 | nan | 0.650 |
-| reve_base | split_fm | tk2 | nan | 0.680 |
-| reve_base | split_fm_lco | seen | nan | 0.702 |
-| reve_base | split_fm_lco | unseen | nan | 0.545 |
+| reve_base | split_fm | all | 0.544 | 0.673 |
+| reve_base | split_fm | tk0 | 0.532 | 0.690 |
+| reve_base | split_fm | tk1 | 0.568 | 0.650 |
+| reve_base | split_fm | tk2 | 0.542 | 0.680 |
+| reve_base | split_fm_lco | seen | 0.545 | 0.702 |
+| reve_base | split_fm_lco | unseen | 0.516 | 0.545 |
 | tsception_ding_ea | lnso10_lco | seen | 0.547 | nan |
 | tsception_ding_ea | lnso10_lco | unseen | 0.504 | nan |
 | tsception_ding_ea | split_fm | all | 0.516 | nan |

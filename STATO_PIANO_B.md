@@ -1,6 +1,7 @@
 # Stato del Piano B
 
-Ultimo aggiornamento: 2026-11-30 (code G e L di REVE chiuse; notebook H chiuso; coda I con REVE ancora in corso).
+Ultimo aggiornamento: 2026-12-01. **Esperimenti chiusi**: tutte le code completate; della coda I mancano 13 job REVE
+esplorativi, non rilanciati (§2).
 
 **Come usare questo file per scrivere la tesi.**
 - Le sezioni 1–9 riportano **solo valori definitivi**, tutti da file in `analysis/finale_2026-11-30/` (stessi input,
@@ -79,9 +80,15 @@ solo come stub dormienti: `DatasetAdapter`, `stimulus_holdout_plans`). Idee arch
 | F | CBraMod a due fasi (LP poi FT): Optuna, riselezione, Parte A, Parte B (pretraining su clip nuove) | 50 + 43 | ✅ |
 | G + L | REVE-Base: Gate R, diagnosi della ricetta, tutti i protocolli, bande, canali, LoRA, valenza binaria | 69 + 57 | ✅ |
 | H | Sessione 03: voti, DE + z-score e TSception | 606 | ✅ |
-| I | Sessione 03: CBraMod sui voti (completo); REVE sui voti ed emozione votata (esplorativi) | 147 | ⏳ CBraMod completo, REVE in corso |
+| I | Sessione 03: CBraMod sui voti (con l'emozione votata); REVE sui voti (esplorativo) | 134/147 | ✅ chiuso; 13 job REVE non eseguiti (sotto) |
 | J | figure della tesi (solo CPU) | — | ✅ |
 | K | riconoscimento della clip (28 classi), protocollo entro soggetto, finestre da 2 e 4 s | 40 | ✅ |
+
+**Job non eseguiti della coda I (chiusa il 2026-12-01):** REVE emozione votata (`sr_argmax8`, 9 job), REVE arousal
+votato fold 2 seed 2 e i 3 modelli REVE con residui dell'arousal permutati. Cause: pesi mancanti nella sessione col
+notebook vecchio, poi tempo esaurito (l'ultima sessione ha ripetuto i job REVE già fatti perché l'output precedente
+non era tra gli input). Effetto: REVE sull'arousal ha 2 seed completi nelle tabelle 2 × 2 (il seed incompleto è
+escluso automaticamente) e nessun controllo permutato; REVE sull'emozione votata non c'è.
 
 Rimandato: heatmap con finestre scorrevoli (opzione b, `CHECKLIST_PIANO_B.md` riga 17). F_bis non si lancia (regola
 A.4, §7.4).
@@ -454,6 +461,18 @@ Scarto individuale (DE, 123 soggetti): valenza 0.513 / 0.505, arousal 0.517 / 0.
 0.502–0.511. Liking 0.561 / 0.521, familiarità 0.546 / 0.506. Emozione votata (caso 0.125): DE 0.227 / 0.161 (123
 soggetti), 0.194 / 0.155 (23); TSception 0.161 / 0.150 (23).
 
+**Foundation model sui voti, 23 soggetti, leave-clip-out (contro il caso, Wilcoxon unilaterale, IC bootstrap;
+`selfreport/report_selfreport.md` e calcolo dalla `tabella_principale.csv`):**
+| Modello | Valenza votata viste / nuove | Arousal votato viste / nuove | Emozione votata viste / nuove (caso 0.125) |
+|---|---|---|---|
+| CBraMod (3 seed) | 0.554 / 0.508 (+0.8, p 0.30) | 0.534 / **0.519 (+1.9, p 0.006)** | 0.277 / **0.143 (+1.8, p 0.009)** |
+| REVE (3 seed; arousal 2 completi) | 0.545 / 0.516 (+1.6, p 0.06) | 0.536 / 0.507 (+0.7, p 0.05) | non eseguita |
+
+Split FM, valenza votata: CBraMod 0.567, REVE 0.544. Componente entro clip di REVE sulle clip nuove: valenza +0.039 /
++0.022 (p 0.13) contro +0.054 del modello permutato; arousal −0.010: **REVE non legge la componente individuale**.
+Componente tra clip sulle nuove: valenza −0.01, arousal +0.13 (n.s.). Come per le 9 classi, sulle clip viste i
+foundation model seguono la media della clip (tra clip 0.63–0.71) e il guadagno sulle nuove è piccolo o nullo.
+
 **Componente entro clip per CBraMod (123 soggetti, clip nuove):** valenza +0.051 / +0.043 (p 0.002), arousal +0.040
 / +0.030 (p 0.013); ma il modello con residui permutati (split FM leave-clip-out) dà +0.070 sulla valenza (p 0.04):
 **il segnale entro clip di CBraMod non è specifico delle label individuali**. TSception: arousal +0.019 (p 0.13),
@@ -511,7 +530,7 @@ Tabella 7 del paper].
 | REVE LoRA | 0.395 (2 seed) | 0.401 (3 seed) | |
 | REVE senza i 4 frontali | −1.5 (parziale) | −2.9 | 3 seed |
 | CBraMod valenza binaria clip nuove | 0.576 (fold 0, 1 seed) | 0.549 (3 fold × 3 seed) | il fold 0 è il più favorevole |
-| Coda I, REVE | «saltati per costruzione» | 30 + 9 job esplorativi | decisione dell'utente (§7.5) |
+| Coda I, REVE | «saltati per costruzione» | 26 job eseguiti su 39 (§2) | decisione dell'utente (§7.5) |
 | TSception emozione votata | 0.153 / 0.176 | 0.161 / 0.150 | job completati |
 | CBraMod con EA / z-score, primo giro | loss al caso in 13 job su 15 | EA −16.0, z-score −1.7 | scala d'ingresso sbagliata, ripetuti con la scala robusta |
 | 5 job a 4–30 Hz (notebook A) | loss NaN | ripetuti | `inf` in float16 |
@@ -746,6 +765,7 @@ I numeri di questa tabella sono quelli disponibili al momento della sessione. Do
 | 34 | 29/11 | S edge 2 / H (zip) | 583/606 | **Terza famiglia (Holm su 4, DE + z-score, 123 soggetti, clip nuove)**: T1 valenza entro clip +0.029 (p 0.050, Holm 0.15); **T2 arousal entro clip +0.055 (p 0.0006, Holm 0.002)**, ma con l'IC bootstrap incrociato soggetti × clip [−0.003, +0.112] che tocca lo zero e il modello addestrato con i residui permutati a +0.032: della correlazione osservata solo circa +0.02 è specifica; T3 valenza tra clip +0.16 (n.s.); T4 label votata meglio della categoria: no (−3.9 punti). Conferma più pulita: arousal con feature e target residualizzati sulla clip, entro clip sulle nuove +0.046 / +0.039 (p 0.003) contro un modello permutato a −0.002. **Valenza individuale: nulla** (scarto +0.001). Lettura: una piccola componente individuale dell'arousal (r ≈ 0.04–0.05, al livello dell'effetto minimo rilevabile), nessuna per la valenza. **Rianalisi H2** (predizioni a 9 classi di tutte le sessioni, rifatta in locale perché nel notebook era vuota per input mancanti): la valenza e l'arousal implicate dai modelli a 9 classi seguono le medie per clip sulle clip viste (tra clip 0.67–0.93), ma sulle clip nuove la componente individuale è circa 0 (CBraMod LoRA 123 soggetti: +0.011 valenza, −0.016 arousal; TSception −0.009 / +0.036); tra clip sulle nuove CBraMod 0.21 (n.s.), TSception 0.27 (valenza, p 0.08) e 0.39 (arousal, p 0.02). Accuratezza a 9 classi sui trial concordanti contro discordanti: nessuna differenza significativa. Il notebook H ora rifà la rianalisi se l'ha trovata vuota. Mancano 23 job di TSception. |
 | 35 | 29/11 | S edge 2 / H (zip finale) | 606/606 | **Notebook H chiuso.** Terza famiglia e tabelle di DE invariate (T2 arousal entro clip +0.055, Holm 0.002; valenza nulla). Completati i 23 job di TSception: scarto individuale sulle clip nuove (123 soggetti) arousal +0.019 / +0.012 (p 0.13), valenza −0.004 / −0.011 (p 0.58); valenza votata viste 0.547 / nuove 0.504, arousal 0.530 / 0.517; emozione votata (23 soggetti, caso 0.125) viste 0.161 / nuove 0.150. Il controllo con label permutate al training di TSception (un solo modello) dà valori entro clip pari o maggiori dei veri (fino a +0.076 sulle clip nuove con 23 soggetti): con 23 soggetti le stime entro clip di TSception sono rumore. **Lettura finale per la tesi:** la piccola componente individuale dell'arousal si vede solo con DE + z-score a 123 soggetti; TSception non la conferma. La rianalisi H2 nel notebook resta vuota perché H non riceve le predizioni a 9 classi delle altre sessioni: fa fede quella locale (`analysis/reanalysis_h2_2026-11-29.json`). Nessuna figura cambia (F12 usa solo i voti). |
 | 36 | 30/11 | edge 1 / G (quinta sessione) + S edge 2 / L (seconda) | 69/69 + 57/57 | **Coda REVE chiusa.** Gate R: R2 0.418 ± 0.016 (5 seed), R3 0.421 (10 seed): **non passato**, scostamento dichiarato. Leave-clip-out (3 fold × 3 seed): viste 0.449, nuove 0.128; **S3 +1.65 punti sopra il caso (IC [+0.4, +2.9], p Holm 0.046): REVE è l'unico foundation model sopra il caso sulle clip nuove**, ma l'effetto è piccolo e la differenza con CBraMod sulle nuove non è significativa (+1.7, p 0.17). REVE da zero collassa al caso (8 job su 12 con classe costante). **S4 bande**: senza 0–4 Hz (4–30 o 4–47 Hz) REVE perde 21.5 punti (p Holm 5e-7), con 0–30 Hz solo 0.8: anche REVE vive sotto i 4 Hz, ma il calo è 16 punti minore di quello di CBraMod LoRA. Scomposizione (split FM): totale 29.1 punti, quantità di dati 6.8, effetto stimolo a parità di dati 22.3 che **corretto per permutazione diventa +0.6 (p 0.34)**: tutto il vantaggio sulle clip viste è memoria della clip (memorizzazione 34.1 punti, guadagno emotivo −0.3). Sonda di identità della clip: 0.20 (caso 0.036). Canali (3 seed): senza bordo −2.3, senza i 4 frontali −2.9, senza i 4 temporali +0.9, 4 o 8 canali casuali circa 0; con 4–30 Hz, togliere il bordo costa 1.2 punti più di 8 canali casuali. LoRA (rango 16): split FM 0.401, leave-clip-out viste 0.452 / nuove 0.130. **Valenza binaria (3 seed)**: split FM REVE 0.673, CBraMod 0.728; leave-clip-out nuove REVE 0.545, CBraMod 0.549, viste 0.702 e 0.729. Figure rigenerate con tutti gli zip: nessuna voce più provvisoria (F1, F2, F3, F6, F11f, CMf aggiornate). |
+| 37 | 30/11–01/12 | edge R / I (ultime sessioni) | 134/147 | **Coda I chiusa.** Analisi finale corretta (seed con fold mancanti esclusi, `494d52b`). REVE sui voti (23 soggetti, leave-clip-out): valenza viste 0.545 / nuove 0.516 (p 0.06), arousal 0.536 / 0.507; componente entro clip sulle nuove +0.039 (valenza, n.s., permutato +0.054), arousal −0.010. CBraMod emozione votata viste 0.277 / nuove 0.143 (+1.8, p 0.009). 13 job REVE non eseguiti (emozione votata, un fold dell'arousal, permutati dell'arousal): esperimenti chiusi senza rilanciarli. Terza famiglia, ipotesi H e S e figure invariate. |
 
 - **Sessione 01 (2026-11-20).** Pipeline completa: packing, split con asserzioni anti-leakage; baseline su feature,
   EEGNet, TSception, CBraMod (ufficiale, da zero, LoRA, EA/z-score); BN-α, Optuna (SQLite riprendibile, 2 shard),

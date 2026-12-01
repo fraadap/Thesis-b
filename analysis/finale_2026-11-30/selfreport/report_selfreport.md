@@ -44,6 +44,11 @@
 | de_asym_lr_zsub_clipres | lnso10_lco | sr_val_res | base | +0.030 | -0.018 | +0.025 / +0.016 | -0.005 / -0.005 | 0.6022795440911818 | 0.56 | -0.000 |
 | de_asym_lr_zsub_clipres | split_fm_lco | sr_aro_res | base | +0.314 | -0.216 | +0.033 / +0.005 | +0.065 / +0.034 | 0.060587882423515295 | 0.85 | -0.022 |
 | de_asym_lr_zsub_clipres | split_fm_lco | sr_val_res | base | -0.050 | +0.003 | -0.004 / -0.007 | +0.005 / +0.013 | 0.45030993801239755 | 0.88 | +0.010 |
+| reve_base | split_fm | sr_aro_bin | base | +0.532 | — | -0.029 / -0.009 | — | — | 0.85 | — |
+| reve_base | split_fm | sr_val_bin | base | +0.626 | — | +0.051 / +0.034 | — | — | 0.88 | — |
+| reve_base | split_fm_lco | sr_aro_bin | base | +0.396 | +0.130 | -0.044 / -0.028 | -0.010 / -0.010 | 0.6822635472905418 | 0.85 | — |
+| reve_base | split_fm_lco | sr_val_bin | base | +0.710 | -0.008 | +0.064 / +0.043 | +0.039 / +0.022 | 0.13017396520695862 | 0.88 | — |
+| reve_base | split_fm_lco | sr_val_bin | perm0 | +0.685 | -0.106 | +0.088 / +0.046 | +0.054 / +0.021 | 0.08418316336732654 | 0.88 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_bin | base | +0.673 | +0.377 | +0.039 / +0.055 | +0.009 / +0.018 | 0.29874025194961007 | 0.70 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_bin | perm0 | +0.650 | +0.048 | +0.009 / +0.022 | -0.017 / +0.008 | 0.8244351129774046 | 0.70 | — |
 | tsception_ding_ea | lnso10_lco | sr_aro_res | base | +0.356 | +0.340 | +0.055 / +0.054 | +0.019 / +0.012 | 0.1347730453909218 | 0.70 | — |
@@ -92,12 +97,12 @@
 | de_asym_lr_zsub | split_fm | tk2 | 0.570 | nan |
 | de_asym_lr_zsub | split_fm_lco | seen | 0.545 | 0.588 |
 | de_asym_lr_zsub | split_fm_lco | unseen | 0.522 | 0.547 |
-| reve_base | split_fm | all | nan | 0.673 |
-| reve_base | split_fm | tk0 | nan | 0.690 |
-| reve_base | split_fm | tk1 | nan | 0.650 |
-| reve_base | split_fm | tk2 | nan | 0.680 |
-| reve_base | split_fm_lco | seen | nan | 0.702 |
-| reve_base | split_fm_lco | unseen | nan | 0.545 |
+| reve_base | split_fm | all | 0.544 | 0.673 |
+| reve_base | split_fm | tk0 | 0.532 | 0.690 |
+| reve_base | split_fm | tk1 | 0.568 | 0.650 |
+| reve_base | split_fm | tk2 | 0.542 | 0.680 |
+| reve_base | split_fm_lco | seen | 0.545 | 0.702 |
+| reve_base | split_fm_lco | unseen | 0.516 | 0.545 |
 | tsception_ding_ea | lnso10_lco | seen | 0.547 | nan |
 | tsception_ding_ea | lnso10_lco | unseen | 0.504 | nan |
 | tsception_ding_ea | split_fm | all | 0.516 | nan |
