@@ -1,4 +1,4 @@
-# Aggiunta al rapporto finale (stessi input, incluso l'ultimo zip del notebook I)
+# Aggiunta al rapporto finale (stessi input, coda I completa)
 
 ## Clip nuove contro il caso: val2 (caso 0.500; Wilcoxon unilaterale, IC bootstrap)
 
