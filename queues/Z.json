@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "train",
+  "config": "de_asym_lr_zsub",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 0,
+  "task": "val2",
+  "band": null,
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "de_asym_lr_zsub__split_fm__f0__s0__val2__base"
+ }
+]

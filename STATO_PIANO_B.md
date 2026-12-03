@@ -1,6 +1,6 @@
 # Stato del Piano B
 
-Ultimo aggiornamento: 2026-12-01. **Esperimenti chiusi**: tutte le code completate, coda I compresa (147/147).
+Ultimo aggiornamento: 2026-12-01. Code A–L completate (I 147/147). **In esecuzione i notebook X, Y, Z** per completare i confronti (§2).
 
 **Come usare questo file per scrivere la tesi.**
 - Le sezioni 1–9 riportano **solo valori definitivi**, tutti da file in `analysis/finale_2026-11-30/` (stessi input,
@@ -80,6 +80,9 @@ solo come stub dormienti: `DatasetAdapter`, `stimulus_holdout_plans`). Idee arch
 | G + L | REVE-Base: Gate R, diagnosi della ricetta, tutti i protocolli, bande, canali, LoRA, valenza binaria | 69 + 57 | ✅ |
 | H | Sessione 03: voti, DE + z-score e TSception | 606 | ✅ |
 | I | Sessione 03: CBraMod sui voti (con l'emozione votata); REVE sui voti (esplorativo) | 147/147 | ✅ |
+| X | REVE sul leave-clip-out con 123 soggetti (1 seed) | 30 | ⏳ |
+| Y | valenza binaria con 123 soggetti: DE, TSception + EA | 60 | ⏳ |
+| Z | DE + z-score sulla valenza con clip condivise | 1 | ⏳ |
 | J | figure della tesi (solo CPU) | — | ✅ |
 | K | riconoscimento della clip (28 classi), protocollo entro soggetto, finestre da 2 e 4 s | 40 | ✅ |
 

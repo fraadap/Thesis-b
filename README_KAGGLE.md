@@ -118,6 +118,9 @@ Pagina del Dataset `pianob-code` → *New Version* → carica il nuovo `pianob_c
 | `nbI_selfreport_cbramod.ipynb` | Sessione 03, in parallelo a H | Label da self-report con CBraMod (ricetta ufficiale); REVE solo se il Gate R è passato (output del notebook G in input, Internet ON e `HF_TOKEN`). Coda `I` (2+ sessioni) |
 | `nbJ_figures.ipynb` | Figure della tesi | Solo CPU, nessun training. Genera tutte le figure (inglese, PDF e PNG) e `INDEX.md` da **l'ultimo output di ogni notebook** (A-G, poi H, I, K) collegato come input; con `PIANOB_NO_RESTORE` gli input restano in sola lettura. Output `figures_thesis.zip` |
 | `nbK_confronti.ipynb` | Confronti aggiuntivi | Coda `K` (40 job, GPU + 2 worker CPU): riconoscimento della clip (28 classi), protocollo entro soggetto (`split_fm_within`), finestre da 2 e 4 s nel leave-clip-out. Input: dati, codice, pesi di CBraMod |
+| `nbX_reve_lnso10.ipynb` | REVE con 123 soggetti | Coda `X` (30 job, circa 55 min ciascuno, 2 sessioni con GPU T4 x2): REVE sul leave-clip-out a 10 fold. Internet ON e Secret `HF_TOKEN`. Input: dati, codice (+ output della sessione precedente) |
+| `nbY_valenza_lnso10.ipynb` | Valenza con 123 soggetti | Coda `Y` (60 job, GPU + 2 worker CPU, una sessione): valenza binaria sul leave-clip-out a 10 fold per DE e TSception + EA. Input: dati, codice |
+| `nbZ_valenza_de.ipynb` | Valenza di DE + z-score | Coda `Z` (1 job, solo CPU, minuti): valenza binaria su split FM. Input: dati, codice |
 | `nbL_reve.ipynb` | Sessione 02, in parallelo a G | Seconda metà della coda REVE (coda `L`, 57 job): valenza binaria di REVE e CBraMod, canali, LoRA. Stesse impostazioni di G (GPU T4 x2, Internet ON, Secret `HF_TOKEN`). Prima sessione: dati, codice e (consigliato) l'ultimo output di G; poi l'output della sessione precedente di L |
 
 La coda `F_bis` (ablazione della testa) è solo preparata: non c'è un notebook. Si lancia solo se l'aggregatore

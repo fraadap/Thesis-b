@@ -682,10 +682,28 @@ def queue_K() -> list[Job]:
     return J
 
 
+def queue_X() -> list[Job]:
+    """Notebook X: REVE sul leave-clip-out con 123 soggetti (10 fold x 3 fold di clip, 1 seed, come CBraMod
+    LoRA in D), per confrontare REVE e CBraMod sulle clip nuove con piena potenza."""
+    return [Job("train", "reve_base", "lnso10_lco", f, 0, est_min=55) for f in _folds("lnso10_lco")]
+
+
+def queue_Y() -> list[Job]:
+    """Notebook Y: valenza binaria sul leave-clip-out con 123 soggetti per TSception + EA e DE senza z-score
+    (1 seed, come DE + z-score), per completare la tabella della valenza."""
+    return (train_jobs("de_asym_lr", ["lnso10_lco"], [0], task="val2")
+            + train_jobs("tsception_ea", ["lnso10_lco"], [0], task="val2"))
+
+
+def queue_Z() -> list[Job]:
+    """Notebook Z (solo CPU, minuti): DE + z-score sulla valenza binaria con clip condivise (split FM)."""
+    return train_jobs("de_asym_lr_zsub", ["split_fm"], [0], task="val2")
+
+
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z}
 
 
 def main():
