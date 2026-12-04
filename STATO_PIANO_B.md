@@ -1,6 +1,6 @@
 # Stato del Piano B
 
-Ultimo aggiornamento: 2026-12-01. Code A–L completate (I 147/147). **In esecuzione i notebook X, Y, Z** per completare i confronti (§2).
+Ultimo aggiornamento: 2026-12-01. Code A–L completate (I 147/147). Y e Z completati, **X in esecuzione** per completare i confronti (§2).
 
 **Come usare questo file per scrivere la tesi.**
 - Le sezioni 1–9 riportano **solo valori definitivi**, tutti da file in `analysis/finale_2026-11-30/` (stessi input,
@@ -81,8 +81,8 @@ solo come stub dormienti: `DatasetAdapter`, `stimulus_holdout_plans`). Idee arch
 | H | Sessione 03: voti, DE + z-score e TSception | 606 | ✅ |
 | I | Sessione 03: CBraMod sui voti (con l'emozione votata); REVE sui voti (esplorativo) | 147/147 | ✅ |
 | X | REVE sul leave-clip-out con 123 soggetti (1 seed) | 30 | ⏳ |
-| Y | valenza binaria con 123 soggetti: DE, TSception + EA | 60 | ⏳ |
-| Z | DE + z-score sulla valenza con clip condivise | 1 | ⏳ |
+| Y | valenza binaria con 123 soggetti: DE, TSception + EA | 60 | ✅ |
+| Z | DE + z-score sulla valenza con clip condivise | 1 | ✅ |
 | J | figure della tesi (solo CPU) | — | ✅ |
 | K | riconoscimento della clip (28 classi), protocollo entro soggetto, finestre da 2 e 4 s | 40 | ✅ |
 
@@ -350,11 +350,14 @@ negativa = anger, disgust, fear, sadness (12 clip); **le 4 clip neutre sono escl
 | Modello (seed) | Clip condivise | LCO viste | LCO nuove | Nuove contro 0.5 (Wilcoxon unilaterale, IC bootstrap) |
 |---|---|---|---|---|
 | DE (1) | 0.543 | 0.553 | 0.509 | +0.9 [−1.2, +3.0], p 0.30 |
-| DE + z-score (1) | — | — | **0.547** | **+4.7** [+1.9, +7.5], p 0.004 |
+| DE + z-score (1) | 0.580 | — | **0.547** | **+4.7** [+1.9, +7.5], p 0.004 |
 | TSception + EA (3) | 0.556 | 0.586 | 0.515 | +1.5 [−1.0, +3.9], p 0.13 |
 | REVE (3) | 0.673 | 0.702 | **0.545** | **+4.5** [+3.0, +6.0], p 7e-5 |
 | CBraMod (3) | **0.728** | 0.729 | **0.549** | **+4.9** [+2.7, +7.2], p 6e-4 |
 | DE + z-score, 123 soggetti (1) | — | 0.619 | **0.557** | **+5.7** [+4.4, +7.1], p 1e-12 |
+| DE, 123 soggetti (1) | — | 0.574 | 0.532 | +3.2 [+2.0, +4.3], p 6e-7 |
+| TSception + EA, 123 soggetti (1) | — | 0.601 | 0.527 | +2.7 [+1.6, +3.9], p 8e-6 |
+| TSception + EA + BN-α, 123 soggetti (1) | — | 0.617 | 0.532 | +3.2 [+2.0, +4.4], p 1e-6 |
 
 Appaiati sulle clip nuove, stessi 23 soggetti: DE + z-score − CBraMod −0.2 [−3.1, +2.8], p 0.62; DE + z-score − REVE
 +0.2 [−3.0, +3.5], p 0.85; CBraMod − REVE +0.4, p 0.55. Fonte: `analysis/finale_2026-11-30/test_clip_nuove_e_paper.md`.
@@ -364,7 +367,9 @@ Appaiati sulle clip nuove, stessi 23 soggetti: DE + z-score − CBraMod −0.2 [
   foundation model. Il segnale varia per fold di clip (fold 0 il più forte).
 - Con le clip condivise il vantaggio è memorizzazione (TSception: totale +4.1 = dati −1.1 + Δstim^size +5.2, corretto
   +2.2 n.s.; memorizzazione 6.3 punti, DE 5.3).
-- DE + z-score non ha la valenza su split FM né TSception / DE senza z-score su 123 soggetti (non eseguiti).
+- Con 123 soggetti anche DE e TSception superano il caso sulle clip nuove (+2.7–3.2 punti, notebook Y): su 23
+  soggetti l'effetto era troppo piccolo per emergere. DE + z-score resta il migliore (+5.7). DE + z-score su split FM
+  (notebook Z): 0.580 (+8.0 [+5.0, +11.0], p 2e-4).
 - Seed: la regressione logistica (lbfgs, `pianob/experiments/jobs.py`) è deterministica, quindi un solo seed per DE
   è completo e non sottostima la variabilità tra seed (che è zero); le reti hanno 3 seed (5 per CBraMod a 9 classi).
 
@@ -766,6 +771,7 @@ I numeri di questa tabella sono quelli disponibili al momento della sessione. Do
 | 36 | 30/11 | edge 1 / G (quinta sessione) + S edge 2 / L (seconda) | 69/69 + 57/57 | **Coda REVE chiusa.** Gate R: R2 0.418 ± 0.016 (5 seed), R3 0.421 (10 seed): **non passato**, scostamento dichiarato. Leave-clip-out (3 fold × 3 seed): viste 0.449, nuove 0.128; **S3 +1.65 punti sopra il caso (IC [+0.4, +2.9], p Holm 0.046): REVE è l'unico foundation model sopra il caso sulle clip nuove**, ma l'effetto è piccolo e la differenza con CBraMod sulle nuove non è significativa (+1.7, p 0.17). REVE da zero collassa al caso (8 job su 12 con classe costante). **S4 bande**: senza 0–4 Hz (4–30 o 4–47 Hz) REVE perde 21.5 punti (p Holm 5e-7), con 0–30 Hz solo 0.8: anche REVE vive sotto i 4 Hz, ma il calo è 16 punti minore di quello di CBraMod LoRA. Scomposizione (split FM): totale 29.1 punti, quantità di dati 6.8, effetto stimolo a parità di dati 22.3 che **corretto per permutazione diventa +0.6 (p 0.34)**: tutto il vantaggio sulle clip viste è memoria della clip (memorizzazione 34.1 punti, guadagno emotivo −0.3). Sonda di identità della clip: 0.20 (caso 0.036). Canali (3 seed): senza bordo −2.3, senza i 4 frontali −2.9, senza i 4 temporali +0.9, 4 o 8 canali casuali circa 0; con 4–30 Hz, togliere il bordo costa 1.2 punti più di 8 canali casuali. LoRA (rango 16): split FM 0.401, leave-clip-out viste 0.452 / nuove 0.130. **Valenza binaria (3 seed)**: split FM REVE 0.673, CBraMod 0.728; leave-clip-out nuove REVE 0.545, CBraMod 0.549, viste 0.702 e 0.729. Figure rigenerate con tutti gli zip: nessuna voce più provvisoria (F1, F2, F3, F6, F11f, CMf aggiornate). |
 | 37 | 30/11–01/12 | edge R / I (ultime sessioni) | 134/147 | **Coda I chiusa.** Analisi finale corretta (seed con fold mancanti esclusi, `494d52b`). REVE sui voti (23 soggetti, leave-clip-out): valenza viste 0.545 / nuove 0.516 (p 0.06), arousal 0.536 / 0.507; componente entro clip sulle nuove +0.039 (valenza, n.s., permutato +0.054), arousal −0.010. CBraMod emozione votata viste 0.277 / nuove 0.143 (+1.8, p 0.009). 13 job REVE non eseguiti (emozione votata, un fold dell'arousal, permutati dell'arousal): esperimenti chiusi senza rilanciarli. Terza famiglia, ipotesi H e S e figure invariate. |
 | 38 | 01/12 | edge R / I (ultima) | 147/147 | Completati i 13 job REVE mancanti. REVE emozione votata viste 0.234 / nuove 0.134 (+0.9, p 0.17, al caso); arousal votato (3 seed) 0.534 / 0.504 (p 0.09); componente entro clip dell'arousal sulle nuove −0.017, permutato −0.025. Nessuna conclusione cambia. |
+| 39 | 03–04/12 | Y, Z | 60/60, 1/1 | Valenza binaria con 123 soggetti sulle clip nuove: DE 0.532, TSception + EA 0.527 (con BN-α 0.532), tutti sopra il caso (p ≤ 8e-6), sotto DE + z-score (0.557). DE + z-score su split FM 0.580. |
 
 - **Sessione 01 (2026-11-20).** Pipeline completa: packing, split con asserzioni anti-leakage; baseline su feature,
   EEGNet, TSception, CBraMod (ufficiale, da zero, LoRA, EA/z-score); BN-α, Optuna (SQLite riprendibile, 2 shard),
