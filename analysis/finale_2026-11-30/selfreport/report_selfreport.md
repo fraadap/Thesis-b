@@ -83,6 +83,8 @@
 | const_majority | split_fm | all | nan | 0.500 |
 | const_majority | split_fm_lco | seen | nan | 0.500 |
 | const_majority | split_fm_lco | unseen | nan | 0.500 |
+| de_asym_lr | lnso10_lco | seen | nan | 0.574 |
+| de_asym_lr | lnso10_lco | unseen | nan | 0.532 |
 | de_asym_lr | split_fm | all | nan | 0.543 |
 | de_asym_lr | split_fm_lco | seen | nan | 0.553 |
 | de_asym_lr | split_fm_lco | unseen | nan | 0.509 |
@@ -92,10 +94,10 @@
 | de_asym_lr_zsub | lnso10 | tk2 | 0.563 | nan |
 | de_asym_lr_zsub | lnso10_lco | seen | 0.561 | 0.619 |
 | de_asym_lr_zsub | lnso10_lco | unseen | 0.518 | 0.557 |
-| de_asym_lr_zsub | split_fm | all | 0.539 | nan |
-| de_asym_lr_zsub | split_fm | tk0 | 0.536 | nan |
-| de_asym_lr_zsub | split_fm | tk1 | 0.538 | nan |
-| de_asym_lr_zsub | split_fm | tk2 | 0.570 | nan |
+| de_asym_lr_zsub | split_fm | all | 0.539 | 0.580 |
+| de_asym_lr_zsub | split_fm | tk0 | 0.536 | 0.616 |
+| de_asym_lr_zsub | split_fm | tk1 | 0.538 | 0.516 |
+| de_asym_lr_zsub | split_fm | tk2 | 0.570 | 0.607 |
 | de_asym_lr_zsub | split_fm_lco | seen | 0.545 | 0.588 |
 | de_asym_lr_zsub | split_fm_lco | unseen | 0.522 | 0.547 |
 | reve_base | split_fm | all | 0.544 | 0.673 |
@@ -112,6 +114,8 @@
 | tsception_ding_ea | split_fm | tk2 | 0.512 | nan |
 | tsception_ding_ea | split_fm_lco | seen | 0.528 | nan |
 | tsception_ding_ea | split_fm_lco | unseen | 0.510 | nan |
+| tsception_ea | lnso10_lco | seen | nan | 0.601 |
+| tsception_ea | lnso10_lco | unseen | nan | 0.527 |
 | tsception_ea | split_fm | all | nan | 0.556 |
 | tsception_ea | split_fm | tk0 | nan | 0.576 |
 | tsception_ea | split_fm | tk1 | nan | 0.543 |
