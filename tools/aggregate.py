@@ -299,10 +299,13 @@ def new_clip_tests(df) -> list[str]:
             ("val2", 0.5, ["cbramod_ft_official", "reve_base", "de_asym_lr_zsub", "de_asym_lr", "tsception_ea",
                            "tsception_ea_bnalpha"],
              [("de_asym_lr_zsub", "cbramod_ft_official"), ("de_asym_lr_zsub", "reve_base"),
-              ("cbramod_ft_official", "reve_base")]),
-            ("emo9", 1 / 9, ["cbramod_ft_official", "cbramod_lora_r2", "reve_base", "de_asym_lr_zsub", "tsception_ea"],
+              ("cbramod_ft_official", "reve_base"), ("de_asym_lr_zsub", "de_asym_lr"),
+              ("de_asym_lr_zsub", "tsception_ea")]),
+            ("emo9", 1 / 9, ["cbramod_ft_official", "cbramod_lora_r2", "reve_base", "de_asym_lr_zsub", "tsception_ea",
+              "tsception_ea_bnalpha"],
              [("reve_base", "cbramod_lora_r2"), ("de_asym_lr_zsub", "cbramod_ft_official"),
-              ("de_asym_lr_zsub", "reve_base")])):
+              ("de_asym_lr_zsub", "reve_base"), ("de_asym_lr_zsub", "cbramod_lora_r2"),
+              ("tsception_ea", "reve_base")])):
         md.append(f"\n## Clip nuove contro il caso: {task} (caso {ch:.3f}; Wilcoxon unilaterale, IC bootstrap)\n")
         for p in ("split_fm_lco", "lnso10_lco"):
             for c in cfgs:
@@ -312,14 +315,14 @@ def new_clip_tests(df) -> list[str]:
                 r = paired_test(s.values, np.full(len(s), ch), alternative="greater")
                 md.append(f"- {c} [{p}]: BA {s.mean():.4f}, sopra il caso {r['mean_diff']:+.4f}, IC95 "
                           f"{np.round(r['ci95'], 4).tolist()}, p {r['p']:.3g}, n {len(s)}, seed {ns}")
-        for a, b in pairs:
-            x, _ = sub(a, "split_fm_lco", task)
-            y, _ = sub(b, "split_fm_lco", task)
+        for (a, b), p in [(q, p) for p in ("split_fm_lco", "lnso10_lco") for q in pairs]:
+            x, _ = sub(a, p, task)
+            y, _ = sub(b, p, task)
             if x is None or y is None:
                 continue
             j = x.index.intersection(y.index)
             r = paired_test(x[j].values, y[j].values)
-            md.append(f"- appaiato {a} - {b} [split_fm_lco]: diff {r['mean_diff']:+.4f}, IC95 "
+            md.append(f"- appaiato {a} - {b} [{p}]: diff {r['mean_diff']:+.4f}, IC95 "
                       f"{np.round(r['ci95'], 4).tolist()}, p {r['p']:.3g} (bilaterale), n {len(j)}")
     return md
 
