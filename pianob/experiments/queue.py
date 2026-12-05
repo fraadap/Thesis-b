@@ -700,10 +700,16 @@ def queue_Z() -> list[Job]:
     return train_jobs("de_asym_lr_zsub", ["split_fm"], [0], task="val2")
 
 
+def queue_W() -> list[Job]:
+    """Notebook W: CBraMod con la ricetta ufficiale sul leave-clip-out con 123 soggetti (1 seed, quello ufficiale),
+    per confrontarlo con CBraMod LoRA, REVE, TSception e DE + z-score sullo stesso protocollo."""
+    return train_jobs("cbramod_ft_official", ["lnso10_lco"], [3407])
+
+
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W}
 
 
 def main():
