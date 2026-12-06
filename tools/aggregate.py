@@ -305,7 +305,8 @@ def new_clip_tests(df) -> list[str]:
               "tsception_ea_bnalpha"],
              [("reve_base", "cbramod_lora_r2"), ("de_asym_lr_zsub", "cbramod_ft_official"),
               ("de_asym_lr_zsub", "reve_base"), ("de_asym_lr_zsub", "cbramod_lora_r2"),
-              ("tsception_ea", "reve_base")])):
+              ("tsception_ea", "reve_base"), ("reve_base", "cbramod_ft_official"),
+              ("cbramod_ft_official", "cbramod_lora_r2")])):
         md.append(f"\n## Clip nuove contro il caso: {task} (caso {ch:.3f}; Wilcoxon unilaterale, IC bootstrap)\n")
         for p in ("split_fm_lco", "lnso10_lco"):
             for c in cfgs:

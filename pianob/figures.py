@@ -191,8 +191,8 @@ def window_index(subject, clip) -> np.ndarray:
 F1_SETS = [
     ("23 test subjects (80 for training)", "split_fm_lco",
      ["de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea", "cbramod_ft_official", "reve_base"]),
-    ("All 123 subjects (10 subject folds)", "lnso10_lco", ["de_asym_lr_zsub", "tsception_ea", "cbramod_lora_r2",
-                                                          "reve_base"]),
+    ("All 123 subjects (10 subject folds)", "lnso10_lco", ["de_asym_lr_zsub", "tsception_ea", "cbramod_ft_official",
+                                                          "cbramod_lora_r2", "reve_base"]),
 ]
 
 
