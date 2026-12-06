@@ -83,6 +83,7 @@ solo come stub dormienti: `DatasetAdapter`, `stimulus_holdout_plans`). Idee arch
 | X | REVE sul leave-clip-out con 123 soggetti (1 seed) | 30 | ✅ |
 | Y | valenza binaria con 123 soggetti: DE, TSception + EA | 60 | ✅ |
 | Z | DE + z-score sulla valenza con clip condivise | 1 | ✅ |
+| W | CBraMod ricetta ufficiale sul leave-clip-out con 123 soggetti (seed 3407) | 30 | ✅ |
 | J | figure della tesi (solo CPU) | — | ✅ |
 | K | riconoscimento della clip (28 classi), protocollo entro soggetto, finestre da 2 e 4 s | 40 | ✅ |
 
@@ -216,14 +217,16 @@ nessun ottimismo visibile.
 | TSception + EA | 0.281 | 0.145 | +3.4 (IC +2.9/+4.0, p 1e-17; 85%) |
 | CBraMod LoRA (1 seed) | 0.696 | 0.124 | +1.3 (IC +0.7/+2.0, p 1e-4; 60%) |
 | REVE (1 seed) | 0.560 | 0.132 | +2.1 (IC +1.6/+2.7, p 4e-10) |
+| CBraMod, ricetta ufficiale (seed 3407) | 0.732 | 0.116 | +0.5 (IC −0.1/+1.1, p 0.048) |
 
 Confronti sulle clip nuove (123 soggetti): DE + z-score − TSception +2.1 (IC +1.3/+2.9, p 4e-6), − TSception con
 BN-α +1.2 (p 0.005), − CBraMod LoRA +4.2 (IC +3.2/+5.1, p 3e-12); TSception − CBraMod LoRA +2.1 (p 6e-6). Su 23
 soggetti: CBraMod − TSception −1.9 (p 0.035); REVE − CBraMod +1.7 (p 0.17, n.s.); REVE − CBraMod LoRA +1.5
 (IC +0.2/+2.8, p 0.04); DE + z-score − CBraMod +3.4 (p 8e-4), − REVE +1.7 (p 0.09). CBraMod LoRA sui 23 soggetti
 contro il caso: +0.1 (IC −0.8/+1.1, p 0.47); con 123 soggetti +1.3. Con 123 soggetti (notebook X): REVE − CBraMod LoRA +0.8
-(IC +0.05/+1.6, p 0.09); DE + z-score − REVE +3.4 (p 1e-9); TSception − REVE +1.3 (p 0.001). Ordine sulle clip
-nuove con piena potenza: DE + z-score > TSception > REVE ≥ CBraMod LoRA.
+(IC +0.05/+1.6, p 0.09); DE + z-score − REVE +3.4 (p 1e-9); TSception − REVE +1.3 (p 0.001). CBraMod ufficiale (notebook W): − CBraMod LoRA −0.8 (p 0.01), REVE − CBraMod ufficiale
++1.6 (p 9e-5), DE + z-score − CBraMod ufficiale +5.0 (p 2e-14). Ordine sulle clip nuove con piena potenza:
+DE + z-score > TSception > REVE ≥ CBraMod LoRA > CBraMod ufficiale (al caso).
 
 **Lettura:** più un modello è accurato con le clip condivise, meno generalizza (r = −0.67 tra modelli, figura F2).
 Le feature DE partono da 1 Hz (non vedono l'impronta sotto 1 Hz) e sono le migliori sulle clip nuove. Nelle matrici
@@ -775,6 +778,7 @@ I numeri di questa tabella sono quelli disponibili al momento della sessione. Do
 | 38 | 01/12 | edge R / I (ultima) | 147/147 | Completati i 13 job REVE mancanti. REVE emozione votata viste 0.234 / nuove 0.134 (+0.9, p 0.17, al caso); arousal votato (3 seed) 0.534 / 0.504 (p 0.09); componente entro clip dell'arousal sulle nuove −0.017, permutato −0.025. Nessuna conclusione cambia. |
 | 39 | 03–04/12 | Y, Z | 60/60, 1/1 | Valenza binaria con 123 soggetti sulle clip nuove: DE 0.532, TSception + EA 0.527 (con BN-α 0.532), tutti sopra il caso (p ≤ 8e-6), sotto DE + z-score (0.557). DE + z-score su split FM 0.580. |
 | 40 | 04/12 | X | 30/30 | REVE sul leave-clip-out con 123 soggetti: viste 0.560, nuove 0.132 (+2.1 sul caso, p 4e-10); contro CBraMod LoRA +0.8 (p 0.09), sotto DE + z-score (−3.4) e TSception (−1.3). Figura F1 con REVE anche nel pannello dei 123 soggetti. Esperimenti chiusi. |
+| 41 | 06/12 | W | 30/30 | CBraMod ricetta ufficiale con 123 soggetti: viste 0.732, nuove 0.116 (+0.5, p 0.048, IC che tocca lo zero); sotto LoRA (−0.8, p 0.01), REVE (−1.6) e DE + z-score (−5.0). F1 aggiornata. |
 
 - **Sessione 01 (2026-11-20).** Pipeline completa: packing, split con asserzioni anti-leakage; baseline su feature,
   EEGNet, TSception, CBraMod (ufficiale, da zero, LoRA, EA/z-score); BN-α, Optuna (SQLite riprendibile, 2 shard),

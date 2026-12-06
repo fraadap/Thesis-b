@@ -1,4 +1,4 @@
-# Aggiunta al rapporto finale (tutti gli input, notebook X, Y, Z compresi)
+# Aggiunta al rapporto finale (tutti gli input, notebook W, X, Y, Z compresi)
 
 ## Clip nuove contro il caso: val2 (caso 0.500; Wilcoxon unilaterale, IC bootstrap)
 
@@ -25,6 +25,7 @@
 - reve_base [split_fm_lco]: BA 0.1276, sopra il caso +0.0165, IC95 [0.0038, 0.0293], p 0.0154, n 23, seed 3
 - de_asym_lr_zsub [split_fm_lco]: BA 0.1449, sopra il caso +0.0338, IC95 [0.0158, 0.0521], p 0.00281, n 23, seed 1
 - tsception_ea [split_fm_lco]: BA 0.1295, sopra il caso +0.0184, IC95 [0.007, 0.0303], p 0.00676, n 23, seed 5
+- cbramod_ft_official [lnso10_lco]: BA 0.1163, sopra il caso +0.0052, IC95 [-0.0006, 0.0111], p 0.0483, n 123, seed 1
 - cbramod_lora_r2 [lnso10_lco]: BA 0.1242, sopra il caso +0.0131, IC95 [0.0065, 0.0196], p 0.000111, n 123, seed 1
 - reve_base [lnso10_lco]: BA 0.1324, sopra il caso +0.0213, IC95 [0.0155, 0.0271], p 4.34e-10, n 123, seed 1
 - de_asym_lr_zsub [lnso10_lco]: BA 0.1659, sopra il caso +0.0548, IC95 [0.0467, 0.063], p 9.4e-19, n 123, seed 1
@@ -34,10 +35,15 @@
 - appaiato de_asym_lr_zsub - reve_base [split_fm_lco]: diff +0.0174, IC95 [-0.0015, 0.0361], p 0.0918 (bilaterale), n 23
 - appaiato de_asym_lr_zsub - cbramod_lora_r2 [split_fm_lco]: diff +0.0325, IC95 [0.0113, 0.0543], p 0.0214 (bilaterale), n 23
 - appaiato tsception_ea - reve_base [split_fm_lco]: diff +0.0020, IC95 [-0.0126, 0.0158], p 0.687 (bilaterale), n 23
+- appaiato reve_base - cbramod_ft_official [split_fm_lco]: diff +0.0169, IC95 [0.0009, 0.0336], p 0.17 (bilaterale), n 23
+- appaiato cbramod_ft_official - cbramod_lora_r2 [split_fm_lco]: diff -0.0018, IC95 [-0.0116, 0.0079], p 0.731 (bilaterale), n 23
 - appaiato reve_base - cbramod_lora_r2 [lnso10_lco]: diff +0.0082, IC95 [0.0005, 0.016], p 0.092 (bilaterale), n 123
+- appaiato de_asym_lr_zsub - cbramod_ft_official [lnso10_lco]: diff +0.0496, IC95 [0.0399, 0.0593], p 1.83e-14 (bilaterale), n 123
 - appaiato de_asym_lr_zsub - reve_base [lnso10_lco]: diff +0.0335, IC95 [0.0244, 0.0428], p 1.1e-09 (bilaterale), n 123
 - appaiato de_asym_lr_zsub - cbramod_lora_r2 [lnso10_lco]: diff +0.0417, IC95 [0.0321, 0.0512], p 3e-12 (bilaterale), n 123
 - appaiato tsception_ea - reve_base [lnso10_lco]: diff +0.0127, IC95 [0.0051, 0.0203], p 0.00136 (bilaterale), n 123
+- appaiato reve_base - cbramod_ft_official [lnso10_lco]: diff +0.0161, IC95 [0.0089, 0.0234], p 8.65e-05 (bilaterale), n 123
+- appaiato cbramod_ft_official - cbramod_lora_r2 [lnso10_lco]: diff -0.0079, IC95 [-0.0138, -0.0021], p 0.0123 (bilaterale), n 123
 
 ## Metriche confrontabili con i paper (split FM, 9 classi)
 
