@@ -32,7 +32,7 @@
     "seen": 0.56,
     "new": 0.132
    },
-   "CBraMod (low-rank adaptation) (lnso10_lco)": {
+   "CBraMod (LoRA) (lnso10_lco)": {
     "seen": 0.696,
     "new": 0.124
    },
@@ -90,8 +90,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -132,7 +132,7 @@
     "shared": 0.558,
     "new": 0.111
    },
-   "CBraMod (low-rank adaptation)": {
+   "CBraMod (LoRA)": {
     "shared": 0.557,
     "new": 0.112
    },
@@ -182,8 +182,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -215,7 +215,7 @@
     "emotion_gain_seen": 2.2,
     "new_clips_above_chance": 0.4
    },
-   "CBraMod (low-rank adaptation)": {
+   "CBraMod (LoRA)": {
     "memorization": 44.5,
     "emotion_gain_seen": 0.3,
     "new_clips_above_chance": 0.1
@@ -267,8 +267,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -280,7 +280,7 @@
   "title": "L'impronta lenta: curva del passa-alto e bande",
   "desc": "A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta sotto 4 Hz, in gran parte sotto 1 Hz; sopra 30 Hz (EMG) non serve.",
   "numbers": {
-   "CBraMod (low-rank adaptation)": {
+   "CBraMod (LoRA)": {
     "highpass_0Hz": 0.557,
     "highpass_1Hz": 0.259,
     "highpass_2Hz": 0.201,
@@ -340,8 +340,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -363,9 +363,19 @@
     "frac_above_chance": 0.854,
     "n": 123
    },
-   "CBraMod (low-rank adaptation)": {
+   "REVE": {
+    "mean": 0.132,
+    "frac_above_chance": 0.724,
+    "n": 123
+   },
+   "CBraMod (LoRA)": {
     "mean": 0.124,
     "frac_above_chance": 0.602,
+    "n": 123
+   },
+   "CBraMod": {
+    "mean": 0.116,
+    "frac_above_chance": 0.537,
     "n": 123
    }
   },
@@ -399,8 +409,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -516,8 +526,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -560,8 +570,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -629,8 +639,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -700,8 +710,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -771,8 +781,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -856,8 +866,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -958,8 +968,8 @@
     "1c5bda8c-results_nbI_selfreport_cbramod_4.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -971,7 +981,7 @@
    "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",
    "fig11_heatmap_clip_window_cbramod_lora_r2.png"
   ],
-  "title": "Heatmap clip x finestra, CBraMod (low-rank adaptation)",
+  "title": "Heatmap clip x finestra, CBraMod (LoRA)",
   "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
   "numbers": {
    "seen_mean_pct": 69.2,
@@ -1017,8 +1027,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1077,8 +1087,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1091,25 +1101,25 @@
    "fig11_heatmap_clip_window_cbramod_ft_official.png"
   ],
   "title": "Heatmap clip x finestra, CBraMod",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 15 job). Bianco = caso.",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
   "numbers": {
-   "seen_mean_pct": 58.8,
-   "new_mean_pct": 11.5,
+   "seen_mean_pct": 73.2,
+   "new_mean_pct": 12.1,
    "by_window_pct": {
     "seen": [
-     57.8,
-     59.3,
-     59.2
+     73.1,
+     74.9,
+     71.5
     ],
     "new": [
-     10.8,
+     12.3,
      11.9,
-     11.7
+     12.2
     ]
    },
    "best_new_clips": [
-    "Sadness 1",
     "Neutral 3",
+    "Neutral 4",
     "Neutral 2"
    ]
   },
@@ -1136,8 +1146,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1186,8 +1196,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1236,8 +1246,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1287,8 +1297,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1352,8 +1362,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1417,8 +1427,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1430,7 +1440,7 @@
    "fig_confusion_cbramod_lora_r2.pdf",
    "fig_confusion_cbramod_lora_r2.png"
   ],
-  "title": "Matrici di confusione, CBraMod (low-rank adaptation)",
+  "title": "Matrici di confusione, CBraMod (LoRA)",
   "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
@@ -1485,8 +1495,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1544,8 +1554,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1558,34 +1568,34 @@
    "fig_confusion_cbramod_ft_official.png"
   ],
   "title": "Matrici di confusione, CBraMod",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
   "numbers": {
    "seen": {
-    "diag_mean_pct": 59.0,
+    "diag_mean_pct": 73.4,
     "per_class_recall_pct": {
-     "Anger": 54.9,
-     "Disgust": 58.6,
-     "Fear": 72.6,
-     "Sadness": 45.8,
-     "Neutral": 53.2,
-     "Amusement": 62.9,
-     "Inspiration": 57.1,
-     "Joy": 66.8,
-     "Tenderness": 59.2
+     "Anger": 74.9,
+     "Disgust": 71.5,
+     "Fear": 76.2,
+     "Sadness": 59.9,
+     "Neutral": 68.2,
+     "Amusement": 77.8,
+     "Inspiration": 74.2,
+     "Joy": 79.6,
+     "Tenderness": 78.2
     }
    },
    "unseen": {
-    "diag_mean_pct": 11.0,
+    "diag_mean_pct": 11.6,
     "per_class_recall_pct": {
-     "Anger": 8.9,
-     "Disgust": 10.8,
-     "Fear": 8.6,
-     "Sadness": 18.5,
-     "Neutral": 24.0,
-     "Amusement": 10.0,
-     "Inspiration": 4.5,
-     "Joy": 7.5,
-     "Tenderness": 6.2
+     "Anger": 11.2,
+     "Disgust": 11.6,
+     "Fear": 7.0,
+     "Sadness": 17.3,
+     "Neutral": 27.9,
+     "Amusement": 11.1,
+     "Inspiration": 6.4,
+     "Joy": 7.2,
+     "Tenderness": 4.4
     }
    }
   },
@@ -1612,8 +1622,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  },
  {
@@ -1672,8 +1682,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "46080fd",
-   "date": "2026-12-06"
+   "code": "c1ddbae",
+   "date": "2026-12-10"
   }
  }
 ]

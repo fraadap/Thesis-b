@@ -570,6 +570,8 @@ Tabella 7 del paper].
 
 ## 12. Figure della tesi
 
+Convenzioni (2026-12-10): nessun titolo dentro le figure (il modello e il protocollo vanno nella didascalia), termini allineati al testo: "seen/unseen clips", "permuted labels", "CBraMod (LoRA)". F1: valori delle clip non viste a sinistra della linea del caso. F5 include REVE e CBraMod ufficiale (123 soggetti). Mappa di calore e matrice di confusione di CBraMod ufficiale ora su 123 soggetti (lnso10_lco).
+
 File in `figures/` (PDF vettoriale + PNG a 300 dpi), indice completo con percorsi, sezione della tesi, stato e fonte
 dei numeri in `figures/INDEX.md`. I testi dentro le figure sono in inglese e senza sigle (nomi dei modelli per
 esteso, ipotesi descritte a parole). Tutte le figure sono **definitive** (generate il 2026-11-30 da tutti gli zip).

@@ -39,7 +39,7 @@ MODELS = {   # config -> (etichetta, colore)
     "eegnet_lawhern": ("EEGNet", AQUA),
     "eegnet_lawhern_ea": ("EEGNet + Euclidean alignment", AQUA),
     "cbramod_ft_official": ("CBraMod", VIOLET),
-    "cbramod_lora_r2": ("CBraMod (low-rank adaptation)", VIOLET),
+    "cbramod_lora_r2": ("CBraMod (LoRA)", VIOLET),
     "cbramod_scratch_ft_warmup": ("CBraMod, no pretraining", VIOLET),
     "reve_base": ("REVE", MAGENTA),
 }
@@ -214,7 +214,7 @@ def fig_seen_vs_new(df, out):
             ax.errorbar(mu, i, xerr=hu, fmt="o", mfc="white", mec=color(c), mew=2, color=color(c), ms=8,
                         capsize=0, zorder=3)
             ax.text(ms + hs + 0.012, i, f"{ms:.2f}", va="center", fontsize=8, color=TEXT2)
-            ax.text(mu - hu - 0.012, i, f"{mu:.2f}", va="center", ha="right", fontsize=8, color=TEXT2)
+            ax.text(min(mu - hu, 1 / 9) - 0.012, i, f"{mu:.2f}", va="center", ha="right", fontsize=8, color=TEXT2)
             nums[f"{label(c)} ({proto})"] = {"seen": round(ms, 3), "new": round(mu, 3)}
         ax.set_yticks(range(len(cfgs)), [label(c) for c in cfgs[::-1]])
         ax.set_xlim(0.0, max(0.8, ax.get_xlim()[1]))
@@ -225,12 +225,12 @@ def fig_seen_vs_new(df, out):
     from matplotlib.lines import Line2D
     fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
                 Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7)],
-               ["Clips seen in training", "New clips"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
+               ["Seen clips", "Unseen clips"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
     fig.legends[-1].remove()
     fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
                 Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7),
                 Line2D([], [], color=TEXT2, ls="--", lw=1)],
-               ["Clips seen in training", "New clips", "Chance level (1/9)"], loc="upper center", ncol=3,
+               ["Seen clips", "Unseen clips", "Chance level (1/9)"], loc="upper center", ncol=3,
                bbox_to_anchor=(0.5, 1.06))
     files = _save(fig, out, "fig01_seen_vs_new_clips")
     return {"id": "F1", "files": files, "title": "Clip viste contro clip nuove per modello",
@@ -274,9 +274,8 @@ def fig_shared_vs_new(df, out):
     xs, ys = np.array([p[1] for p in pts]), np.array([p[3] for p in pts])
     r = float(np.corrcoef(xs, ys)[0, 1])
     ax.set_xlabel("Balanced accuracy, clips shared with training (standard split)")
-    ax.set_ylabel("Balanced accuracy, new clips (leave-clip-out)")
-    ax.set_title(f"Higher accuracy on shared clips does not transfer to new clips (r = {r:.2f})", loc="left",
-                 fontsize=9)
+    ax.set_ylabel("Balanced accuracy, unseen clips (leave-clip-out)")
+    ax.text(0.98, 0.02, f"r = {r:.2f}", transform=ax.transAxes, ha="right", va="bottom", fontsize=9, color=TEXT2)
     from matplotlib.lines import Line2D
     fams = sorted({family(p[0]) for p in pts}, key=list(FAMILY).index)
     leg = ax.legend([Line2D([], [], marker="o", ls="", color=FAMILY[f][1], ms=7) for f in fams],
@@ -319,8 +318,8 @@ def fig_decomposition(df, out):
         del seen
     if not comps:
         return None
-    names = ["Clip memorization\n(seen clips, shuffled labels)", "Emotion gain on seen clips\n(true - shuffled labels)",
-             "Generalization to new clips\n(above chance)"]
+    names = ["Clip memorization\n(seen clips, permuted labels)", "Emotion gain on seen clips\n(true - permuted labels)",
+             "Generalization to unseen clips\n(above chance)"]
     cols = [YELLOW, ORANGE, BLUE]
     fig, ax = plt.subplots(figsize=(1.45 * len(comps) + 2.5, 3.8))
     w = 0.26
@@ -338,7 +337,6 @@ def fig_decomposition(df, out):
     ax.set_xticks(x, [wlabel(cc[0], 15) for cc in comps], fontsize=8)
     ax.grid(axis="x", visible=False)
     ax.set_ylabel("Balanced accuracy points above chance")
-    ax.set_title("What the accuracy above chance is made of (23 test subjects, leave-clip-out)", loc="left")
     ax.legend(loc="upper left", fontsize=7.5, ncol=3, bbox_to_anchor=(0, -0.2))
     files = _save(fig, out, "fig03_accuracy_decomposition")
     return {"id": "F3", "files": files, "title": "Di cosa è fatta l'accuratezza sopra il caso",
@@ -401,7 +399,7 @@ def fig_highpass(df, out):
 # ------------------------------------------------------------------ F5: distribuzione per soggetto
 def fig_per_subject(df, out):
     plt = _plt()
-    cfgs = [c for c in ("de_asym_lr_zsub", "tsception_ea", "cbramod_lora_r2")
+    cfgs = [c for c in ("de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official")
             if subj(df, c, "lnso10_lco", "unseen") is not None]
     if not cfgs:
         return None
@@ -419,8 +417,7 @@ def fig_per_subject(df, out):
                                      for c in cfgs])
     ax.grid(axis="x", visible=False)
     _chance(ax, axis="y")
-    ax.set_ylabel("Balanced accuracy, new clips (per subject)")
-    ax.set_title("New clips: one point per subject (123 subjects)", loc="left")
+    ax.set_ylabel("Balanced accuracy, unseen clips (per subject)")
     files = _save(fig, out, "fig05_new_clips_per_subject")
     return {"id": "F5", "files": files, "title": "Clip nuove: distribuzione per soggetto",
             "desc": "BA sulle clip nuove per ciascuno dei 123 soggetti (leave-clip-out con 10 fold di soggetti), "
@@ -433,9 +430,9 @@ HYP_LABELS = {   # testi in inglese, senza sigle (le sigle H1-H4 / S1-S4 restano
     "H2_allineamento": "Euclidean alignment helps TSception",
     "H3_delta_stim_size_corr": "Seen-clip advantage beyond memorization",
     "H4_emg_vs_controllo": "Removing edge channels costs more than random channels",
-    "S1_pretraining_nonviste": "Pretraining helps CBraMod on new clips",
-    "S2_cbramod_dueFasi_nonviste_vs_caso": "CBraMod (linear probing, then fine-tuning)\nabove chance on new clips",
-    "S3_reve_nonviste_vs_caso": "REVE above chance on new clips",
+    "S1_pretraining_nonviste": "Pretraining helps CBraMod on unseen clips",
+    "S2_cbramod_dueFasi_nonviste_vs_caso": "CBraMod (linear probing, then fine-tuning)\nabove chance on unseen clips",
+    "S3_reve_nonviste_vs_caso": "REVE above chance on unseen clips",
     "S4_reve_fuori_4_30Hz": "REVE relies on activity outside 4-30 Hz",
 }
 
@@ -466,8 +463,6 @@ def fig_hypotheses(df, jobs, out, best="cbramod_lora_r2"):
     ax.axvline(0, color=TEXT2, lw=1)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Effect in balanced accuracy points (95% confidence interval)")
-    ax.set_title("Hypothesis tests (filled marker = significant after Holm correction, each group of four)", loc="left",
-                 fontsize=9)
     from matplotlib.lines import Line2D
     ax.legend([Line2D([], [], marker="o", ls="-", color=c, ms=7) for c in (BLUE, ORANGE)], [g for g, _ in fam],
               loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2)
@@ -504,12 +499,11 @@ def fig_pretraining(df, out):
             y = np.mean([vals[a][x][0], vals[b][x][0]]) + (0 if x == 0 else 0.05)
             ax.text(x + (0.1 if x == 0 else -0.1), y, f"pretrained {d['mean_diff'] * 100:+.1f} points\np = {d['p']:.2g}",
                     ha="left" if x == 0 else "right", va="center", fontsize=8, color=TEXT2)
-    ax.set_xticks([0, 1], ["Clips seen in training", "New clips"])
+    ax.set_xticks([0, 1], ["Seen clips", "Unseen clips"])
     ax.set_xlim(-0.4, 1.4)
     ax.grid(axis="x", visible=False)
     _chance(ax, axis="y")
     ax.set_ylabel("Balanced accuracy")
-    ax.set_title("CBraMod: pretraining helps only on familiar clips", loc="left", fontsize=9)
     ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.42))
     files = _save(fig, out, "fig07_pretraining_seen_vs_new")
     return {"id": "F7", "files": files, "title": "Pretraining: interazione clip viste x clip nuove",
@@ -551,7 +545,6 @@ def fig_alignment(df, out):
     ax.axvline(0, color=TEXT2, lw=1)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Change in balanced accuracy with per-subject alignment (points, shared clips)")
-    ax.set_title("Alignment helps compact models and hurts the foundation model", loc="left", fontsize=9)
     files = _save(fig, out, "fig08_alignment_effect")
     return {"id": "F8", "files": files, "title": "Effetto dell'allineamento per soggetto per famiglia di modelli",
             "desc": "Differenza appaiata (allineato meno non allineato) su split FM, con IC al 95%: EA e z-score "
@@ -559,7 +552,7 @@ def fig_alignment(df, out):
 
 
 # ------------------------------------------------------------------ F11: heatmap clip x finestra
-HEAT_MODELS = [("cbramod_lora_r2", "lnso10_lco"), ("tsception_ea", "lnso10_lco"), ("cbramod_ft_official", "split_fm_lco"),
+HEAT_MODELS = [("cbramod_lora_r2", "lnso10_lco"), ("tsception_ea", "lnso10_lco"), ("cbramod_ft_official", "lnso10_lco"),
                ("eegnet_lawhern_ea", "split_fm_lco"), ("tsception_ding_ea", "split_fm_lco"), ("reve_base", "split_fm_lco")]
 
 
@@ -614,7 +607,7 @@ def fig_heatmap(preds, out, config, protocol):
     vmax = max(np.nanmax(t["seen"]), 40)
     norm = TwoSlopeNorm(vmin=0, vcenter=CHANCE9 * 100, vmax=vmax)
     fig, axes = plt.subplots(1, 2, figsize=(5.8, 7.6), sharey=True)
-    for ax, cond, title in ((axes[0], "seen", "Clips seen in training"), (axes[1], "new", "New clips")):
+    for ax, cond, title in ((axes[0], "seen", "Seen clips"), (axes[1], "new", "Unseen clips")):
         M = t[cond][order]
         im = ax.imshow(M, cmap=_diverging_cmap(), norm=norm, aspect="auto")
         for i in range(M.shape[0]):
@@ -635,8 +628,6 @@ def fig_heatmap(preds, out, config, protocol):
     cb = fig.colorbar(im, ax=axes, shrink=0.6, pad=0.03)
     cb.set_label("Windows classified correctly (%, mean over subjects)\nwhite = chance (11%)", fontsize=8)
     proto = "123 subjects" if protocol.startswith("lnso10") else "23 test subjects"
-    fig.suptitle(f"{label(config)}: correct predictions per clip and {30 / n_w:g}-s window ({proto})", x=0.02, ha="left",
-                 fontsize=10)
     name = f"fig11_heatmap_clip_window_{config}"
     files = _save(fig, out, name)
     seen_m, new_m = float(np.nanmean(t["seen"])), float(np.nanmean(t["new"]))
@@ -653,7 +644,7 @@ def fig_heatmap(preds, out, config, protocol):
 
 # ------------------------------------------------------------------ matrici di confusione
 CM_MODELS = [("de_asym_lr_zsub", "lnso10_lco"), ("tsception_ea", "lnso10_lco"), ("cbramod_lora_r2", "lnso10_lco"),
-             ("eegnet_lawhern_ea", "split_fm_lco"), ("cbramod_ft_official", "split_fm_lco"), ("reve_base", "split_fm_lco")]
+             ("eegnet_lawhern_ea", "split_fm_lco"), ("cbramod_ft_official", "lnso10_lco"), ("reve_base", "split_fm_lco")]
 
 
 def confusion_sum(jobs, config, protocol, cond):
@@ -676,7 +667,7 @@ def fig_confusion(jobs, out, config, protocol):
         return None
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.4))
     nums = {}
-    for ax, (cond, title) in zip(axes, (("seen", "Clips seen in training"), ("unseen", "New clips"))):
+    for ax, (cond, title) in zip(axes, (("seen", "Seen clips"), ("unseen", "Unseen clips"))):
         M, n = Ms[cond]
         R = M / M.sum(1, keepdims=True) * 100
         im = ax.imshow(R, cmap=_seq_cmap(), vmin=0, vmax=max(60, np.nanmax(R)))
@@ -696,7 +687,6 @@ def fig_confusion(jobs, out, config, protocol):
     cb = fig.colorbar(im, ax=axes, shrink=0.75, pad=0.02)
     cb.set_label("% of windows of the true class", fontsize=8)
     proto = "123 subjects" if protocol.startswith("lnso10") else "23 test subjects"
-    fig.suptitle(f"{label(config)}: confusion matrices ({proto}, leave-clip-out)", x=0.02, ha="left", fontsize=10)
     files = _save(fig, out, f"fig_confusion_{config}")
     fid = "CM" + "abcdefgh"[[c for c, _ in CM_MODELS].index(config)]
     return {"id": fid, "configs": [config], "files": files, "title": f"Matrici di confusione, {label(config)}",
@@ -715,7 +705,7 @@ def fig_protocol_ladder(df, out):
     if not cfgs:
         return None
     steps = [("Same subject,\nsame clip", "split_fm_within", "all"), ("Other subjects,\nshared clips", "split_fm", "all"),
-             ("Other subjects,\nnew clips", "split_fm_lco", "unseen")]
+             ("Other subjects,\nunseen clips", "split_fm_lco", "unseen")]
     fig, ax = plt.subplots(figsize=(5.8, 3.9))
     nums = {}
     for c in cfgs:
@@ -727,7 +717,6 @@ def fig_protocol_ladder(df, out):
     ax.grid(axis="x", visible=False)
     _chance(ax, axis="y")
     ax.set_ylabel("Balanced accuracy")
-    ax.set_title("The evaluation protocol decides the accuracy", loc="left")
     ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0))
     files = _save(fig, out, "fig09_protocol_ladder")
     return {"id": "F9", "files": files, "title": "Scala dei protocolli di valutazione",
@@ -758,7 +747,6 @@ def fig_clip_identity(df, out):
     _chance(ax, axis="y", text="Chance (1/9)")
     ax.set_xlabel("Balanced accuracy, which of the 28 clips (other subjects)")
     ax.set_ylabel("Balanced accuracy, emotion on seen clips")
-    ax.set_title("Models that recognize the clip score high on emotions", loc="left", fontsize=9)
     files = _save(fig, out, "fig10_clip_identity_vs_emotion")
     return {"id": "F10", "files": files, "title": "Riconoscimento della clip contro riconoscimento dell'emozione",
             "desc": "Asse x: BA nel riconoscere quale delle 28 clip si sta guardando (soggetti di test di split FM); "
@@ -778,7 +766,7 @@ def fig_window_length(df, out):
         return None
     fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.5), sharey=True)
     nums = {}
-    for ax, cond, title in ((axes[0], "seen", "Clips seen in training"), (axes[1], "unseen", "New clips")):
+    for ax, cond, title in ((axes[0], "seen", "Seen clips"), (axes[1], "unseen", "Unseen clips")):
         for g, v in have.items():
             x, m, h = zip(*[(L, *mci(subj(df, c, "split_fm_lco", cond))) for L, c in sorted(v)])
             lab = {"tsception_ding_ea": "TSception + Euclidean alignment"}.get(g, label(g))
@@ -790,7 +778,6 @@ def fig_window_length(df, out):
         _chance(ax, axis="y", text="")
     axes[0].set_ylabel("Balanced accuracy")
     axes[1].legend(loc="upper right")
-    fig.suptitle("Longer windows raise accuracy on seen clips, not on new clips", x=0.02, ha="left", fontsize=10)
     files = _save(fig, out, "fig13_window_length")
     return {"id": "F13", "files": files, "title": "Lunghezza della finestra: clip viste e clip nuove",
             "desc": "BA nel leave-clip-out su split FM con finestre da 2, 4 e 10 s, clip viste e clip nuove.",

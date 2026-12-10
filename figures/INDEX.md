@@ -2,7 +2,7 @@
 
 Generate da `tools/make_figures.py`. I testi dentro le figure sono in inglese e senza sigle; le descrizioni qui sotto sono in italiano. Ogni figura esiste in PDF (vettoriale, per la tesi) e PNG a 300 dpi, nella cartella `figures/`.
 
-Generazione: 2026-12-06, codice `46080fd`. Input: `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `13da8c9b-results_nbH_selfreport_feature_3.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `24bea583-results_nbI_selfreport_cbramod.zip`, `28180021-results_account3_nbE_3.zip`, `2a7f1b9e-results_nbH_selfreport_feature.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b05e9184-output_notebook_G.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`, `03cb4b07-results_nbI_selfreport_cbramod_3.zip`, `1c5bda8c-results_nbI_selfreport_cbramod_4.zip`, `5b22c3a4-results_nbY_valenza_lnso10.zip`, `728f12d4-results_nbZ_valenza_de.zip`, `bba077f7-results_nbX_reve_lnso10.zip`, `696becce-results_nbW_cbramod_lnso10.zip`.
+Generazione: 2026-12-10, codice `c1ddbae`. Input: `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `13da8c9b-results_nbH_selfreport_feature_3.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `24bea583-results_nbI_selfreport_cbramod.zip`, `28180021-results_account3_nbE_3.zip`, `2a7f1b9e-results_nbH_selfreport_feature.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b05e9184-output_notebook_G.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`, `03cb4b07-results_nbI_selfreport_cbramod_3.zip`, `1c5bda8c-results_nbI_selfreport_cbramod_4.zip`, `5b22c3a4-results_nbY_valenza_lnso10.zip`, `728f12d4-results_nbZ_valenza_de.zip`, `bba077f7-results_nbX_reve_lnso10.zip`, `696becce-results_nbW_cbramod_lnso10.zip`.
 
 Sigle usate solo in questo indice (non nelle figure): BA = balanced accuracy per finestra, media per soggetto; IC = intervallo di confidenza al 95% sui soggetti; split FM = protocollo standard con tutte le 28 clip in training e test (23 soggetti di test); leave-clip-out = 1/3 delle clip escluse dal training (`split_fm_lco` con 23 soggetti di test, `lnso10_lco` con 10 fold sui 123 soggetti); H1-H4 e S1-S4 = ipotesi della prima e della seconda famiglia (vedi F6).
 
@@ -18,7 +18,7 @@ Sigle usate solo in questo indice (non nelle figure): BA = balanced accuracy per
 | EEGNet | `eegnet_lawhern` |
 | EEGNet + Euclidean alignment | `eegnet_lawhern_ea` |
 | CBraMod | `cbramod_ft_official` |
-| CBraMod (low-rank adaptation) | `cbramod_lora_r2` |
+| CBraMod (LoRA) | `cbramod_lora_r2` |
 | CBraMod, no pretraining | `cbramod_scratch_ft_warmup` |
 | REVE | `reve_base` |
 
@@ -38,7 +38,7 @@ Sigle usate solo in questo indice (non nelle figure): BA = balanced accuracy per
 | [F10](#f10) | 4.3 Memorizzazione dello stimolo | definitiva | Riconoscimento della clip contro riconoscimento dell'emozione | [`figures/fig10_clip_identity_vs_emotion.pdf`](fig10_clip_identity_vs_emotion.pdf) | [`figures/fig10_clip_identity_vs_emotion.png`](fig10_clip_identity_vs_emotion.png) |
 | [F13](#f13) | 4.4 Origine dell'impronta della clip (bande e finestre) | definitiva | Lunghezza della finestra: clip viste e clip nuove | [`figures/fig13_window_length.pdf`](fig13_window_length.pdf) | [`figures/fig13_window_length.png`](fig13_window_length.png) |
 | [F12](#f12) | 5.1 Voti dei soggetti: componente della clip e componente individuale | definitiva | Voti: varianza della clip, del soggetto e individuale | [`figures/fig12_rating_variance_components.pdf`](fig12_rating_variance_components.pdf) | [`figures/fig12_rating_variance_components.png`](fig12_rating_variance_components.png) |
-| [F11a](#f11a) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, CBraMod (low-rank adaptation) | [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.pdf`](fig11_heatmap_clip_window_cbramod_lora_r2.pdf) | [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.png`](fig11_heatmap_clip_window_cbramod_lora_r2.png) |
+| [F11a](#f11a) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, CBraMod (LoRA) | [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.pdf`](fig11_heatmap_clip_window_cbramod_lora_r2.pdf) | [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.png`](fig11_heatmap_clip_window_cbramod_lora_r2.png) |
 | [F11b](#f11b) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, TSception + Euclidean alignment | [`figures/fig11_heatmap_clip_window_tsception_ea.pdf`](fig11_heatmap_clip_window_tsception_ea.pdf) | [`figures/fig11_heatmap_clip_window_tsception_ea.png`](fig11_heatmap_clip_window_tsception_ea.png) |
 | [F11c](#f11c) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, CBraMod | [`figures/fig11_heatmap_clip_window_cbramod_ft_official.pdf`](fig11_heatmap_clip_window_cbramod_ft_official.pdf) | [`figures/fig11_heatmap_clip_window_cbramod_ft_official.png`](fig11_heatmap_clip_window_cbramod_ft_official.png) |
 | [F11d](#f11d) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, EEGNet + Euclidean alignment | [`figures/fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf`](fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf) | [`figures/fig11_heatmap_clip_window_eegnet_lawhern_ea.png`](fig11_heatmap_clip_window_eegnet_lawhern_ea.png) |
@@ -46,7 +46,7 @@ Sigle usate solo in questo indice (non nelle figure): BA = balanced accuracy per
 | [F11f](#f11f) | 4.3 Memorizzazione dello stimolo | definitiva | Heatmap clip x finestra, REVE | [`figures/fig11_heatmap_clip_window_reve_base.pdf`](fig11_heatmap_clip_window_reve_base.pdf) | [`figures/fig11_heatmap_clip_window_reve_base.png`](fig11_heatmap_clip_window_reve_base.png) |
 | [CMa](#cma) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, Differential entropy + z-score | [`figures/fig_confusion_de_asym_lr_zsub.pdf`](fig_confusion_de_asym_lr_zsub.pdf) | [`figures/fig_confusion_de_asym_lr_zsub.png`](fig_confusion_de_asym_lr_zsub.png) |
 | [CMb](#cmb) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, TSception + Euclidean alignment | [`figures/fig_confusion_tsception_ea.pdf`](fig_confusion_tsception_ea.pdf) | [`figures/fig_confusion_tsception_ea.png`](fig_confusion_tsception_ea.png) |
-| [CMc](#cmc) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, CBraMod (low-rank adaptation) | [`figures/fig_confusion_cbramod_lora_r2.pdf`](fig_confusion_cbramod_lora_r2.pdf) | [`figures/fig_confusion_cbramod_lora_r2.png`](fig_confusion_cbramod_lora_r2.png) |
+| [CMc](#cmc) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, CBraMod (LoRA) | [`figures/fig_confusion_cbramod_lora_r2.pdf`](fig_confusion_cbramod_lora_r2.pdf) | [`figures/fig_confusion_cbramod_lora_r2.png`](fig_confusion_cbramod_lora_r2.png) |
 | [CMd](#cmd) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, EEGNet + Euclidean alignment | [`figures/fig_confusion_eegnet_lawhern_ea.pdf`](fig_confusion_eegnet_lawhern_ea.pdf) | [`figures/fig_confusion_eegnet_lawhern_ea.png`](fig_confusion_eegnet_lawhern_ea.png) |
 | [CMe](#cme) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, CBraMod | [`figures/fig_confusion_cbramod_ft_official.pdf`](fig_confusion_cbramod_ft_official.pdf) | [`figures/fig_confusion_cbramod_ft_official.png`](fig_confusion_cbramod_ft_official.png) |
 | [CMf](#cmf) | 4.3 Memorizzazione dello stimolo | definitiva | Matrici di confusione, REVE | [`figures/fig_confusion_reve_base.pdf`](fig_confusion_reve_base.pdf) | [`figures/fig_confusion_reve_base.png`](fig_confusion_reve_base.png) |
@@ -61,11 +61,11 @@ File: [`figures/fig01_seen_vs_new_clips.pdf`](fig01_seen_vs_new_clips.pdf), [`fi
 
 - Sezione della tesi: 4.2 Generalizzazione a clip nuove
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.
 
-Numeri principali: `{"REVE (split_fm_lco)": {"seen": 0.449, "new": 0.128}, "CBraMod (split_fm_lco)": {"seen": 0.588, "new": 0.111}, "EEGNet + Euclidean alignment (split_fm_lco)": {"seen": 0.513, "new": 0.115}, "TSception + Euclidean alignment (split_fm_lco)": {"seen": 0.247, "new": 0.13}, "Differential entropy + z-score (split_fm_lco)": {"seen": 0.27, "new": 0.145}, "REVE (lnso10_lco)": {"seen": 0.56, "new": 0.132}, "CBraMod (low-rank adaptation) (lnso10_lco)": {"seen": 0.696, "new": 0.124}, "CBraMod (lnso10_lco)": {"seen": 0.732, "new": 0.116}, "TSception + Euclidean alignment (lnso10_lco)": {"seen": 0.281, "new": 0.145}, "Differential entropy + z-score (lnso10_lco)": {"seen": 0.323, "new": 0.166}}`
+Numeri principali: `{"REVE (split_fm_lco)": {"seen": 0.449, "new": 0.128}, "CBraMod (split_fm_lco)": {"seen": 0.588, "new": 0.111}, "EEGNet + Euclidean alignment (split_fm_lco)": {"seen": 0.513, "new": 0.115}, "TSception + Euclidean alignment (split_fm_lco)": {"seen": 0.247, "new": 0.13}, "Differential entropy + z-score (split_fm_lco)": {"seen": 0.27, "new": 0.145}, "REVE (lnso10_lco)": {"seen": 0.56, "new": 0.132}, "CBraMod (LoRA) (lnso10_lco)": {"seen": 0.696, "new": 0.124}, "CBraMod (lnso10_lco)": {"seen": 0.732, "new": 0.116}, "TSception + Euclidean alignment (lnso10_lco)": {"seen": 0.281, "new": 0.145}, "Differential entropy + z-score (lnso10_lco)": {"seen": 0.323, "new": 0.166}}`
 
 <a id="f2"></a>
 
@@ -77,11 +77,11 @@ File: [`figures/fig02_shared_vs_new_clip_accuracy.pdf`](fig02_shared_vs_new_clip
 
 - Sezione della tesi: 4.2 Generalizzazione a clip nuove
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti di test); asse y clip nuove del **leave-clip-out** (`split_fm_lco`, stessi soggetti). Un punto per modello, numerato accanto al punto con il nome in legenda; colori per famiglia. Il valore x di REVE (0.420) è la BA di split FM, diverso dalle 'clip viste' del leave-clip-out di F1 (0.449). La correlazione tra le due misure riassume il rovesciamento.
 
-Numeri principali: `{"r": -0.667, "Differential entropy": {"shared": 0.185, "new": 0.12}, "Differential entropy + z-score": {"shared": 0.232, "new": 0.145}, "TSception + Euclidean alignment": {"shared": 0.212, "new": 0.13}, "TSception + Euclidean alignment (10-s windows)": {"shared": 0.214, "new": 0.143}, "EEGNet": {"shared": 0.257, "new": 0.118}, "EEGNet + Euclidean alignment": {"shared": 0.455, "new": 0.115}, "CBraMod": {"shared": 0.558, "new": 0.111}, "CBraMod (low-rank adaptation)": {"shared": 0.557, "new": 0.112}, "REVE": {"shared": 0.42, "new": 0.128}}`
+Numeri principali: `{"r": -0.667, "Differential entropy": {"shared": 0.185, "new": 0.12}, "Differential entropy + z-score": {"shared": 0.232, "new": 0.145}, "TSception + Euclidean alignment": {"shared": 0.212, "new": 0.13}, "TSception + Euclidean alignment (10-s windows)": {"shared": 0.214, "new": 0.143}, "EEGNet": {"shared": 0.257, "new": 0.118}, "EEGNet + Euclidean alignment": {"shared": 0.455, "new": 0.115}, "CBraMod": {"shared": 0.558, "new": 0.111}, "CBraMod (LoRA)": {"shared": 0.557, "new": 0.112}, "REVE": {"shared": 0.42, "new": 0.128}}`
 
 <a id="f3"></a>
 
@@ -93,11 +93,11 @@ File: [`figures/fig03_accuracy_decomposition.pdf`](fig03_accuracy_decomposition.
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `745d55d4-results_nbL_reve_2.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate.
 
-Numeri principali: `{"Differential entropy + z-score": {"memorization": 13.0, "emotion_gain_seen": 2.9, "new_clips_above_chance": 3.4}, "TSception + Euclidean alignment": {"memorization": 14.2, "emotion_gain_seen": -0.6, "new_clips_above_chance": 1.8}, "TSception + Euclidean alignment (10-s windows)": {"memorization": 12.0, "emotion_gain_seen": 0.2, "new_clips_above_chance": 3.2}, "EEGNet + Euclidean alignment": {"memorization": 38.0, "emotion_gain_seen": 2.2, "new_clips_above_chance": 0.4}, "CBraMod (low-rank adaptation)": {"memorization": 44.5, "emotion_gain_seen": 0.3, "new_clips_above_chance": 0.1}, "REVE": {"memorization": 34.1, "emotion_gain_seen": -0.3, "new_clips_above_chance": 1.6}}`
+Numeri principali: `{"Differential entropy + z-score": {"memorization": 13.0, "emotion_gain_seen": 2.9, "new_clips_above_chance": 3.4}, "TSception + Euclidean alignment": {"memorization": 14.2, "emotion_gain_seen": -0.6, "new_clips_above_chance": 1.8}, "TSception + Euclidean alignment (10-s windows)": {"memorization": 12.0, "emotion_gain_seen": 0.2, "new_clips_above_chance": 3.2}, "EEGNet + Euclidean alignment": {"memorization": 38.0, "emotion_gain_seen": 2.2, "new_clips_above_chance": 0.4}, "CBraMod (LoRA)": {"memorization": 44.5, "emotion_gain_seen": 0.3, "new_clips_above_chance": 0.1}, "REVE": {"memorization": 34.1, "emotion_gain_seen": -0.3, "new_clips_above_chance": 1.6}}`
 
 <a id="f4"></a>
 
@@ -109,11 +109,11 @@ File: [`figures/fig04_slow_activity_highpass.pdf`](fig04_slow_activity_highpass.
 
 - Sezione della tesi: 4.4 Origine dell'impronta della clip (bande e finestre)
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta sotto 4 Hz, in gran parte sotto 1 Hz; sopra 30 Hz (EMG) non serve.
 
-Numeri principali: `{"CBraMod (low-rank adaptation)": {"highpass_0Hz": 0.557, "highpass_1Hz": 0.259, "highpass_2Hz": 0.201, "highpass_4Hz": 0.177, "base": 0.557, "bp0-4": 0.576, "bp4-47": 0.177, "bp0-30": 0.567}, "EEGNet + Euclidean alignment": {"highpass_0Hz": 0.455, "highpass_4Hz": 0.273, "base": 0.455, "bp0-4": 0.45, "bp4-47": 0.273}, "TSception + Euclidean alignment": {"highpass_0Hz": 0.212, "highpass_4Hz": 0.195, "base": 0.212, "bp4-47": 0.195, "bp0-30": 0.227}}`
+Numeri principali: `{"CBraMod (LoRA)": {"highpass_0Hz": 0.557, "highpass_1Hz": 0.259, "highpass_2Hz": 0.201, "highpass_4Hz": 0.177, "base": 0.557, "bp0-4": 0.576, "bp4-47": 0.177, "bp0-30": 0.567}, "EEGNet + Euclidean alignment": {"highpass_0Hz": 0.455, "highpass_4Hz": 0.273, "base": 0.455, "bp0-4": 0.45, "bp4-47": 0.273}, "TSception + Euclidean alignment": {"highpass_0Hz": 0.212, "highpass_4Hz": 0.195, "base": 0.212, "bp4-47": 0.195, "bp0-30": 0.227}}`
 
 <a id="f5"></a>
 
@@ -125,11 +125,11 @@ File: [`figures/fig05_new_clips_per_subject.pdf`](fig05_new_clips_per_subject.pd
 
 - Sezione della tesi: 4.2 Generalizzazione a clip nuove
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 BA sulle clip nuove per ciascuno dei 123 soggetti (leave-clip-out con 10 fold di soggetti), con box plot e quota di soggetti sopra il caso.
 
-Numeri principali: `{"Differential entropy + z-score": {"mean": 0.166, "frac_above_chance": 0.829, "n": 123}, "TSception + Euclidean alignment": {"mean": 0.145, "frac_above_chance": 0.854, "n": 123}, "CBraMod (low-rank adaptation)": {"mean": 0.124, "frac_above_chance": 0.602, "n": 123}}`
+Numeri principali: `{"Differential entropy + z-score": {"mean": 0.166, "frac_above_chance": 0.829, "n": 123}, "TSception + Euclidean alignment": {"mean": 0.145, "frac_above_chance": 0.854, "n": 123}, "REVE": {"mean": 0.132, "frac_above_chance": 0.724, "n": 123}, "CBraMod (LoRA)": {"mean": 0.124, "frac_above_chance": 0.602, "n": 123}, "CBraMod": {"mean": 0.116, "frac_above_chance": 0.537, "n": 123}}`
 
 <a id="f6"></a>
 
@@ -141,7 +141,7 @@ File: [`figures/fig06_hypotheses_forest_plot.pdf`](fig06_hypotheses_forest_plot.
 
 - Sezione della tesi: 4.6 Ipotesi pre-registrate
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, F, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `745d55d4-results_nbL_reve_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, F, G, L; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `11460f02-results_nbG_reve.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `745d55d4-results_nbL_reve_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `cdd42114-results_nbG_reve_1.zip`, `dd043cc7-results_account1_nbA_2.zip`, `ddd5fed5-results_nbG_reve_5.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Effetto di ogni ipotesi in punti di BA con IC al 95%; marcatore pieno = significativo dopo Holm (correzione separata per ciascun gruppo di quattro). In blu le ipotesi principali pre-registrate (H1 pretraining di CBraMod, H2 allineamento euclideo di TSception, H3 vantaggio sulle clip viste oltre la memorizzazione, H4 canali di bordo contro canali casuali); in arancione quelle aggiunte dopo (S1 pretraining sulle clip nuove, S2 CBraMod a due fasi sopra il caso sulle nuove, S3 REVE sopra il caso sulle nuove, S4 REVE dipende dal contenuto fuori 4-30 Hz). Nella figura le ipotesi sono indicate per esteso, senza sigle.
 
@@ -157,7 +157,7 @@ File: [`figures/fig07_pretraining_seen_vs_new.pdf`](fig07_pretraining_seen_vs_ne
 
 - Sezione della tesi: 4.5 Pretraining e allineamento per soggetto
 - Stato: **definitiva**
-- Fonte dei numeri: notebook B, C, D, F; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook B, C, D, F; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `1f5c46e0-results_nbF_ricetta_pretraining_1.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fa6dd679-results_nbF_ricetta_pretraining.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 CBraMod pre-addestrato (ricetta ufficiale) contro da zero (ricetta con warm-up, scelte in validation), leave-clip-out su split FM: differenza appaiata sulle clip viste e sulle nuove.
 
@@ -173,7 +173,7 @@ File: [`figures/fig08_alignment_effect.pdf`](fig08_alignment_effect.pdf), [`figu
 
 - Sezione della tesi: 4.5 Pretraining e allineamento per soggetto
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Differenza appaiata (allineato meno non allineato) su split FM, con IC al 95%: EA e z-score per soggetto su feature, modelli compatti e CBraMod.
 
@@ -189,7 +189,7 @@ File: [`figures/fig09_protocol_ladder.pdf`](fig09_protocol_ladder.pdf), [`figure
 
 - Sezione della tesi: 4.1 Protocolli di valutazione e accuratezza riportata
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con clip nuove (leave-clip-out). 23 soggetti di test.
 
@@ -205,7 +205,7 @@ File: [`figures/fig10_clip_identity_vs_emotion.pdf`](fig10_clip_identity_vs_emot
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Asse x: BA nel riconoscere quale delle 28 clip si sta guardando (soggetti di test di split FM); asse y: BA sulle emozioni con clip viste. Un punto per modello.
 
@@ -221,7 +221,7 @@ File: [`figures/fig13_window_length.pdf`](fig13_window_length.pdf), [`figures/fi
 
 - Sezione della tesi: 4.4 Origine dell'impronta della clip (bande e finestre)
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, B, C, D, E, K; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0a581a1e-results_nbK_confronti.zip`, `0be26af3-results_account3_nbC_2.zip`, `28180021-results_account3_nbE_3.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `e540bc51-results_account3_nbE.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 BA nel leave-clip-out su split FM con finestre da 2, 4 e 10 s, clip viste e clip nuove.
 
@@ -237,7 +237,7 @@ File: [`figures/fig12_rating_variance_components.pdf`](fig12_rating_variance_com
 
 - Sezione della tesi: 5.1 Voti dei soggetti: componente della clip e componente individuale
 - Stato: **definitiva**
-- Fonte dei numeri: notebook H, I; input `13da8c9b-results_nbH_selfreport_feature_3.zip`, `24bea583-results_nbI_selfreport_cbramod.zip`, `2a7f1b9e-results_nbH_selfreport_feature.zip`, `03cb4b07-results_nbI_selfreport_cbramod_3.zip`, `1c5bda8c-results_nbI_selfreport_cbramod_4.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook H, I; input `13da8c9b-results_nbH_selfreport_feature_3.zip`, `24bea583-results_nbI_selfreport_cbramod.zip`, `2a7f1b9e-results_nbH_selfreport_feature.zip`, `03cb4b07-results_nbI_selfreport_cbramod_3.zip`, `1c5bda8c-results_nbI_selfreport_cbramod_4.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Per ogni item dei voti, quota di varianza attribuita alla clip, al soggetto e all'interazione soggetto x clip (componente individuale), da ANOVA a due vie a effetti casuali. Senza ripetizioni dello stesso voto l'interazione contiene anche il rumore di misura: è un tetto della componente individuale.
 
@@ -245,7 +245,7 @@ Numeri principali: `{"joy": {"clip": 51.9, "subject": 12.2, "individual": 35.9, 
 
 <a id="f11a"></a>
 
-## F11a — Heatmap clip x finestra, CBraMod (low-rank adaptation)
+## F11a — Heatmap clip x finestra, CBraMod (LoRA)
 
 File: [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.pdf`](fig11_heatmap_clip_window_cbramod_lora_r2.pdf), [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.png`](fig11_heatmap_clip_window_cbramod_lora_r2.png)
 
@@ -253,7 +253,7 @@ File: [`figures/fig11_heatmap_clip_window_cbramod_lora_r2.pdf`](fig11_heatmap_cl
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.
 
@@ -269,7 +269,7 @@ File: [`figures/fig11_heatmap_clip_window_tsception_ea.pdf`](fig11_heatmap_clip_
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 5 finestre da 6 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 90 job). Bianco = caso.
 
@@ -285,11 +285,11 @@ File: [`figures/fig11_heatmap_clip_window_cbramod_ft_official.pdf`](fig11_heatma
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
-Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 15 job). Bianco = caso.
+Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.
 
-Numeri principali: `{"seen_mean_pct": 58.8, "new_mean_pct": 11.5, "by_window_pct": {"seen": [57.8, 59.3, 59.2], "new": [10.8, 11.9, 11.7]}, "best_new_clips": ["Sadness 1", "Neutral 3", "Neutral 2"]}`
+Numeri principali: `{"seen_mean_pct": 73.2, "new_mean_pct": 12.1, "by_window_pct": {"seen": [73.1, 74.9, 71.5], "new": [12.3, 11.9, 12.2]}, "best_new_clips": ["Neutral 3", "Neutral 4", "Neutral 2"]}`
 
 <a id="f11d"></a>
 
@@ -301,7 +301,7 @@ File: [`figures/fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf`](fig11_heatmap_
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.
 
@@ -317,7 +317,7 @@ File: [`figures/fig11_heatmap_clip_window_tsception_ding_ea.pdf`](fig11_heatmap_
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.
 
@@ -333,7 +333,7 @@ File: [`figures/fig11_heatmap_clip_window_reve_base.pdf`](fig11_heatmap_clip_win
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook G, L; input `11460f02-results_nbG_reve.zip`, `745d55d4-results_nbL_reve_2.zip`, `cdd42114-results_nbG_reve_1.zip`, `ddd5fed5-results_nbG_reve_5.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook G, L; input `11460f02-results_nbG_reve.zip`, `745d55d4-results_nbL_reve_2.zip`, `cdd42114-results_nbG_reve_1.zip`, `ddd5fed5-results_nbG_reve_5.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.
 
@@ -349,7 +349,7 @@ File: [`figures/fig_confusion_de_asym_lr_zsub.pdf`](fig_confusion_de_asym_lr_zsu
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
@@ -365,7 +365,7 @@ File: [`figures/fig_confusion_tsception_ea.pdf`](fig_confusion_tsception_ea.pdf)
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook A, D; input `69469c2c-results_account1_nbA_1.zip`, `6d21ce9f-results_account1_nbA.zip`, `7fd16747-results_rotation_nbD_3.zip`, `aead8b57-results_account1_nbA_4.zip`, `b1b644ab-results_account1_nbA_3.zip`, `c445a764-results_account1_nbA_3.zip`, `dd043cc7-results_account1_nbA_2.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
@@ -373,7 +373,7 @@ Numeri principali: `{"seen": {"diag_mean_pct": 28.1, "per_class_recall_pct": {"A
 
 <a id="cmc"></a>
 
-## CMc — Matrici di confusione, CBraMod (low-rank adaptation)
+## CMc — Matrici di confusione, CBraMod (LoRA)
 
 File: [`figures/fig_confusion_cbramod_lora_r2.pdf`](fig_confusion_cbramod_lora_r2.pdf), [`figures/fig_confusion_cbramod_lora_r2.png`](fig_confusion_cbramod_lora_r2.png)
 
@@ -381,7 +381,7 @@ File: [`figures/fig_confusion_cbramod_lora_r2.pdf`](fig_confusion_cbramod_lora_r
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
@@ -397,7 +397,7 @@ File: [`figures/fig_confusion_eegnet_lawhern_ea.pdf`](fig_confusion_eegnet_lawhe
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook E; input `28180021-results_account3_nbE_3.zip`, `6df6e247-results_account3_nbE_1.zip`, `78082f45-results_account3_nbE_2.zip`, `e540bc51-results_account3_nbE.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
@@ -413,11 +413,11 @@ File: [`figures/fig_confusion_cbramod_ft_official.pdf`](fig_confusion_cbramod_ft
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook B, C, D; input `032143a5-results_account2_nbB_6.zip`, `03319853-results_account2_nbB_5.zip`, `0602c72e-results_account2_nbB_2.zip`, `0be26af3-results_account3_nbC_2.zip`, `2d6d2a81-results_account3_nbC.zip`, `6214a785-results_account2_nbB_1.zip`, `7fd16747-results_rotation_nbD_3.zip`, `c24d3175-results_account2_nbB_3.zip`, `f2ceb877-results_account2_nbB.zip`, `f892e24a-results_rotation_nbD_2.zip`, `fea5b4fd-results_rotation_nbD_1.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
-Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.
+Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
-Numeri principali: `{"seen": {"diag_mean_pct": 59.0, "per_class_recall_pct": {"Anger": 54.9, "Disgust": 58.6, "Fear": 72.6, "Sadness": 45.8, "Neutral": 53.2, "Amusement": 62.9, "Inspiration": 57.1, "Joy": 66.8, "Tenderness": 59.2}}, "unseen": {"diag_mean_pct": 11.0, "per_class_recall_pct": {"Anger": 8.9, "Disgust": 10.8, "Fear": 8.6, "Sadness": 18.5, "Neutral": 24.0, "Amusement": 10.0, "Inspiration": 4.5, "Joy": 7.5, "Tenderness": 6.2}}}`
+Numeri principali: `{"seen": {"diag_mean_pct": 73.4, "per_class_recall_pct": {"Anger": 74.9, "Disgust": 71.5, "Fear": 76.2, "Sadness": 59.9, "Neutral": 68.2, "Amusement": 77.8, "Inspiration": 74.2, "Joy": 79.6, "Tenderness": 78.2}}, "unseen": {"diag_mean_pct": 11.6, "per_class_recall_pct": {"Anger": 11.2, "Disgust": 11.6, "Fear": 7.0, "Sadness": 17.3, "Neutral": 27.9, "Amusement": 11.1, "Inspiration": 6.4, "Joy": 7.2, "Tenderness": 4.4}}}`
 
 <a id="cmf"></a>
 
@@ -429,7 +429,7 @@ File: [`figures/fig_confusion_reve_base.pdf`](fig_confusion_reve_base.pdf), [`fi
 
 - Sezione della tesi: 4.3 Memorizzazione dello stimolo
 - Stato: **definitiva**
-- Fonte dei numeri: notebook G, L; input `11460f02-results_nbG_reve.zip`, `745d55d4-results_nbL_reve_2.zip`, `cdd42114-results_nbG_reve_1.zip`, `ddd5fed5-results_nbG_reve_5.zip`; valori in `index.json`; codice `46080fd` (2026-12-06)
+- Fonte dei numeri: notebook G, L; input `11460f02-results_nbG_reve.zip`, `745d55d4-results_nbL_reve_2.zip`, `cdd42114-results_nbG_reve_1.zip`, `ddd5fed5-results_nbG_reve_5.zip`; valori in `index.json`; codice `c1ddbae` (2026-12-10)
 
 Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.
 
