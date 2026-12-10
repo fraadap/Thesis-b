@@ -571,6 +571,7 @@ Tabella 7 del paper].
 ## 12. Figure della tesi
 
 Convenzioni (2026-12-10): nessun titolo dentro le figure (il modello e il protocollo vanno nella didascalia), termini allineati al testo: "seen/unseen clips", "permuted labels", "CBraMod (LoRA)". F1: valori delle clip non viste a sinistra della linea del caso. F5 include REVE e CBraMod ufficiale (123 soggetti). Mappa di calore e matrice di confusione di CBraMod ufficiale ora su 123 soggetti (lnso10_lco).
+Aggiornamento: F1 con pannelli più vicini e legenda centrata; F3 "Emotion beyond clip memorization"; F10 assi "Balanced accuracy on clip recognition" / "on emotion recognition of seen clips"; nuova F5_seen (clip viste per soggetto). In attesa del notebook V: punti 1-2 Hz di EEGNet e TSception (F4), bande 0-30 Hz EEGNet e 0-4 Hz TSception (F4), REVE con allineamento (F8), REVE sul riconoscimento della clip (F10).
 
 File in `figures/` (PDF vettoriale + PNG a 300 dpi), indice completo con percorsi, sezione della tesi, stato e fonte
 dei numeri in `figures/INDEX.md`. I testi dentro le figure sono in inglese e senza sigle (nomi dei modelli per

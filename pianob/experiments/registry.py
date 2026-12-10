@@ -176,6 +176,10 @@ def _all() -> dict[str, ExpConfig]:
         C("reve_base_lora16", "neural", "reve", window_s=10, pretrained=True, recipe="reve_official",
           hparams={**_REVE_OFFICIAL, "lora_rank": 16, "lora_alpha": 16, "training_mode": "lora"},
           notes="opzionale (§R8.4): LoRA rango 16 sull'attenzione, testa allenabile"),
+        C("reve_base_ea", "neural", "reve", window_s=10, pretrained=True, recipe="reve_official", align="ea",
+          align_rescale=True, hparams=dict(_REVE_OFFICIAL), notes="REVE con allineamento euclideo per soggetto (F8)"),
+        C("reve_base_zsub", "neural", "reve", window_s=10, pretrained=True, recipe="reve_official", align="zscore",
+          align_rescale=True, hparams=dict(_REVE_OFFICIAL), notes="REVE con z-score per soggetto (F8)"),
     ]
     return {c.name: c for c in cfgs}
 

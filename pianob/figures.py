@@ -203,7 +203,7 @@ def fig_seen_vs_new(df, out):
     if not sets:
         return None
     fig, axes = plt.subplots(1, len(sets), figsize=(5.4 * len(sets), 0.55 * max(len(s[2]) for s in sets) + 1.6),
-                             squeeze=False, gridspec_kw={"wspace": 1.15})
+                             squeeze=False, gridspec_kw={"wspace": 0.68})
     nums = {}
     for ax, (title, proto, cfgs) in zip(axes[0], sets):
         for i, c in enumerate(cfgs[::-1]):
@@ -223,15 +223,12 @@ def fig_seen_vs_new(df, out):
         ax.set_xlabel("Balanced accuracy")
         ax.set_title(title, loc="left")
     from matplotlib.lines import Line2D
-    fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
-                Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7)],
-               ["Seen clips", "Unseen clips"], loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.06))
-    fig.legends[-1].remove()
+    xc = (axes[0][0].get_position().x0 + axes[0][-1].get_position().x1) / 2   # centro dell'area dei grafici
     fig.legend([Line2D([], [], marker="o", ls="", color=TEXT2, ms=7),
                 Line2D([], [], marker="o", ls="", mfc="white", mec=TEXT2, mew=2, ms=7),
                 Line2D([], [], color=TEXT2, ls="--", lw=1)],
                ["Seen clips", "Unseen clips", "Chance level (1/9)"], loc="upper center", ncol=3,
-               bbox_to_anchor=(0.5, 1.06))
+               bbox_to_anchor=(xc, 1.06))
     files = _save(fig, out, "fig01_seen_vs_new_clips")
     return {"id": "F1", "files": files, "title": "Clip viste contro clip nuove per modello",
             "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a "
@@ -318,7 +315,7 @@ def fig_decomposition(df, out):
         del seen
     if not comps:
         return None
-    names = ["Clip memorization\n(seen clips, permuted labels)", "Emotion gain on seen clips\n(true - permuted labels)",
+    names = ["Clip memorization\n(seen clips, permuted labels)", "Emotion beyond clip memorization\n(seen clips, true minus permuted labels)",
              "Generalization to unseen clips\n(above chance)"]
     cols = [YELLOW, ORANGE, BLUE]
     fig, ax = plt.subplots(figsize=(1.45 * len(comps) + 2.5, 3.8))
@@ -397,17 +394,17 @@ def fig_highpass(df, out):
 
 
 # ------------------------------------------------------------------ F5: distribuzione per soggetto
-def fig_per_subject(df, out):
+def fig_per_subject(df, out, cond="unseen"):
     plt = _plt()
     cfgs = [c for c in ("de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official")
-            if subj(df, c, "lnso10_lco", "unseen") is not None]
+            if subj(df, c, "lnso10_lco", cond) is not None]
     if not cfgs:
         return None
     fig, ax = plt.subplots(figsize=(1.6 * len(cfgs) + 1.8, 3.8))
     rng = np.random.default_rng(0)
     nums = {}
     for i, c in enumerate(cfgs):
-        s = subj(df, c, "lnso10_lco", "unseen").values
+        s = subj(df, c, "lnso10_lco", cond).values
         ax.boxplot(s, positions=[i], widths=0.5, showfliers=False, medianprops={"color": TEXT, "lw": 1.5},
                    boxprops={"color": TEXT2}, whiskerprops={"color": TEXT2}, capprops={"color": TEXT2})
         ax.scatter(i + rng.uniform(-0.18, 0.18, len(s)), s, s=10, color=color(c), alpha=0.75, lw=0, zorder=3)
@@ -417,7 +414,13 @@ def fig_per_subject(df, out):
                                      for c in cfgs])
     ax.grid(axis="x", visible=False)
     _chance(ax, axis="y")
-    ax.set_ylabel("Balanced accuracy, unseen clips (per subject)")
+    ax.set_ylabel(f"Balanced accuracy, {cond} clips (per subject)")
+    if cond == "seen":
+        files = _save(fig, out, "fig05_seen_clips_per_subject")
+        return {"id": "F5_seen", "files": files, "title": "Clip viste: distribuzione per soggetto",
+                "desc": "BA sulle clip viste in training (stessi soggetti di test, leave-clip-out con 10 fold di "
+                        "soggetti) per ciascuno dei 123 soggetti, con box plot e quota di soggetti sopra il caso; "
+                        "compagna di F5.", "numbers": nums}
     files = _save(fig, out, "fig05_new_clips_per_subject")
     return {"id": "F5", "files": files, "title": "Clip nuove: distribuzione per soggetto",
             "desc": "BA sulle clip nuove per ciascuno dei 123 soggetti (leave-clip-out con 10 fold di soggetti), "
@@ -519,7 +522,9 @@ F8_PAIRS = [("Differential entropy: per-subject z-score", "de_asym_lr_zsub", "de
             ("TSception: Euclidean alignment", "tsception_ea", "tsception_noalign"),
             ("EEGNet: Euclidean alignment", "eegnet_lawhern_ea", "eegnet_lawhern"),
             ("CBraMod: per-subject z-score", "cbramod_lora_r2_zsub", "cbramod_lora_r2"),
-            ("CBraMod: Euclidean alignment", "cbramod_lora_r2_ea", "cbramod_lora_r2")]
+            ("CBraMod: Euclidean alignment", "cbramod_lora_r2_ea", "cbramod_lora_r2"),
+            ("REVE: per-subject z-score", "reve_base_zsub", "reve_base"),
+            ("REVE: Euclidean alignment", "reve_base_ea", "reve_base")]
 
 
 def fig_alignment(df, out):
@@ -745,8 +750,8 @@ def fig_clip_identity(df, out):
     ax.text(1 / 28, 0.5, " Chance (1/28)", transform=ax.get_xaxis_transform(), fontsize=8, color=TEXT2, va="center",
             rotation=90)
     _chance(ax, axis="y", text="Chance (1/9)")
-    ax.set_xlabel("Balanced accuracy, which of the 28 clips (other subjects)")
-    ax.set_ylabel("Balanced accuracy, emotion on seen clips")
+    ax.set_xlabel("Balanced accuracy on clip recognition")
+    ax.set_ylabel("Balanced accuracy on emotion recognition of seen clips")
     files = _save(fig, out, "fig10_clip_identity_vs_emotion")
     return {"id": "F10", "files": files, "title": "Riconoscimento della clip contro riconoscimento dell'emozione",
             "desc": "Asse x: BA nel riconoscere quale delle 28 clip si sta guardando (soggetti di test di split FM); "
@@ -836,6 +841,7 @@ THESIS_SECTION = {
     "F9": "4.1 Protocolli di valutazione e accuratezza riportata",
     "F1": "4.2 Generalizzazione a clip nuove", "F2": "4.2 Generalizzazione a clip nuove",
     "F5": "4.2 Generalizzazione a clip nuove",
+    "F5_seen": "4.2 Generalizzazione a clip nuove",
     "F3": "4.3 Memorizzazione dello stimolo", "F10": "4.3 Memorizzazione dello stimolo",
     "F11": "4.3 Memorizzazione dello stimolo", "CM": "4.3 Memorizzazione dello stimolo",
     "F4": "4.4 Origine dell'impronta della clip (bande e finestre)",
@@ -848,7 +854,8 @@ THESIS_SECTION = {
 FIG_CONFIGS = {
     "F1": [c for _, _, cs in F1_SETS for c in cs], "F2": F2_CFGS, "F3": [c for c, _ in F3_CFGS],
     "F4": ["cbramod_lora_r2", "eegnet_lawhern_ea", "tsception_ea"],
-    "F5": ["de_asym_lr_zsub", "tsception_ea", "cbramod_lora_r2"],
+    "F5": ["de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official"],
+    "F5_seen": ["de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official"],
     "F6": ["cbramod_ft_official", "cbramod_scratch_ft_warmup", "tsception_ea", "cbramod_lora_r2",
            "cbramod_twophase_pre", "reve_base"],
     "F7": ["cbramod_ft_official", "cbramod_scratch_ft_warmup"],
@@ -910,7 +917,7 @@ def make_all(df, jobs, paths, out: Path, log=print) -> list[dict]:
     log(f"[figure] {len(df)} righe, {len(jobs)} job, {len(preds)} file di predizioni")
     made = []
     steps = [lambda: fig_seen_vs_new(df, out), lambda: fig_shared_vs_new(df, out), lambda: fig_decomposition(df, out),
-             lambda: fig_highpass(df, out), lambda: fig_per_subject(df, out), lambda: fig_hypotheses(df, jobs, out),
+             lambda: fig_highpass(df, out), lambda: fig_per_subject(df, out), lambda: fig_per_subject(df, out, "seen"), lambda: fig_hypotheses(df, jobs, out),
              lambda: fig_pretraining(df, out), lambda: fig_alignment(df, out),
              lambda: fig_protocol_ladder(df, out), lambda: fig_clip_identity(df, out),
              lambda: fig_window_length(df, out), lambda: fig_selfreport_variance(paths, out)]
