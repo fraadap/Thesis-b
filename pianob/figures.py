@@ -670,7 +670,7 @@ def fig_confusion(jobs, out, config, protocol):
     for ax, (cond, title) in zip(axes, (("seen", "Seen clips"), ("unseen", "Unseen clips"))):
         M, n = Ms[cond]
         R = M / M.sum(1, keepdims=True) * 100
-        im = ax.imshow(R, cmap=_seq_cmap(), vmin=0, vmax=max(60, np.nanmax(R)))
+        im = ax.imshow(R, cmap=_seq_cmap(), vmin=0, vmax=100)
         for i in range(R.shape[0]):
             for j in range(R.shape[1]):
                 ax.text(j, i, f"{R[i, j]:.0f}", ha="center", va="center", fontsize=6.5,
