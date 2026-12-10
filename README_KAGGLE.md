@@ -122,7 +122,8 @@ Pagina del Dataset `pianob-code` → *New Version* → carica il nuovo `pianob_c
 | `nbY_valenza_lnso10.ipynb` | Valenza con 123 soggetti | Coda `Y` (60 job, GPU + 2 worker CPU, una sessione): valenza binaria sul leave-clip-out a 10 fold per DE e TSception + EA. Input: dati, codice |
 | `nbZ_valenza_de.ipynb` | Valenza di DE + z-score | Coda `Z` (1 job, solo CPU, minuti): valenza binaria su split FM. Input: dati, codice |
 | `nbW_cbramod_lnso10.ipynb` | CBraMod con 123 soggetti | Coda `W` (30 job, GPU T4 x2, una sessione): CBraMod ricetta ufficiale sul leave-clip-out a 10 fold. Input: dati (con i pesi di CBraMod), codice |
-| `nbV_bande.ipynb` | Dati mancanti delle figure 4, 8 e 10 | Coda `V` (27 job, GPU T4 x2, Internet ON, Secret `HF_TOKEN`, una sessione): bande e passa-alto 1-2 Hz di EEGNet e TSception, REVE con allineamento euclideo e z-score, REVE sul riconoscimento della clip. Input: dati, codice |
+| `nbV_bande.ipynb` | Bande mancanti della figura 4 | Coda `V` (6 job brevi, GPU T4 x2): EEGNet + allineamento euclideo solo 0-30 Hz e TSception + allineamento euclideo solo 0-4 Hz, split FM, 3 seed. Input: dati, codice |
+| `nbU_figure.ipynb` | Dati mancanti delle figure 4, 8 e 10 (in parallelo a V) | Coda `U` (21 job, GPU T4 x2, Internet ON, Secret `HF_TOKEN`, una sessione): passa-alto 1-2 Hz di EEGNet e TSception, REVE con allineamento euclideo e z-score, REVE sul riconoscimento della clip. Input: dati, codice |
 | `nbL_reve.ipynb` | Sessione 02, in parallelo a G | Seconda metà della coda REVE (coda `L`, 57 job): valenza binaria di REVE e CBraMod, canali, LoRA. Stesse impostazioni di G (GPU T4 x2, Internet ON, Secret `HF_TOKEN`). Prima sessione: dati, codice e (consigliato) l'ultimo output di G; poi l'output della sessione precedente di L |
 
 La coda `F_bis` (ablazione della testa) è solo preparata: non c'è un notebook. Si lancia solo se l'aggregatore

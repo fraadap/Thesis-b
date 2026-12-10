@@ -707,13 +707,16 @@ def queue_W() -> list[Job]:
 
 
 def queue_V() -> list[Job]:
-    """Notebook V: buchi delle figure 4, 8 e 10 (split FM, 3 seed).
-    F4: EEGNet + EA solo 0-30 Hz, TSception + EA solo 0-4 Hz, passa-alto a 1 e 2 Hz per EEGNet e TSception.
-    F8: REVE con allineamento euclideo e con z-score per soggetto. F10: REVE sul riconoscimento della clip."""
-    J = [Job("train", "eegnet_lawhern_ea", "split_fm", 0, s, band=[0, 30]) for s in SEEDS3]
-    J += [Job("train", "tsception_ea", "split_fm", 0, s, band=[0, 4]) for s in SEEDS3]
-    J += [Job("train", c, "split_fm", 0, s, band=b) for c in ("eegnet_lawhern_ea", "tsception_ea")
-          for b in ([1, 47], [2, 47]) for s in SEEDS3]
+    """Notebook V: bande mancanti della figura 4 (split FM, 3 seed): EEGNet + EA solo 0-30 Hz, TSception + EA solo 0-4 Hz."""
+    return ([Job("train", "eegnet_lawhern_ea", "split_fm", 0, s, band=[0, 30]) for s in SEEDS3]
+            + [Job("train", "tsception_ea", "split_fm", 0, s, band=[0, 4]) for s in SEEDS3])
+
+
+def queue_U() -> list[Job]:
+    """Notebook U (in parallelo a V), split FM, 3 seed. F4: passa-alto a 1 e 2 Hz per EEGNet e TSception;
+    F8: REVE con allineamento euclideo e con z-score per soggetto; F10: REVE sul riconoscimento della clip."""
+    J = [Job("train", c, "split_fm", 0, s, band=b) for c in ("eegnet_lawhern_ea", "tsception_ea")
+         for b in ([1, 47], [2, 47]) for s in SEEDS3]
     J += [Job("train", c, "split_fm", 0, s, est_min=45) for c in ("reve_base_ea", "reve_base_zsub") for s in SEEDS3]
     J += [Job("train", "reve_base", "split_fm", 0, s, "clip28", est_min=45) for s in SEEDS3]
     return J
@@ -722,7 +725,7 @@ def queue_V() -> list[Job]:
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V, "U": queue_U}
 
 
 def main():
