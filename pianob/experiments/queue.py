@@ -706,10 +706,16 @@ def queue_W() -> list[Job]:
     return train_jobs("cbramod_ft_official", ["lnso10_lco"], [3407])
 
 
+def queue_V() -> list[Job]:
+    """Notebook V: bande mancanti della figura 4 (split FM, 3 seed): EEGNet + EA solo 0-30 Hz, TSception + EA solo 0-4 Hz."""
+    return ([Job("train", "eegnet_lawhern_ea", "split_fm", 0, s, band=[0, 30]) for s in SEEDS3]
+            + [Job("train", "tsception_ea", "split_fm", 0, s, band=[0, 4]) for s in SEEDS3])
+
+
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V}
 
 
 def main():

@@ -1,0 +1,140 @@
+[
+ {
+  "kind": "train",
+  "config": "eegnet_lawhern_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 0,
+  "task": "emo9",
+  "band": [
+   0,
+   30
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "eegnet_lawhern_ea__split_fm__f0__s0__emo9__bp0-30"
+ },
+ {
+  "kind": "train",
+  "config": "eegnet_lawhern_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 1,
+  "task": "emo9",
+  "band": [
+   0,
+   30
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "eegnet_lawhern_ea__split_fm__f0__s1__emo9__bp0-30"
+ },
+ {
+  "kind": "train",
+  "config": "eegnet_lawhern_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 2,
+  "task": "emo9",
+  "band": [
+   0,
+   30
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "eegnet_lawhern_ea__split_fm__f0__s2__emo9__bp0-30"
+ },
+ {
+  "kind": "train",
+  "config": "tsception_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 0,
+  "task": "emo9",
+  "band": [
+   0,
+   4
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "tsception_ea__split_fm__f0__s0__emo9__bp0-4"
+ },
+ {
+  "kind": "train",
+  "config": "tsception_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 1,
+  "task": "emo9",
+  "band": [
+   0,
+   4
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "tsception_ea__split_fm__f0__s1__emo9__bp0-4"
+ },
+ {
+  "kind": "train",
+  "config": "tsception_ea",
+  "protocol": "split_fm",
+  "fold": 0,
+  "seed": 2,
+  "task": "emo9",
+  "band": [
+   0,
+   4
+  ],
+  "drop": null,
+  "perm": null,
+  "draw": null,
+  "n_trials": 0,
+  "shard": 0,
+  "probe": false,
+  "n_perm": 0,
+  "overrides": {},
+  "depends_on": [],
+  "est_min": 0.0,
+  "job_id": "tsception_ea__split_fm__f0__s2__emo9__bp0-4"
+ }
+]
