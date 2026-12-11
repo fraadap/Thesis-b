@@ -259,7 +259,7 @@ def fig_shared_vs_new(df, out):
         return None
     fig, ax = plt.subplots(figsize=(5.6, 4.2))
     for c, x, hx, y, hy in pts:  # numero accanto al punto, nome in legenda (niente sovrapposizioni)
-        col = FAMILY[family(c)][1]
+        col = color(c)
         ax.errorbar(x, y, xerr=hx, yerr=hy, fmt="o", color=col, ms=8, mec="white", mew=1.5, elinewidth=1,
                     capsize=0, zorder=3)
         n = [p[0] for p in pts].index(c) + 1
@@ -272,15 +272,12 @@ def fig_shared_vs_new(df, out):
     r = float(np.corrcoef(xs, ys)[0, 1])
     ax.set_xlabel("Balanced accuracy, clips shared with training (standard split)")
     ax.set_ylabel("Balanced accuracy, unseen clips (leave-clip-out)")
-    ax.text(0.98, 0.02, f"r = {r:.2f}", transform=ax.transAxes, ha="right", va="bottom", fontsize=9, color=TEXT2)
+    ax.text(0.98, 0.98, f"r = {r:.2f}", transform=ax.transAxes, ha="right", va="top", fontsize=9, color=TEXT2)
     from matplotlib.lines import Line2D
-    fams = sorted({family(p[0]) for p in pts}, key=list(FAMILY).index)
-    leg = ax.legend([Line2D([], [], marker="o", ls="", color=FAMILY[f][1], ms=7) for f in fams],
-                    [FAMILY[f][0] for f in fams], loc="upper right")
-    ax.add_artist(leg)
-    ax.legend([Line2D([], [], ls="") for _ in pts], [f"{i + 1}  {label(p[0])}" for i, p in enumerate(pts)],
-              loc="upper left", bbox_to_anchor=(1.02, 1.0), handlelength=0, fontsize=8, title="Models",
-              title_fontsize=8, alignment="left")
+    ax.legend([Line2D([], [], marker="o", ls="", color=color(p[0]), ms=6) for p in pts],
+              [f"{i + 1}  {label(p[0])}" for i, p in enumerate(pts)],
+              loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=8, title="Models", title_fontsize=8,
+              alignment="left")
     files = _save(fig, out, "fig02_shared_vs_new_clip_accuracy")
     return {"id": "F2", "files": files, "title": "Accuratezza con clip condivise contro accuratezza su clip nuove",
             "desc": "Protocolli: asse x **split FM** (`split_fm`, tutte le 28 clip in training e in test, 23 soggetti "
@@ -529,7 +526,7 @@ F8_PAIRS = [("Differential entropy: per-subject z-score", "de_asym_lr_zsub", "de
 
 def fig_alignment(df, out):
     plt = _plt()
-    res = [(n, a, paired(subj(df, a), subj(df, b))) for n, a, b in F8_PAIRS]
+    res = [(n, a if a in MODELS else b, paired(subj(df, a), subj(df, b))) for n, a, b in F8_PAIRS]
     res = [r for r in res if r[2]]
     if not res:
         return None
@@ -537,7 +534,7 @@ def fig_alignment(df, out):
     nums = {}
     for i, (n, a, d) in enumerate(res[::-1]):
         m, (lo, hi) = d["mean_diff"] * 100, np.array(d["ci95"]) * 100
-        col = color(a.split("_ea")[0].split("_zsub")[0]) if family(a) == "foundation" else FAMILY[family(a)][1]
+        col = color(a)
         ax.barh(i, m, 0.6, color=col, zorder=2)
         ax.plot([lo, hi], [i, i], color=TEXT2, lw=1, zorder=3)
         ax.text((hi + 0.6) if m >= 0 else (lo - 0.6), i, f"{m:+.1f}", va="center", ha="left" if m >= 0 else "right",
