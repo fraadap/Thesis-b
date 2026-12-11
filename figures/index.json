@@ -90,8 +90,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -182,8 +182,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -267,8 +267,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -292,6 +292,8 @@
    },
    "EEGNet + Euclidean alignment": {
     "highpass_0Hz": 0.455,
+    "highpass_1Hz": 0.371,
+    "highpass_2Hz": 0.309,
     "highpass_4Hz": 0.273,
     "base": 0.455,
     "bp0-4": 0.45,
@@ -300,6 +302,8 @@
    },
    "TSception + Euclidean alignment": {
     "highpass_0Hz": 0.212,
+    "highpass_1Hz": 0.216,
+    "highpass_2Hz": 0.207,
     "highpass_4Hz": 0.195,
     "base": 0.212,
     "bp0-4": 0.211,
@@ -342,8 +346,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -417,8 +421,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -492,8 +496,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -609,8 +613,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -653,8 +657,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -666,6 +670,14 @@
   "title": "Effetto dell'allineamento per soggetto per famiglia di modelli",
   "desc": "Differenza appaiata (allineato meno non allineato) su split FM, con IC al 95%: EA e z-score per soggetto su feature, modelli compatti e CBraMod.",
   "numbers": {
+   "REVE: Euclidean alignment": {
+    "diff_points": -10.15,
+    "p": 2.384185791015625e-07
+   },
+   "REVE: per-subject z-score": {
+    "diff_points": -1.03,
+    "p": 0.3294053077697754
+   },
    "CBraMod: Euclidean alignment": {
     "diff_points": -16.01,
     "p": 2.384185791015625e-07
@@ -728,8 +740,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -799,8 +811,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -831,6 +843,10 @@
    "TSception + Euclidean alignment": {
     "clip_identity_ba": 0.144,
     "emotion_seen_ba": 0.247
+   },
+   "REVE": {
+    "clip_identity_ba": 0.414,
+    "emotion_seen_ba": 0.449
    }
   },
   "section": "4.3 Memorizzazione dello stimolo",
@@ -870,8 +886,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -955,8 +971,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1057,8 +1073,8 @@
     "1c5bda8c-results_nbI_selfreport_cbramod_4.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1116,8 +1132,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1176,8 +1192,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1235,8 +1251,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1285,8 +1301,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1335,8 +1351,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1386,8 +1402,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1451,8 +1467,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1516,8 +1532,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1584,8 +1600,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1643,8 +1659,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1711,8 +1727,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  },
  {
@@ -1771,8 +1787,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "7574584",
-   "date": "2026-12-10"
+   "code": "181343d",
+   "date": "2026-12-11"
   }
  }
 ]

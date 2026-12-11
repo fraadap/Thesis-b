@@ -537,7 +537,7 @@ def fig_alignment(df, out):
     nums = {}
     for i, (n, a, d) in enumerate(res[::-1]):
         m, (lo, hi) = d["mean_diff"] * 100, np.array(d["ci95"]) * 100
-        col = FAMILY[family(a)][1]
+        col = color(a.split("_ea")[0].split("_zsub")[0]) if family(a) == "foundation" else FAMILY[family(a)][1]
         ax.barh(i, m, 0.6, color=col, zorder=2)
         ax.plot([lo, hi], [i, i], color=TEXT2, lw=1, zorder=3)
         ax.text((hi + 0.6) if m >= 0 else (lo - 0.6), i, f"{m:+.1f}", va="center", ha="left" if m >= 0 else "right",
