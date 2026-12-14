@@ -100,3 +100,14 @@
 - cbramod_twophase: validation 0.6068, trial 27, completati 16, potati 15, parametri {'head': 'flat_official', 'lp_epochs': 3, 'ft_epochs': 50, 'lr_head_lp': 0.002322504041186585, 'lr_backbone_ft': 9.846858230769367e-05, 'lr_head_ft': 0.0005344318145710877, 'warmup_frac': 0.05, 'label_smoothing': 0.1, 'dropout': 0.3222104032339131}
 - eegnet_ea: validation 0.2729, trial 35, completati 20, potati 21, parametri {'lr': 0.002307285984914344, 'weight_decay': 0.0005711167027691999, 'dropout': 0.1105342297586926, 'F1': 8, 'D': 2, 'window_s': 4}
 - tsception_ea: validation 0.2392, trial 50, completati 36, potati 25, parametri {'lr': 0.0021191427603596117, 'weight_decay': 0.000443130164060437, 'dropout': 0.4504366650214302, 'num_T': 9, 'num_S': 15, 'window_s': 6, 'label_smoothing': 0.2, 'batch_size': 32}
+
+## Guadagno emotivo sulle clip viste (figura F3): BA viste - (memorizzazione + caso), Wilcoxon unilaterale > 0, IC bootstrap, Holm sui 6 modelli a 23 soggetti (2026-12-14)
+
+- Differential entropy + z-score [split_fm_lco] n 23: +2.9 [+1.5, +4.3] p 0.00173 Holm 0.0104
+- TSception + Euclidean alignment [split_fm_lco] n 23: -0.6 [-1.4, +0.2] p 0.951 Holm 1
+- TSception + Euclidean alignment (10-s windows) [split_fm_lco] n 23: +0.2 [-1.3, +1.7] p 0.494 Holm 1
+- EEGNet + Euclidean alignment [split_fm_lco] n 23: +2.2 [+0.6, +3.8] p 0.00894 Holm 0.0447
+- CBraMod (LoRA) [split_fm_lco] n 23: +0.3 [-1.2, +1.6] p 0.343 Holm 1
+- REVE [split_fm_lco] n 23: -0.3 [-2.0, +1.4] p 0.53 Holm 1
+- Differential entropy + z-score [lnso10_lco] n 123: +4.2 [+3.6, +4.9] p 1.04e-18
+- TSception + Euclidean alignment [lnso10_lco] n 123: +1.3 [+0.6, +2.0] p 0.00102
