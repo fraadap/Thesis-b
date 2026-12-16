@@ -554,7 +554,7 @@ def fig_alignment(df, out):
 
 
 # ------------------------------------------------------------------ F11: heatmap clip x finestra
-HEAT_MODELS = [("cbramod_lora_r2", "lnso10_lco"), ("tsception_ea", "lnso10_lco"), ("cbramod_ft_official", "lnso10_lco"),
+HEAT_MODELS = [("de_asym_lr_zsub", "lnso10_lco"), ("cbramod_lora_r2", "lnso10_lco"), ("tsception_ea", "lnso10_lco"), ("cbramod_ft_official", "lnso10_lco"),
                ("eegnet_lawhern_ea", "split_fm_lco"), ("tsception_ding_ea", "split_fm_lco"), ("reve_base", "split_fm_lco")]
 
 

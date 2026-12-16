@@ -454,6 +454,16 @@ def run_features(job: Job, ctx: Context, cfg: ExpConfig) -> str:
         rec[f"pooled_{cond}"] = ev["pooled"]
         rec[f"confusion_{cond}"] = ev["confusion_win"]
         preds[cond] = (P, S, Cc, y)
+    if job.perm is None and not is_sr(job.task):   # predizioni per finestra (heatmap clip x finestra)
+        keep = [c for c in _conditions(jd) if c in preds]
+        if keep:
+            pdir = kaggle_env.state_dir() / "artifacts" / "preds"
+            pdir.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(pdir / f"{job.job_id}.npz",
+                                probs=np.concatenate([preds[c][0] for c in keep]).astype(np.float16),
+                                subject=np.concatenate([preds[c][1] for c in keep]),
+                                clip=np.concatenate([preds[c][2] for c in keep]),
+                                label=np.concatenate([preds[c][3] for c in keep]))
     # Permutazioni a livello di clip con riaddestramento (stessi iperparametri).
     if job.n_perm and job.perm is None:
         task_clips = ctx.adapter.task_clips(job.task)

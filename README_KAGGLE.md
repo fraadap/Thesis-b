@@ -124,6 +124,7 @@ Pagina del Dataset `pianob-code` → *New Version* → carica il nuovo `pianob_c
 | `nbW_cbramod_lnso10.ipynb` | CBraMod con 123 soggetti | Coda `W` (30 job, GPU T4 x2, una sessione): CBraMod ricetta ufficiale sul leave-clip-out a 10 fold. Input: dati (con i pesi di CBraMod), codice |
 | `nbV_bande.ipynb` | Bande mancanti della figura 4 | Coda `V` (6 job brevi, GPU T4 x2): EEGNet + allineamento euclideo solo 0-30 Hz e TSception + allineamento euclideo solo 0-4 Hz, split FM, 3 seed. Input: dati, codice |
 | `nbU_figure.ipynb` | Dati mancanti delle figure 4, 8 e 10 (in parallelo a V) | Coda `U` (21 job, GPU T4 x2, Internet ON, Secret `HF_TOKEN`, una sessione): passa-alto 1-2 Hz di EEGNet e TSception, REVE con allineamento euclideo e z-score, REVE sul riconoscimento della clip. Input: dati, codice |
+| `nbT_heatmap_de.ipynb` | Heatmap clip x finestra di DE + z-score | Coda `T` (30 job brevi su CPU, Internet off, una sessione): DE + z-score sul leave-clip-out con 123 soggetti, rieseguito per salvare le predizioni per finestra. Input: dati, codice |
 | `nbL_reve.ipynb` | Sessione 02, in parallelo a G | Seconda metà della coda REVE (coda `L`, 57 job): valenza binaria di REVE e CBraMod, canali, LoRA. Stesse impostazioni di G (GPU T4 x2, Internet ON, Secret `HF_TOKEN`). Prima sessione: dati, codice e (consigliato) l'ultimo output di G; poi l'output della sessione precedente di L |
 
 La coda `F_bis` (ablazione della testa) è solo preparata: non c'è un notebook. Si lancia solo se l'aggregatore

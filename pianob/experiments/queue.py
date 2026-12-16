@@ -722,10 +722,16 @@ def queue_U() -> list[Job]:
     return J
 
 
+def queue_T() -> list[Job]:
+    """Notebook T: DE + z-score sul leave-clip-out con 123 soggetti, rieseguito solo per salvare le predizioni per
+    finestra (heatmap clip x finestra). Stessi job_id della coda D: il modello è deterministico."""
+    return train_jobs("de_asym_lr_zsub", ["lnso10_lco"], [0])
+
+
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V, "U": queue_U}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V, "U": queue_U, "T": queue_T}
 
 
 def main():
