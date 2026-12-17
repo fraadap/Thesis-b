@@ -606,7 +606,7 @@ def fig_heatmap(preds, out, config, protocol):
         return None
     order, names = clip_order()
     n_w = t["seen"].shape[1]
-    vmax = max(np.nanmax(t["seen"]), 40)
+    vmax = 100                              # stessa scala per tutte le heatmap
     norm = TwoSlopeNorm(vmin=0, vcenter=CHANCE9 * 100, vmax=vmax)
     fig, axes = plt.subplots(1, 2, figsize=(5.8, 7.6), sharey=True)
     for ax, cond, title in ((axes[0], "seen", "Seen clips"), (axes[1], "new", "Unseen clips")):
