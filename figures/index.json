@@ -90,8 +90,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -182,8 +182,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -267,8 +267,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -346,8 +346,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -421,8 +421,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -496,8 +496,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -613,8 +613,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -657,8 +657,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -740,8 +740,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -811,8 +811,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -886,8 +886,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -971,8 +971,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1073,12 +1073,68 @@
     "1c5bda8c-results_nbI_selfreport_cbramod_4.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
   "id": "F11a",
+  "configs": [
+   "de_asym_lr_zsub"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_de_asym_lr_zsub.pdf",
+   "fig11_heatmap_clip_window_de_asym_lr_zsub.png"
+  ],
+  "title": "Heatmap clip x finestra, Differential entropy + z-score",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 32.9,
+   "new_mean_pct": 16.8,
+   "by_window_pct": {
+    "seen": [
+     32.0,
+     33.9,
+     32.8
+    ],
+    "new": [
+     17.6,
+     17.4,
+     15.3
+    ]
+   },
+   "best_new_clips": [
+    "Disgust 1",
+    "Disgust 2",
+    "Neutral 2"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "69469c2c-results_account1_nbA_1.zip",
+    "6d21ce9f-results_account1_nbA.zip",
+    "7fd16747-results_rotation_nbD_3.zip",
+    "aead8b57-results_account1_nbA_4.zip",
+    "b1b644ab-results_account1_nbA_3.zip",
+    "c445a764-results_account1_nbA_3.zip",
+    "dd043cc7-results_account1_nbA_2.zip",
+    "f892e24a-results_rotation_nbD_2.zip",
+    "fea5b4fd-results_rotation_nbD_1.zip"
+   ],
+   "numbers": "index.json",
+   "code": "c2fa05b",
+   "date": "2026-12-17"
+  }
+ },
+ {
+  "id": "F11b",
   "configs": [
    "cbramod_lora_r2"
   ],
@@ -1132,12 +1188,12 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
-  "id": "F11b",
+  "id": "F11c",
   "configs": [
    "tsception_ea"
   ],
@@ -1192,12 +1248,12 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
-  "id": "F11c",
+  "id": "F11d",
   "configs": [
    "cbramod_ft_official"
   ],
@@ -1251,12 +1307,12 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
-  "id": "F11d",
+  "id": "F11e",
   "configs": [
    "eegnet_lawhern_ea"
   ],
@@ -1301,12 +1357,12 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
-  "id": "F11e",
+  "id": "F11f",
   "configs": [
    "tsception_ding_ea"
   ],
@@ -1351,12 +1407,12 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
-  "id": "F11f",
+  "id": "F11g",
   "configs": [
    "reve_base"
   ],
@@ -1402,8 +1458,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1436,7 +1492,7 @@
     "diag_mean_pct": 16.3,
     "per_class_recall_pct": {
      "Anger": 7.1,
-     "Disgust": 38.0,
+     "Disgust": 37.9,
      "Fear": 14.5,
      "Sadness": 8.6,
      "Neutral": 29.8,
@@ -1467,8 +1523,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1532,8 +1588,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1600,8 +1656,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1659,8 +1715,8 @@
     "e540bc51-results_account3_nbE.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1727,8 +1783,8 @@
     "fea5b4fd-results_rotation_nbD_1.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  },
  {
@@ -1787,8 +1843,8 @@
     "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
-   "code": "69d9fc7",
-   "date": "2026-12-11"
+   "code": "c2fa05b",
+   "date": "2026-12-17"
   }
  }
 ]
