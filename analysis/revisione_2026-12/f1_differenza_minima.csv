@@ -1,0 +1,3 @@
+version,pair,protocol,J,n1,n2,sdd_nadeau_bengio,sdd_wilcoxon_definition
+123,TSception + EA (tuned) - DE,lnso10,10,99.7,12.3,0.021861467177952232,0.014917779705547802
+103,TSception + EA (tuned) - DE,lnso10,9,99.66666666666667,11.444444444444445,0.024070061197452027,0.01674889586287201

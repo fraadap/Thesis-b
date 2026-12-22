@@ -48,10 +48,79 @@ REVE in /tmp, non versionati).
   falliscono `test_hpo` (optuna non installato in questo ambiente) e `test_session03::test_hash_deterministic`
   (dipendenza mancante), indipendenti dalle modifiche.
 
-## Analisi senza addestramento (F1, F2, F3): non ancora calcolate
+## Analisi senza addestramento (F1, F2, F3)
 
-Servono i risultati per soggetto, che stanno solo negli zip dei notebook. In questo ambiente sono disponibili solo gli
-zip di V, U e T; gli altri vanno ricaricati. Nessun numero di F1-F3 è stato stimato.
+Input: i 18 zip dei notebook A, B, C, D, E, F, G, H, I, K, L, T, U, V, W, X, Y, Z (ultima sessione di ciascuno),
+caricati con `tools/aggregate.load_inputs` (stesso filtro dei job invalidati e degli duplicati dell'analisi finale).
+Codice: `tools/revisione/f1_dieci_fold.py`, `tools/revisione/f2_f3.py`.
+
+### F1. Dieci fold: t corretto di Nadeau e Bengio e versione a 103 soggetti
+
+File: `f1_dieci_fold.csv` (una riga per stima e versione), `f1_quota_sopra_caso.csv`, `f1_differenza_minima.csv`.
+
+- d_k = media sui soggetti di test del fold di soggetti k (ogni soggetto prima mediato sui 3 fold di clip e sui seed).
+  t = mean(d) / sqrt((1/J + n2/n1) var(d)), gl = J - 1. n1 = 99.7 soggetti di training per fold (validazione esclusa),
+  n2 = 12.3 di test (123) o 11.4 (103). Contro il caso unilaterale, confronti bilaterali.
+- IC 95%: bootstrap gerarchico (fold, poi soggetti nel fold), 10 000 ricampionamenti, seed 20261222.
+- **Versione 103**: senza i soggetti 81-100 (id 80-99) nella valutazione. Il fold di soggetti 7 (id 84-95) è
+  interamente di validazione e sparisce: **J = 9, gl = 8**. Il training dei fold non cambia.
+- **Famiglie di Holm**: l'analisi finale non applicava Holm a questi test (blocchi esplorativi). Ho usato come famiglia
+  ogni blocco di `test_clip_nuove_e_paper.md`: contro il caso per task e condizione (5 decoder a 9 classi, 3 in val2,
+  3 per ogni self-report), confronti appaiati sulle clip nuove (8 coppie), memorizzazione (2), guadagno emotivo (2).
+- **Differenza minima rilevabile**: stessa definizione di `mde_paired` ((t_0.975 + t_0.80) x errore standard, potenza
+  0.8), con l'errore standard di Nadeau e Bengio sulle differenze per fold, coppia TSception + EA tuned - DE su
+  `lnso10`: SDD = (t_0.975,gl + t_0.80,gl) x sqrt((1/J + n2/n1) var(d_k)).
+
+| Stima (clip nuove salvo indicazione) | Attuale | 123 soggetti, nuovo test | 103 soggetti |
+|---|---|---|---|
+| DE + z-score | 0.166, p 9e-19 | 0.166 [0.153, 0.179], p 3.7e-5 (Holm 1.5e-4) | 0.168 [0.153, 0.183], p 4.6e-5 |
+| TSception + EA tuned | 0.145, p 1e-17 | 0.145 [0.137, 0.153], p 2.7e-5 | 0.146 [0.137, 0.155], p 2.5e-5 |
+| REVE | 0.132, p 4e-10 | 0.132 [0.123, 0.142], p 0.0029 (Holm 0.0087) | 0.134 [0.124, 0.144], p 0.003 |
+| CBraMod LoRA | 0.124, p 1e-4 | 0.124 [0.116, 0.132], p 0.0034 (Holm 0.0087) | 0.124 [0.115, 0.132], p 0.0074 |
+| CBraMod | 0.116, p 0.048 | 0.116 [0.107, 0.126], **p 0.22** | 0.117 [0.106, 0.127], p 0.20 |
+| Clip viste: DE + z / TSception / REVE / LoRA / CBraMod | 0.323 / 0.281 / 0.560 / 0.696 / 0.732 | uguali, tutti p < 2e-6 | 0.329 / 0.285 / 0.568 / 0.706 / 0.743 |
+| DE + z - TSception | +2.1 [1.3, 2.9], p < 1e-5 | +2.1 [0.9, 3.3], p 0.014, **Holm 0.07** | +2.3 [1.0, 3.6], p 0.015, Holm 0.075 |
+| DE + z - REVE | +3.4 [2.4, 4.3] | +3.3 [2.2, 4.5], p 1.3e-4, Holm 0.001 | +3.4 [2.2, 4.7], p 4.2e-4 |
+| DE + z - CBraMod LoRA | +4.2 [3.2, 5.1] | +4.2 [2.7, 5.7], p 0.0014, Holm 0.0097 | +4.5 [2.8, 6.1], p 0.0014 |
+| DE + z - CBraMod | +5.0 [4.0, 5.9] | +4.9 [3.3, 6.7], p 0.0014, Holm 0.0097 | +5.1 [3.3, 7.1], p 0.0022 |
+| REVE - LoRA / TSception - REVE / REVE - CBraMod / CBraMod - LoRA | +0.8 / +1.3 / +1.6 / -0.8 | stessi valori, p 0.26 / 0.095 / 0.13 / 0.078, Holm 0.31 | +1.1 / +1.1 / +1.7 / -0.7, Holm 0.45 |
+| Memorizzazione DE + z / TSception (punti) | 17.0 / 15.7 | 17.0 / 15.7 | 17.5 / 16.2 |
+| Guadagno emotivo DE + z / TSception | 4.2 / 1.3 | 4.2 (p 1.6e-6) / 1.3 (p 0.031) | 4.3 (p 1.7e-5) / 1.2 (p 0.046) |
+| Valenza binaria DE + z-score | 0.557 | 0.557 [0.540, 0.575], p 1.1e-4 | 0.558, p 3.4e-4 |
+| Valenza riportata DE + z / TSception 10 s / CBraMod, viste e nuove | 0.561/0.518, 0.547/0.504, 0.626/0.519 | uguali; nuove: p 0.063 / 0.33 / 0.017 (Holm 0.13 / 0.33 / 0.05) | 0.564/0.518, 0.548/0.507, 0.632/0.519 |
+| Arousal riportato, viste e nuove | 0.551/0.528, 0.530/0.517, 0.542/0.506 | uguali; nuove: p 0.013 / 0.11 / 0.25 (Holm 0.038 / 0.21 / 0.25) | 0.554/0.529, 0.532/0.519, 0.544/0.504 |
+| Quota sopra il caso (nuove) | 83 / 85 / 72 / 60 / 54% | uguale | 84.5 / 84.5 / 75.7 / 59.2 / 55.3% |
+| Differenza minima rilevabile | circa 1.5 punti | **2.2 punti** (definizione Wilcoxon: 1.49) | 2.4 punti (definizione Wilcoxon: 1.67) |
+
+Le memorizzazioni a 10 fold usano 20 permutazioni per DE + z-score e 1 per TSception (seed 0).
+
+### F2. Coorti di acquisizione
+
+File: `f2_coorti.csv` (decoder, protocollo, condizione, coorte, n, media, IC bootstrap sui soggetti, Mann-Whitney
+bilaterale, Holm sui decoder per protocollo e condizione). Condizione `gap` = viste - nuove per soggetto.
+
+- Sulle clip viste e condivise la coorte 1-61 è sempre più accurata: da +4 punti (TSception) a +13 punti (CBraMod),
+  tutti Holm < 1e-4. Il divario viste - nuove è maggiore nella coorte 1-61 per tutti i decoder (+3 a +13 punti).
+- Sulle clip nuove le coorti non differiscono per CBraMod, LoRA e TSception (Holm 0.17-0.92); DE + z-score
+  (+2.9 punti, Holm 0.011) e REVE (+1.6, Holm 0.019) sono un po' più alti nella coorte 1-61.
+
+**Coorte da confermare.** I dati processed sono tutti a 250 Hz e nel codice non c'è la frequenza originale per
+soggetto: la divisione 1-61 / 62-123 è quella del prompt e non è verificata. Le verifiche richieste valgono solo sotto
+questa definizione: i soggetti 101-123 (id 100-122) sono tutti nella seconda coorte, il training dello split fisso
+(id 0-79) ne ha 61 della prima e 19 della seconda. Una fonte secondaria descrive FACED come THU-EP (80 soggetti) più
+43 nuovi: se le coorti seguissero questa divisione, F2 andrebbe ricalcolato (basta cambiare `COHORT_CUT`).
+
+### F3. Seed, fold, permutazioni, variabilità tra seed
+
+File: `f3_seed_permutazioni.csv`, una riga per configurazione x protocollo x task x variante x condizione (1939 righe;
+le permutazioni di una stessa condizione sono raccolte in una riga con `n_perm`). Colonne: n seed ed elenco, n fold,
+n permutazioni, n soggetti, BA media, deviazione standard tra seed (media per seed), prima e ultima data dei job.
+
+- 434 righe senza data: 420 sono varianti BN-α calcolate dentro un altro job (la data è quella del job madre), 14
+  vengono da righe salvate senza data e senza record del job corrispondente.
+- Deviazione standard tra seed sullo split fisso (9 classi, clip condivise): CBraMod 0.003 (3 seed), CBraMod LoRA
+  0.013 (3 seed), REVE 0.012 (10 seed). Massima osservata per questi modelli: 0.013.
+- Da aggiornare dopo le esecuzioni R1-R5.
 
 ## Piccole richieste di dati
 
