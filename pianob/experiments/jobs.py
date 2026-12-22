@@ -48,8 +48,9 @@ def prepare(job: Job, ctx: Context, cfg: ExpConfig) -> JobData:
     ad = ctx.adapter
     lab = ad.labels(job.task)
     task_clips = ad.task_clips(job.task)
-    split = make_split(job.protocol, job.fold, task_clips, ad.subjects(), clip_labels=ad.meta["clip_labels"],
-                       draw=job.draw or 0, max_subjects=job.overrides.get("max_subjects"))
+    excl = set(job.overrides.get("exclude_subjects") or [])     # revisione F7: soggetti esclusi
+    split = make_split(job.protocol, job.fold, task_clips, [s for s in ad.subjects() if s not in excl],
+                       clip_labels=ad.meta["clip_labels"], draw=job.draw or 0, max_subjects=job.overrides.get("max_subjects"))
     if is_sr(job.task):
         from ..selfreport.table import load_votes
         from ..selfreport.targets import label_matrix
@@ -321,9 +322,12 @@ def run_const(job: Job, ctx: Context, cfg: ExpConfig) -> str:
 
 
 # ------------------------------------------------------------------ baseline su feature (CPU)
-def _feature_cache(ctx: Context, cfg: ExpConfig, jd: JobData, band, subjects) -> dict:
+def _feature_cache(ctx: Context, cfg: ExpConfig, jd: JobData, band, subjects, clip_uv: float | None = None) -> dict:
+    """`clip_uv` (revisione F7): ampiezza tagliata a ±clip_uv µV per canale prima delle feature."""
     from ..features.spectral import feature_matrix
     key = f"feat_{cfg.features}_w{cfg.window_s:g}_{'bp%g-%g' % tuple(band) if band else 'full'}_{len(jd.channels)}ch_{hash(tuple(jd.channels)) % 10**6}"
+    if clip_uv:
+        key += f"_clip{clip_uv:g}"
     d = kaggle_env.cache_dir() / key
     d.mkdir(parents=True, exist_ok=True)
     out = {}
@@ -333,6 +337,8 @@ def _feature_cache(ctx: Context, cfg: ExpConfig, jd: JobData, band, subjects) ->
             out[s] = np.load(f)
             continue
         x = ctx.adapter.trials([s], None, channels=jd.channels, band=band, scale=1.0)[0]   # microvolt
+        if clip_uv:
+            x = np.clip(x, -clip_uv, clip_uv)
         F = feature_matrix(cfg.features, x, jd.channel_names, ctx.adapter.fs, cfg.window_s)
         F = F.reshape(x.shape[0], -1, F.shape[-1])                                          # (28, n_win, F)
         tmp = d / f"sub{s:03d}.{os.getpid()}.tmp.npy"
@@ -404,8 +410,20 @@ def run_features(job: Job, ctx: Context, cfg: ExpConfig) -> str:
     conds = {**_conditions(jd), **tk_conditions(sp)}
     all_eval = _test_clips(sp, conds)
     subs = sp.train_subjects + sp.val_subjects + sp.test_subjects
-    feats = _feature_cache(ctx, cfg, jd, job.band, subs)
+    feats = _feature_cache(ctx, cfg, jd, job.band, subs, clip_uv=job.overrides.get("clip_uv"))
+    drop_b = job.overrides.get("drop_bands")      # revisione F5: indici di banda tolti (4 = 30-45 Hz)
+    if drop_b:
+        from ..features.spectral import BANDS5
+        keep_col = ~np.isin(np.arange(next(iter(feats.values())).shape[-1]) % len(BANDS5), drop_b)
+        feats = {s: F[..., keep_col] for s, F in feats.items()}
     z = cfg.feature_zsub
+    zfit = job.overrides.get("zsub_fit")          # revisione F4: None = intera sessione (originale)
+    if zfit == "neutral":                         # clip neutre presenti nel training del fold, per tutti i soggetti
+        from ..data import faced_meta as _FM
+        zneu = [c for c, k in enumerate(_FM.CLIP_LABELS) if k == _FM.NEUTRAL_CLASS and c not in sp.unseen_clips]
+        assert zneu, "nessuna clip neutra nel training del fold"
+    elif zfit not in (None, "seen"):
+        raise ValueError(f"zsub_fit sconosciuto: {zfit}")
 
     win = None
     if sp.within_segment is not None:      # finestre da 10 s = segmenti: k al test, le altre in training
@@ -413,13 +431,17 @@ def run_features(job: Job, ctx: Context, cfg: ExpConfig) -> str:
         assert n_win == 3, f"split_fm_within richiede finestre da 10 s (3 per trial), trovate {n_win}"
         win = ([w for w in range(n_win) if w != sp.within_segment], [sp.within_segment])
 
+    zs_tr = zneu if zfit == "neutral" else sp.subject_train_clips
+    zs_va = zneu if zfit == "neutral" else sp.train_clips
+    zs_te = zneu if zfit == "neutral" else (sp.train_clips if zfit == "seen" else all_eval)
+
     def data(lab):
-        tr = _xy(feats, sp.train_subjects, sp.subject_train_clips, lab, sp.subject_train_clips if z else None)
+        tr = _xy(feats, sp.train_subjects, sp.subject_train_clips, lab, zs_tr if z else None)
         if win is not None:
-            tw = _xy(feats, sp.test_subjects, all_eval, lab, all_eval if z else None, windows=win[0])
+            tw = _xy(feats, sp.test_subjects, all_eval, lab, zs_te if z else None, windows=win[0])
             tr = tuple(np.concatenate([a, b]) for a, b in zip(tr, tw))
-        va = _xy(feats, sp.val_subjects, sp.train_clips, lab, sp.train_clips if z else None)
-        te = {cond: _xy(feats, sp.test_subjects, cl, lab, all_eval if z else None,
+        va = _xy(feats, sp.val_subjects, sp.train_clips, lab, zs_va if z else None)
+        te = {cond: _xy(feats, sp.test_subjects, cl, lab, zs_te if z else None,
                         windows=None if win is None else win[1]) for cond, cl in conds.items()}
         if cfg.feature_clipres:      # ogni insieme toglie la media della clip calcolata sui propri soggetti
             tr, va = _clipres(tr), _clipres(va)
@@ -582,7 +604,9 @@ def build_banks(job: Job, ctx: Context, jd: JobData, win_len: int, need_train=Tr
     all_eval = _test_clips(sp, conds)
     plan = _train_plan(sp)
     rescale = raw_rms(ctx, jd, sp.train_subjects, sp.train_clips, job.band) if cfg.align_rescale else None
+    ea_fit_test = sp.train_clips if job.overrides.get("ea_fit") == "seen" else all_eval   # revisione F4 (EA)
     key = (job.protocol, job.fold, job.task, tuple(job.band or ()), job.drop, cfg.align, cfg.align_ref,
+           job.overrides.get("ea_fit"),
            win_len, rescale is not None, tuple(jd.channels), tuple(sp.train_subjects), need_test, sp.draw)
     if key in ctx.caches:
         arrs = ctx.caches[key]
@@ -592,7 +616,7 @@ def build_banks(job: Job, ctx: Context, jd: JobData, win_len: int, need_train=Tr
         arrs = {
             "train": load_aligned_per_subject(ctx, jd, plan, job.band, win_len, rescale) if need_train else None,
             "val": load_aligned(ctx, jd, sp.val_subjects, sp.train_clips, sp.train_clips, job.band, win_len, rescale),
-            "test": load_aligned(ctx, jd, sp.test_subjects, all_eval, all_eval, job.band, win_len, rescale)
+            "test": load_aligned(ctx, jd, sp.test_subjects, all_eval, ea_fit_test, job.band, win_len, rescale)
             if need_test else None,
         }
         ctx.caches[key] = arrs

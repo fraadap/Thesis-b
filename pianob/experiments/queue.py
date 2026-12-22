@@ -126,7 +126,7 @@ INVALIDATED.update({
 RECIPE_STUDY = "reve_recipe"
 RECIPE_DEFAULT = "reve_base"
 RECIPE_VARIANTS = ("reve_base_yamldropout", "reve_base_gradscaler")
-RECIPE_CONFIGS = ("reve_base", "reve_base_scratch", "reve_base_lora16", "reve_base_ea", "reve_base_zsub")
+RECIPE_CONFIGS = ("reve_base", "reve_base_scratch", "reve_base_lora16", "reve_base_ea", "reve_base_zsub", "reve_base_w4")
 RECIPE_KEYS = ("grad_scaler", "dropout_lp", "dropout_ft")
 RECIPE_MARGIN = 0.01
 _recipe_override: dict | None = None
@@ -728,10 +728,115 @@ def queue_T() -> list[Job]:
     return train_jobs("de_asym_lr_zsub", ["lnso10_lco"], [0])
 
 
+# ------------------------------------------------------------------ revisione del relatore (2026-12)
+# Varianti nuove: job_id distinti tramite `overrides["tag"]` o configurazioni nuove; ricette invariate.
+NOART7 = [3, 4, 23, 30, 56, 64, 120]   # soggetti con ampiezze oltre 2000 µV (STATO §11): 6 training, 1 test
+
+
+def _de(protocols, task="emo9", **ov) -> list[Job]:
+    return train_jobs("de_asym_lr_zsub", protocols, [0], task=task, overrides=dict(ov), est_min=2)
+
+
+def _rev_cpu() -> list[Job]:
+    """F4 (z-score non trasduttivo), F5 (EMG e disgust), F7 (artefatti): DE + z-score, solo CPU."""
+    J = []
+    for tag, fit in (("zsubseen", "seen"), ("zsubneutral", "neutral")):              # F4 (a), (b)
+        J += _de(["split_fm_lco", "lnso10_lco"], tag=tag, zsub_fit=fit)
+        J += _de(["lnso10_lco"], task="val2", tag=tag, zsub_fit=fit)
+    for p in ("lnso10_lco", "split_fm_lco"):                                            # F5
+        J += train_jobs("de_asym_lr_zsub", [p], [0], overrides={"tag": "nohigh", "drop_bands": [4]}, est_min=2)
+        J += train_jobs("de_asym_lr_zsub", [p], [0], drop="edge8", est_min=2)
+        J += train_jobs("de_asym_lr_zsub", [p], [0], drop="edge8", overrides={"tag": "nohigh", "drop_bands": [4]},
+                        est_min=2)
+        for d in range(3):
+            J += train_jobs("de_asym_lr_zsub", [p], [0], drop=f"rand8_d{d}", est_min=2)
+            J += train_jobs("de_asym_lr_zsub", [p], [0], drop=f"rand8_d{d}",
+                            overrides={"tag": "nohigh", "drop_bands": [4]}, est_min=2)
+    for tag, ov in (("noart7", {"exclude_subjects": NOART7}), ("clip200", {"clip_uv": 200.0})):   # F7
+        J += _de(["split_fm", "split_fm_lco"], tag=tag, **ov)
+    return J
+
+
+def _rev_f6() -> list[Job]:
+    """F6: permutazioni aggiuntive (nuovi indici, stessi seed e draw dei permutati esistenti)."""
+    J = perm_jobs("tsception_ding_ea", "split_fm_lco", range(2, 10), seed=3407)
+    J += perm_jobs("eegnet_lawhern_ea", "split_fm_lco", range(2, 10), seed=3407)
+    J += [Job("train", "eegnet_lawhern_ea", "split_fm_sizematched", f, 0, draw=0, perm=k)
+          for k in range(2, 10) for f in _folds("split_fm_sizematched")]
+    J += perm_jobs("tsception_ea", "split_fm_lco", range(5, 10), seed=0)
+    J += [Job("train", "tsception_ea", "split_fm_sizematched", f, 0, draw=0, perm=k)
+          for k in range(5, 10) for f in _folds("split_fm_sizematched")]
+    for j in J:
+        j.est_min = 12
+    return J
+
+
+def _rev_f8() -> list[Job]:
+    E = "eegnet_lawhern_ea"
+    a = train_jobs(E, ["lnso10_lco"], [3407]) + perm_jobs(E, "lnso10_lco", [0], seed=3407)
+    for j in a:
+        j.est_min = 20
+    b = emg_jobs(E, CBRAMOD_SEEDS3, n_draws=3, one_seed_per_draw=True)
+    c = train_jobs("eegnet_lawhern_ea_w4", ["split_fm_lco"], CBRAMOD_SEEDS3)
+    d = train_jobs(E, ["split_fm_lco"], CBRAMOD_SEEDS3, task="val2")
+    e = [j for t_ in ("sr_val_bin", "sr_aro_bin", "sr_argmax8") for j in train_jobs(E, ["split_fm_lco"], CBRAMOD_SEEDS3,
+                                                                                    task=t_)]
+    for j in b + c + d + e:
+        j.est_min = 14
+    return a, b + c + d + e
+
+
+def _rev_f9() -> tuple[list[Job], list[Job]]:
+    R = "reve_base"
+    ab = train_jobs(R, ["split_fm_within"], SEEDS3, est_min=80)
+    ab += [Job("train", R, "split_fm", 0, s, band=b, est_min=80) for b in ([1, 47], [2, 47], [0, 4]) for s in SEEDS3]
+    c = train_jobs("reve_base_w4", ["split_fm_lco"], SEEDS3, est_min=60)
+    return ab, c
+
+
+def _rev_f10() -> list[Job]:
+    J = train_jobs("eegnet_lawhern_ea", ["split_fm_within"], [1, 2], est_min=14)
+    J += train_jobs("tsception_ding_ea", ["split_fm_within"], [1, 2], est_min=14)
+    J += train_jobs("cbramod_ft_official", ["split_fm_within"], [1, 2], est_min=25)
+    J += train_jobs("cbramod_ft_official_w4", ["split_fm_lco"], [1, 2], est_min=20)
+    J += train_jobs("tsception_ding_ea_w4", ["split_fm_lco"], [1, 2], est_min=12)
+    J += train_jobs("tsception_ding_ea_w2", ["split_fm_lco"], [1, 2], est_min=12)
+    J += [j for c in ("tsception_ding_ea", "eegnet_lawhern_ea")                         # F4 facoltativo (EA)
+          for j in train_jobs(c, ["split_fm_lco"], CBRAMOD_SEEDS3 if c == "eegnet_lawhern_ea" else [3407, 1, 2],
+                              overrides={"tag": "easeen", "ea_fit": "seen"}, est_min=12)]
+    return J
+
+
+def queue_R1() -> list[Job]:
+    """Revisione, CPU: F4, F5, F7 (DE + z-score)."""
+    return _rev_cpu()
+
+
+def queue_R2() -> list[Job]:
+    """Revisione, GPU: F9 (a) e (b), REVE entro soggetto e bande."""
+    return _rev_f9()[0] + [j for j in _rev_f9()[1] if j.seed == 0]
+
+
+def queue_R3() -> list[Job]:
+    """Revisione, GPU: F8 (a) EEGNet + EA a 10 fold con permutazione, F9 (c) REVE a 4 s."""
+    return _rev_f8()[0] + [j for j in _rev_f9()[1] if j.seed != 0]
+
+
+def queue_R4() -> list[Job]:
+    """Revisione, GPU: F8 (b-e), F10, F4 facoltativo con EA sulle clip viste."""
+    return _rev_f8()[1] + [j for j in _rev_f10() if "easeen" not in j.job_id]
+
+
+def queue_R5() -> list[Job]:
+    """Revisione, GPU: F6 permutazioni aggiuntive, F4 facoltativo con EA sulle clip viste."""
+    return _rev_f6() + [j for j in _rev_f10() if "easeen" in j.job_id]
+
+
 QUEUES = {"nb0_smoke": queue_nb0, "nbA_baselines_tsception": queue_nbA, "nbB_cbramod_gate": queue_nbB,
           "nbC_cbramod_main": queue_nbC, "nbD_lnso10": queue_nbD, "nbE_eegnet": queue_nbE,
           "F": queue_F, "F_bis": queue_F_bis, "G": queue_G, "H": queue_H, "I": queue_I, "L": queue_L,
-          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V, "U": queue_U, "T": queue_T}
+          "K": queue_K, "X": queue_X, "Y": queue_Y, "Z": queue_Z, "W": queue_W, "V": queue_V, "U": queue_U, "T": queue_T, "R1": queue_R1, "R2": queue_R2, "R3": queue_R3,
+          "R4": queue_R4, "R5": queue_R5}
 
 
 def main():
