@@ -15,6 +15,11 @@ os.environ["PIANOB_ACCOUNT"] = "nbR4_revisione_eegnet"   # la ripresa usa solo g
 # %% INCLUDE _setup_cell.py
 
 # %%
+# Tabella dei voti (passo 0 della Sessione 03): serve ai job self-report di EEGNet (sr_val_bin, sr_aro_bin, sr_argmax8)
+from pianob.selfreport import table as ST
+META = ST.run_step0(synthetic=SYNTHETIC)
+
+# %%
 ACCOUNT = os.environ["PIANOB_ACCOUNT"]
 nb_helpers.run_queue("R4", gpus="auto", synthetic=SYNTHETIC)
 nb_helpers.queue_status("R4")
