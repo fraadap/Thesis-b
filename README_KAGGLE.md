@@ -125,6 +125,11 @@ Pagina del Dataset `pianob-code` → *New Version* → carica il nuovo `pianob_c
 | `nbV_bande.ipynb` | Bande mancanti della figura 4 | Coda `V` (6 job brevi, GPU T4 x2): EEGNet + allineamento euclideo solo 0-30 Hz e TSception + allineamento euclideo solo 0-4 Hz, split FM, 3 seed. Input: dati, codice |
 | `nbU_figure.ipynb` | Dati mancanti delle figure 4, 8 e 10 (in parallelo a V) | Coda `U` (21 job, GPU T4 x2, Internet ON, Secret `HF_TOKEN`, una sessione): passa-alto 1-2 Hz di EEGNet e TSception, REVE con allineamento euclideo e z-score, REVE sul riconoscimento della clip. Input: dati, codice |
 | `nbT_heatmap_de.ipynb` | Heatmap clip x finestra di DE + z-score | Coda `T` (30 job brevi su CPU, Internet off, una sessione): DE + z-score sul leave-clip-out con 123 soggetti, rieseguito per salvare le predizioni per finestra. Input: dati, codice |
+| `nbR1_revisione_cpu.ipynb` | Revisione F4, F5, F7 (DE + z-score) | Coda `R1` (431 job su CPU, circa 14 ore, due sessioni), Internet off. Input: dati, codice |
+| `nbR2_revisione_reve.ipynb` | Revisione F9 (REVE) | Coda `R2` (21 job, circa 27 ore-GPU), GPU T4 x2, Internet ON, Secret `HF_TOKEN`. Input: dati, codice |
+| `nbR3_revisione_eegnet10.ipynb` | Revisione F8 a, F9 c | Coda `R3` (66 job, circa 26 ore-GPU), GPU T4 x2, Internet ON, Secret `HF_TOKEN`. Input: dati, codice |
+| `nbR4_revisione_eegnet.ipynb` | Revisione F8 b-e, F10 | Coda `R4` (96 job, circa 24 ore-GPU), GPU T4 x2, Internet off. Input: dati (con i pesi di CBraMod), codice |
+| `nbR5_revisione_permutazioni.ipynb` | Revisione F6, EA sulle clip viste | Coda `R5` (120 job, circa 24 ore-GPU), GPU T4 x2, Internet off. Input: dati, codice |
 | `nbL_reve.ipynb` | Sessione 02, in parallelo a G | Seconda metà della coda REVE (coda `L`, 57 job): valenza binaria di REVE e CBraMod, canali, LoRA. Stesse impostazioni di G (GPU T4 x2, Internet ON, Secret `HF_TOKEN`). Prima sessione: dati, codice e (consigliato) l'ultimo output di G; poi l'output della sessione precedente di L |
 
 La coda `F_bis` (ablazione della testa) è solo preparata: non c'è un notebook. Si lancia solo se l'aggregatore
