@@ -1,6 +1,14 @@
 # Revisione 2026-12: esecuzioni e analisi richieste dal relatore
 
-Commit di partenza: `b733aa627ec308bc868bcf80f55279253e5d2e77` (modifiche non ancora committate).
+Commit di partenza: `b733aa627ec308bc868bcf80f55279253e5d2e77`.
+
+Commit delle modifiche (riferimento per i risultati di R1-R5):
+- `8e853b1`: codice delle varianti, code `R1`-`R5`, notebook `nbR1`-`nbR5`;
+- `480f8af`: righe dei notebook in `README_KAGGLE.md`;
+- `b5c7213`: analisi F1-F3 (`tools/revisione/`, CSV in questa cartella).
+
+I notebook R1-R5 vanno eseguiti con `pianob-code` aggiornato almeno a `480f8af`; il codice registrato in ogni zip
+(campo `version` delle righe) permette di verificarlo.
 
 ## File di codice modificati o aggiunti
 
@@ -41,7 +49,7 @@ REVE in /tmp, non versionati).
 - F6 gira su GPU (R5), non su CPU: le reti compatte su CPU richiederebbero diversi giorni.
 - F4 (c), variante causale sulle prime 8 clip: non implementata (facoltativa).
 - F8 (a): la permutazione a 10 fold usa il seed 3407 dell'addestramento, come i permutati esistenti di EEGNet sul
-  leave-clip-out; `perm_jobs` ha come default il seed 0. Da confermare.
+  leave-clip-out (`perm_jobs` ha come default il seed 0). Confermato da Francesco il 2026-12-22.
 - F10 facoltativo (seed aggiuntivi per `rand8`/`rand4`): non incluso.
 - Prova su dati sintetici: un job per ogni variante nuova (`zsubseen`, `zsubneutral` anche su `val2`,
   `noedge_nohigh`, `noart7`, `clip200`, `easeen`, `reve_base_w4`) completato. Test del repository: 81 superati;
