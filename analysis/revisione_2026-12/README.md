@@ -226,3 +226,27 @@ sopra il caso. Memorizzazione 49.1 punti (una permutazione), guadagno emotivo +2
 ### F3
 
 `f3_seed_permutazioni.csv` aggiornato con R1, R2, R3, R5 (2022 righe); `f2_coorti.csv` include ora EEGNet a 10 fold.
+
+## Seconda parte: G1 e G2
+
+### G1. Tab. 6.7, 123 soggetti: novità corretta (`g1_sizematched_123.csv`, `tools/revisione/g1_sizematched_123.py`)
+
+Definizione verificata: `dstim_size_corr` di `stim_decomposition` (blocco H3 di `tools/aggregate.py`) restituisce
+−1.67 e −0.33. Fold di soggetti di `lnso10_sizematched` = fold // 3 (30 fold = 10 x 3 fold di clip); J = 10, gl 9,
+n1 = 99.7, n2 = 12.3. Test bilaterale, Holm sui due decoder. Le sei stime puntuali coincidono con Tab. 6.7.
+R5 non ha aggiunto permutazioni su `lnso10_sizematched`: una sola versione.
+
+| Decoder | Permutazioni (a parità di dati) | Novità corretta: attuale → nuova | p: attuale → nuovo |
+|---|---|---|---|
+| DE + z-score | 20 | −1.7 [−2.5, −0.9] → −1.7 [−2.8, −0.5] | 1e-4 → 0.035 (Holm 0.071) |
+| TSception tuned | 1 | −0.3 [−1.5, 0.8] → −0.3 [−2.3, 1.4] | 0.67 → 0.82 (Holm 0.82) |
+
+Il p "attuale" ricalcolato con l'inferenza vecchia su questi dati è 1.7e-4 (in tesi 1e-4, dall'analisi del 30/11).
+
+### G2. Fig. 6.2, pannello destro (`g2_fig01_valori.csv`, `figures/fig01_seen_vs_new_clips`)
+
+Pannello destro con IC dal bootstrap gerarchico (stessa procedura e seed di F1, un generatore per stima), barre
+asimmetriche; pannello sinistro invariato (t di Student). Gli IC delle clip nuove coincidono con `f1_dieci_fold.csv`;
+quelli delle clip viste differiscono al più di 0.002 (variabilità Monte Carlo del bootstrap). EEGNet + EA aggiunto
+(R3 completo). Clip viste: DE + z 0.323 [0.296, 0.351], TSception 0.281 [0.263, 0.298], EEGNet 0.623 [0.578, 0.669],
+CBraMod 0.732 [0.682, 0.785], LoRA 0.696 [0.646, 0.748], REVE 0.560 [0.519, 0.602].

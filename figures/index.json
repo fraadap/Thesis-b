@@ -6,7 +6,7 @@
    "fig01_seen_vs_new_clips.png"
   ],
   "title": "Clip viste contro clip nuove per modello",
-  "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove.",
+  "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i modelli più accurati sulle clip viste sono i peggiori sulle nuove. Barre: IC al 95% con t di Student sui 23 soggetti a sinistra; a destra bootstrap gerarchico (fold di soggetti, poi soggetti; 10 000 ricampionamenti, seed 20261222), asimmetrico. EEGNet a destra: seed 3407 (notebook R3).",
   "numbers": {
    "REVE (split_fm_lco)": {
     "seen": 0.449,
@@ -40,6 +40,10 @@
     "seen": 0.732,
     "new": 0.116
    },
+   "EEGNet + Euclidean alignment (lnso10_lco)": {
+    "seen": 0.623,
+    "new": 0.118
+   },
    "TSception + Euclidean alignment (lnso10_lco)": {
     "seen": 0.281,
     "new": 0.145
@@ -63,35 +67,17 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -155,35 +141,17 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -193,7 +161,7 @@
    "fig03_accuracy_decomposition.png"
   ],
   "title": "Di cosa è fatta l'accuratezza sopra il caso",
-  "desc": "Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate.",
+  "desc": "Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate: 10 permutazioni per TSception ed EEGNet (revisione F6), 100 per DE + z-score, 3 per CBraMod LoRA, 2 per REVE.",
   "numbers": {
    "Differential entropy + z-score": {
     "memorization": 13.0,
@@ -201,18 +169,18 @@
     "new_clips_above_chance": 3.4
    },
    "TSception + Euclidean alignment": {
-    "memorization": 14.2,
-    "emotion_gain_seen": -0.6,
+    "memorization": 13.9,
+    "emotion_gain_seen": -0.4,
     "new_clips_above_chance": 1.8
    },
    "TSception + Euclidean alignment (10-s windows)": {
-    "memorization": 12.0,
-    "emotion_gain_seen": 0.2,
+    "memorization": 11.9,
+    "emotion_gain_seen": 0.4,
     "new_clips_above_chance": 3.2
    },
    "EEGNet + Euclidean alignment": {
-    "memorization": 38.0,
-    "emotion_gain_seen": 2.2,
+    "memorization": 40.1,
+    "emotion_gain_seen": 0.1,
     "new_clips_above_chance": 0.4
    },
    "CBraMod (LoRA)": {
@@ -240,35 +208,17 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -278,7 +228,7 @@
    "fig04_slow_activity_highpass.png"
   ],
   "title": "L'impronta lenta: curva del passa-alto e bande",
-  "desc": "A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta sotto 4 Hz, in gran parte sotto 1 Hz; sopra 30 Hz (EMG) non serve.",
+  "desc": "A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta sotto 4 Hz; la caduta è concentrata sotto 1 Hz per CBraMod e REVE, graduale per EEGNet; sopra 30 Hz (EMG) non serve. REVE: bande su 3 seed (0-2), banda piena su 10 seed (42-51).",
   "numbers": {
    "CBraMod (LoRA)": {
     "highpass_0Hz": 0.557,
@@ -289,6 +239,16 @@
     "bp0-4": 0.576,
     "bp4-47": 0.177,
     "bp0-30": 0.567
+   },
+   "REVE": {
+    "highpass_0Hz": 0.42,
+    "highpass_1Hz": 0.281,
+    "highpass_2Hz": 0.238,
+    "highpass_4Hz": 0.204,
+    "base": 0.42,
+    "bp0-4": 0.434,
+    "bp4-47": 0.204,
+    "bp0-30": 0.412
    },
    "EEGNet + Euclidean alignment": {
     "highpass_0Hz": 0.455,
@@ -323,31 +283,15 @@
     "E"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -398,31 +342,16 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -473,31 +402,16 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -588,33 +502,17 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "1f5c46e0-results_nbF_ricetta_pretraining_1.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fa6dd679-results_nbF_ricetta_pretraining.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "58f97e16-results_nbF_ricetta_pretraining_1.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -642,23 +540,14 @@
     "F"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "1f5c46e0-results_nbF_ricetta_pretraining_1.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fa6dd679-results_nbF_ricetta_pretraining.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "58f97e16-results_nbF_ricetta_pretraining_1.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -713,35 +602,17 @@
     "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "11460f02-results_nbG_reve.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "ddd5fed5-results_nbG_reve_5.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -751,7 +622,7 @@
    "fig09_protocol_ladder.png"
   ],
   "title": "Scala dei protocolli di valutazione",
-  "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con clip nuove (leave-clip-out). 23 soggetti di test.",
+  "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con clip nuove (leave-clip-out). 23 soggetti di test. REVE incluso (revisione F9, 3 seed); i seed aggiuntivi degli altri modelli arrivano con il notebook R4.",
   "numbers": {
    "Differential entropy + z-score": {
     "split_fm_within": 0.275,
@@ -767,6 +638,11 @@
     "split_fm_within": 0.457,
     "split_fm": 0.455,
     "split_fm_lco": 0.115
+   },
+   "REVE": {
+    "split_fm_within": 0.425,
+    "split_fm": 0.42,
+    "split_fm_lco": 0.128
    },
    "CBraMod": {
     "split_fm_within": 0.573,
@@ -784,35 +660,23 @@
     "C",
     "D",
     "E",
-    "K"
+    "G",
+    "K",
+    "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0a581a1e-results_nbK_confronti.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "7e1a19f0-results_nbK_confronti.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -836,6 +700,10 @@
     "clip_identity_ba": 0.515,
     "emotion_seen_ba": 0.513
    },
+   "REVE": {
+    "clip_identity_ba": 0.414,
+    "emotion_seen_ba": 0.449
+   },
    "CBraMod": {
     "clip_identity_ba": 0.598,
     "emotion_seen_ba": 0.588
@@ -843,10 +711,6 @@
    "TSception + Euclidean alignment": {
     "clip_identity_ba": 0.144,
     "emotion_seen_ba": 0.247
-   },
-   "REVE": {
-    "clip_identity_ba": 0.414,
-    "emotion_seen_ba": 0.449
    }
   },
   "section": "4.3 Memorizzazione dello stimolo",
@@ -859,35 +723,23 @@
     "C",
     "D",
     "E",
-    "K"
+    "G",
+    "K",
+    "L"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0a581a1e-results_nbK_confronti.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "7e1a19f0-results_nbK_confronti.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -947,32 +799,713 @@
     "K"
    ],
    "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0a581a1e-results_nbK_confronti.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "28180021-results_account3_nbE_3.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "e540bc51-results_account3_nbE.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
+    "35f095dd-results_rotation_nbD_3.zip",
+    "7e1a19f0-results_nbK_confronti.zip",
+    "88d061dd-results_account3_nbE_3.zip",
+    "94198305-results_account1_nbA_4.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11a",
+  "configs": [
+   "de_asym_lr_zsub"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_de_asym_lr_zsub.pdf",
+   "fig11_heatmap_clip_window_de_asym_lr_zsub.png"
+  ],
+  "title": "Heatmap clip x finestra, Differential entropy + z-score",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 32.9,
+   "new_mean_pct": 16.8,
+   "by_window_pct": {
+    "seen": [
+     32.0,
+     33.9,
+     32.8
+    ],
+    "new": [
+     17.6,
+     17.4,
+     15.3
+    ]
+   },
+   "best_new_clips": [
+    "Disgust 1",
+    "Disgust 2",
+    "Neutral 2"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "94198305-results_account1_nbA_4.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11b",
+  "configs": [
+   "cbramod_lora_r2"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",
+   "fig11_heatmap_clip_window_cbramod_lora_r2.png"
+  ],
+  "title": "Heatmap clip x finestra, CBraMod (LoRA)",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 69.2,
+   "new_mean_pct": 12.7,
+   "by_window_pct": {
+    "seen": [
+     68.4,
+     70.8,
+     68.2
+    ],
+    "new": [
+     12.0,
+     13.0,
+     12.9
+    ]
+   },
+   "best_new_clips": [
+    "Neutral 3",
+    "Neutral 2",
+    "Neutral 4"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11c",
+  "configs": [
+   "tsception_ea"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_tsception_ea.pdf",
+   "fig11_heatmap_clip_window_tsception_ea.png"
+  ],
+  "title": "Heatmap clip x finestra, TSception + Euclidean alignment",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 5 finestre da 6 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 90 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 28.2,
+   "new_mean_pct": 14.7,
+   "by_window_pct": {
+    "seen": [
+     26.6,
+     29.8,
+     30.2,
+     28.1,
+     26.4
+    ],
+    "new": [
+     14.8,
+     15.2,
+     15.4,
+     14.0,
+     14.4
+    ]
+   },
+   "best_new_clips": [
+    "Disgust 3",
+    "Disgust 2",
+    "Disgust 1"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "94198305-results_account1_nbA_4.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11d",
+  "configs": [
+   "cbramod_ft_official"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_cbramod_ft_official.pdf",
+   "fig11_heatmap_clip_window_cbramod_ft_official.png"
+  ],
+  "title": "Heatmap clip x finestra, CBraMod",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 73.2,
+   "new_mean_pct": 12.1,
+   "by_window_pct": {
+    "seen": [
+     73.1,
+     74.9,
+     71.5
+    ],
+    "new": [
+     12.3,
+     11.9,
+     12.2
+    ]
+   },
+   "best_new_clips": [
+    "Neutral 3",
+    "Neutral 4",
+    "Neutral 2"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11e",
+  "configs": [
+   "eegnet_lawhern_ea"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf",
+   "fig11_heatmap_clip_window_eegnet_lawhern_ea.png"
+  ],
+  "title": "Heatmap clip x finestra, EEGNet + Euclidean alignment",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 51.1,
+   "new_mean_pct": 11.7,
+   "by_window_pct": {
+    "seen": [
+     51.1,
+     52.8,
+     49.3
+    ],
+    "new": [
+     11.0,
+     12.2,
+     12.0
+    ]
+   },
+   "best_new_clips": [
+    "Sadness 1",
+    "Disgust 1",
+    "Neutral 2"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "88d061dd-results_account3_nbE_3.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11f",
+  "configs": [
+   "tsception_ding_ea"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_tsception_ding_ea.pdf",
+   "fig11_heatmap_clip_window_tsception_ding_ea.png"
+  ],
+  "title": "Heatmap clip x finestra, TSception + Euclidean alignment (10-s windows)",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 23.6,
+   "new_mean_pct": 14.4,
+   "by_window_pct": {
+    "seen": [
+     22.9,
+     24.7,
+     23.1
+    ],
+    "new": [
+     14.9,
+     15.2,
+     13.1
+    ]
+   },
+   "best_new_clips": [
+    "Disgust 3",
+    "Neutral 2",
+    "Tenderness 2"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "88d061dd-results_account3_nbE_3.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "F11g",
+  "configs": [
+   "reve_base"
+  ],
+  "files": [
+   "fig11_heatmap_clip_window_reve_base.pdf",
+   "fig11_heatmap_clip_window_reve_base.png"
+  ],
+  "title": "Heatmap clip x finestra, REVE",
+  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
+  "numbers": {
+   "seen_mean_pct": 44.4,
+   "new_mean_pct": 13.1,
+   "by_window_pct": {
+    "seen": [
+     44.7,
+     44.7,
+     43.9
+    ],
+    "new": [
+     12.1,
+     12.9,
+     14.3
+    ]
+   },
+   "best_new_clips": [
+    "Disgust 3",
+    "Disgust 1",
+    "Sadness 1"
+   ]
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMa",
+  "configs": [
+   "de_asym_lr_zsub"
+  ],
+  "files": [
+   "fig_confusion_de_asym_lr_zsub.pdf",
+   "fig_confusion_de_asym_lr_zsub.png"
+  ],
+  "title": "Matrici di confusione, Differential entropy + z-score",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 32.5,
+    "per_class_recall_pct": {
+     "Anger": 30.1,
+     "Disgust": 49.8,
+     "Fear": 31.7,
+     "Sadness": 23.0,
+     "Neutral": 43.8,
+     "Amusement": 39.9,
+     "Inspiration": 15.0,
+     "Joy": 19.1,
+     "Tenderness": 39.9
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 16.3,
+    "per_class_recall_pct": {
+     "Anger": 7.1,
+     "Disgust": 37.9,
+     "Fear": 14.5,
+     "Sadness": 8.6,
+     "Neutral": 29.8,
+     "Amusement": 19.5,
+     "Inspiration": 5.9,
+     "Joy": 6.1,
+     "Tenderness": 17.1
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "94198305-results_account1_nbA_4.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMb",
+  "configs": [
+   "tsception_ea"
+  ],
+  "files": [
+   "fig_confusion_tsception_ea.pdf",
+   "fig_confusion_tsception_ea.png"
+  ],
+  "title": "Matrici di confusione, TSception + Euclidean alignment",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 28.1,
+    "per_class_recall_pct": {
+     "Anger": 25.0,
+     "Disgust": 45.0,
+     "Fear": 26.2,
+     "Sadness": 18.5,
+     "Neutral": 30.8,
+     "Amusement": 38.0,
+     "Inspiration": 13.2,
+     "Joy": 18.5,
+     "Tenderness": 38.2
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 14.4,
+    "per_class_recall_pct": {
+     "Anger": 6.6,
+     "Disgust": 32.5,
+     "Fear": 10.1,
+     "Sadness": 7.9,
+     "Neutral": 22.7,
+     "Amusement": 19.8,
+     "Inspiration": 4.2,
+     "Joy": 9.1,
+     "Tenderness": 17.0
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "A",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "94198305-results_account1_nbA_4.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMc",
+  "configs": [
+   "cbramod_lora_r2"
+  ],
+  "files": [
+   "fig_confusion_cbramod_lora_r2.pdf",
+   "fig_confusion_cbramod_lora_r2.png"
+  ],
+  "title": "Matrici di confusione, CBraMod (LoRA)",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 69.7,
+    "per_class_recall_pct": {
+     "Anger": 71.2,
+     "Disgust": 68.5,
+     "Fear": 74.5,
+     "Sadness": 51.5,
+     "Neutral": 54.6,
+     "Amusement": 78.8,
+     "Inspiration": 72.2,
+     "Joy": 78.0,
+     "Tenderness": 78.0
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 12.3,
+    "per_class_recall_pct": {
+     "Anger": 13.8,
+     "Disgust": 14.9,
+     "Fear": 9.6,
+     "Sadness": 13.3,
+     "Neutral": 21.5,
+     "Amusement": 13.1,
+     "Inspiration": 7.9,
+     "Joy": 10.8,
+     "Tenderness": 6.1
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMd",
+  "configs": [
+   "eegnet_lawhern_ea"
+  ],
+  "files": [
+   "fig_confusion_eegnet_lawhern_ea.pdf",
+   "fig_confusion_eegnet_lawhern_ea.png"
+  ],
+  "title": "Matrici di confusione, EEGNet + Euclidean alignment",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 51.5,
+    "per_class_recall_pct": {
+     "Anger": 45.3,
+     "Disgust": 47.4,
+     "Fear": 59.5,
+     "Sadness": 43.8,
+     "Neutral": 41.1,
+     "Amusement": 60.9,
+     "Inspiration": 57.1,
+     "Joy": 52.3,
+     "Tenderness": 55.8
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 11.4,
+    "per_class_recall_pct": {
+     "Anger": 7.1,
+     "Disgust": 17.1,
+     "Fear": 7.9,
+     "Sadness": 15.0,
+     "Neutral": 19.7,
+     "Amusement": 13.8,
+     "Inspiration": 7.6,
+     "Joy": 8.1,
+     "Tenderness": 6.6
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "E"
+   ],
+   "inputs": [
+    "88d061dd-results_account3_nbE_3.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMe",
+  "configs": [
+   "cbramod_ft_official"
+  ],
+  "files": [
+   "fig_confusion_cbramod_ft_official.pdf",
+   "fig_confusion_cbramod_ft_official.png"
+  ],
+  "title": "Matrici di confusione, CBraMod",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 73.4,
+    "per_class_recall_pct": {
+     "Anger": 74.9,
+     "Disgust": 71.5,
+     "Fear": 76.2,
+     "Sadness": 59.9,
+     "Neutral": 68.2,
+     "Amusement": 77.8,
+     "Inspiration": 74.2,
+     "Joy": 79.6,
+     "Tenderness": 78.2
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 11.6,
+    "per_class_recall_pct": {
+     "Anger": 11.2,
+     "Disgust": 11.6,
+     "Fear": 7.0,
+     "Sadness": 17.3,
+     "Neutral": 27.9,
+     "Amusement": 11.1,
+     "Inspiration": 6.4,
+     "Joy": 7.2,
+     "Tenderness": 4.4
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "B",
+    "C",
+    "D"
+   ],
+   "inputs": [
+    "35f095dd-results_rotation_nbD_3.zip",
+    "a3e02873-results_account2_nbB_6.zip",
+    "eccf67db-results_account3_nbC_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
+  }
+ },
+ {
+  "id": "CMf",
+  "configs": [
+   "reve_base"
+  ],
+  "files": [
+   "fig_confusion_reve_base.pdf",
+   "fig_confusion_reve_base.png"
+  ],
+  "title": "Matrici di confusione, REVE",
+  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
+  "numbers": {
+   "seen": {
+    "diag_mean_pct": 45.1,
+    "per_class_recall_pct": {
+     "Anger": 38.4,
+     "Disgust": 48.0,
+     "Fear": 52.3,
+     "Sadness": 38.5,
+     "Neutral": 32.2,
+     "Amusement": 53.8,
+     "Inspiration": 46.4,
+     "Joy": 47.3,
+     "Tenderness": 48.8
+    }
+   },
+   "unseen": {
+    "diag_mean_pct": 12.6,
+    "per_class_recall_pct": {
+     "Anger": 6.4,
+     "Disgust": 22.5,
+     "Fear": 9.5,
+     "Sadness": 16.3,
+     "Neutral": 14.3,
+     "Amusement": 16.7,
+     "Inspiration": 7.2,
+     "Joy": 11.0,
+     "Tenderness": 9.7
+    }
+   }
+  },
+  "section": "4.3 Memorizzazione dello stimolo",
+  "status": "definitiva",
+  "status_reason": "",
+  "source": {
+   "notebooks": [
+    "G",
+    "L"
+   ],
+   "inputs": [
+    "3f46cdbe-results_nbG_reve_5.zip",
+    "ef0a20b9-results_nbL_reve_2.zip"
+   ],
+   "numbers": "index.json",
+   "code": "1b768ad",
+   "date": "2026-12-23"
   }
  },
  {
@@ -1071,776 +1604,6 @@
     "2a7f1b9e-results_nbH_selfreport_feature.zip",
     "03cb4b07-results_nbI_selfreport_cbramod_3.zip",
     "1c5bda8c-results_nbI_selfreport_cbramod_4.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11a",
-  "configs": [
-   "de_asym_lr_zsub"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_de_asym_lr_zsub.pdf",
-   "fig11_heatmap_clip_window_de_asym_lr_zsub.png"
-  ],
-  "title": "Heatmap clip x finestra, Differential entropy + z-score",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 32.9,
-   "new_mean_pct": 16.8,
-   "by_window_pct": {
-    "seen": [
-     32.0,
-     33.9,
-     32.8
-    ],
-    "new": [
-     17.6,
-     17.4,
-     15.3
-    ]
-   },
-   "best_new_clips": [
-    "Disgust 1",
-    "Disgust 2",
-    "Neutral 2"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "A",
-    "D"
-   ],
-   "inputs": [
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11b",
-  "configs": [
-   "cbramod_lora_r2"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_cbramod_lora_r2.pdf",
-   "fig11_heatmap_clip_window_cbramod_lora_r2.png"
-  ],
-  "title": "Heatmap clip x finestra, CBraMod (LoRA)",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 69.2,
-   "new_mean_pct": 12.7,
-   "by_window_pct": {
-    "seen": [
-     68.4,
-     70.8,
-     68.2
-    ],
-    "new": [
-     12.0,
-     13.0,
-     12.9
-    ]
-   },
-   "best_new_clips": [
-    "Neutral 3",
-    "Neutral 2",
-    "Neutral 4"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "B",
-    "C",
-    "D"
-   ],
-   "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11c",
-  "configs": [
-   "tsception_ea"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_tsception_ea.pdf",
-   "fig11_heatmap_clip_window_tsception_ea.png"
-  ],
-  "title": "Heatmap clip x finestra, TSception + Euclidean alignment",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 5 finestre da 6 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 90 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 28.2,
-   "new_mean_pct": 14.7,
-   "by_window_pct": {
-    "seen": [
-     26.6,
-     29.8,
-     30.2,
-     28.1,
-     26.4
-    ],
-    "new": [
-     14.8,
-     15.2,
-     15.4,
-     14.0,
-     14.4
-    ]
-   },
-   "best_new_clips": [
-    "Disgust 3",
-    "Disgust 2",
-    "Disgust 1"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "A",
-    "D"
-   ],
-   "inputs": [
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11d",
-  "configs": [
-   "cbramod_ft_official"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_cbramod_ft_official.pdf",
-   "fig11_heatmap_clip_window_cbramod_ft_official.png"
-  ],
-  "title": "Heatmap clip x finestra, CBraMod",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (lnso10_lco, 30 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 73.2,
-   "new_mean_pct": 12.1,
-   "by_window_pct": {
-    "seen": [
-     73.1,
-     74.9,
-     71.5
-    ],
-    "new": [
-     12.3,
-     11.9,
-     12.2
-    ]
-   },
-   "best_new_clips": [
-    "Neutral 3",
-    "Neutral 4",
-    "Neutral 2"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "B",
-    "C",
-    "D"
-   ],
-   "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11e",
-  "configs": [
-   "eegnet_lawhern_ea"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_eegnet_lawhern_ea.pdf",
-   "fig11_heatmap_clip_window_eegnet_lawhern_ea.png"
-  ],
-  "title": "Heatmap clip x finestra, EEGNet + Euclidean alignment",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 51.1,
-   "new_mean_pct": 11.7,
-   "by_window_pct": {
-    "seen": [
-     51.1,
-     52.8,
-     49.3
-    ],
-    "new": [
-     11.0,
-     12.2,
-     12.0
-    ]
-   },
-   "best_new_clips": [
-    "Sadness 1",
-    "Disgust 1",
-    "Neutral 2"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "E"
-   ],
-   "inputs": [
-    "28180021-results_account3_nbE_3.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "e540bc51-results_account3_nbE.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11f",
-  "configs": [
-   "tsception_ding_ea"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_tsception_ding_ea.pdf",
-   "fig11_heatmap_clip_window_tsception_ding_ea.png"
-  ],
-  "title": "Heatmap clip x finestra, TSception + Euclidean alignment (10-s windows)",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 23.6,
-   "new_mean_pct": 14.4,
-   "by_window_pct": {
-    "seen": [
-     22.9,
-     24.7,
-     23.1
-    ],
-    "new": [
-     14.9,
-     15.2,
-     13.1
-    ]
-   },
-   "best_new_clips": [
-    "Disgust 3",
-    "Neutral 2",
-    "Tenderness 2"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "E"
-   ],
-   "inputs": [
-    "28180021-results_account3_nbE_3.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "e540bc51-results_account3_nbE.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "F11g",
-  "configs": [
-   "reve_base"
-  ],
-  "files": [
-   "fig11_heatmap_clip_window_reve_base.pdf",
-   "fig11_heatmap_clip_window_reve_base.png"
-  ],
-  "title": "Heatmap clip x finestra, REVE",
-  "desc": "Percentuale di finestre classificate correttamente, media sui soggetti, per ognuna delle 28 clip (righe, per categoria) e delle 3 finestre da 10 s (colonne); a sinistra clip viste in training, a destra clip nuove (split_fm_lco, 9 job). Bianco = caso.",
-  "numbers": {
-   "seen_mean_pct": 44.4,
-   "new_mean_pct": 13.1,
-   "by_window_pct": {
-    "seen": [
-     44.7,
-     44.7,
-     43.9
-    ],
-    "new": [
-     12.1,
-     12.9,
-     14.3
-    ]
-   },
-   "best_new_clips": [
-    "Disgust 3",
-    "Disgust 1",
-    "Sadness 1"
-   ]
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "G",
-    "L"
-   ],
-   "inputs": [
-    "11460f02-results_nbG_reve.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "ddd5fed5-results_nbG_reve_5.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMa",
-  "configs": [
-   "de_asym_lr_zsub"
-  ],
-  "files": [
-   "fig_confusion_de_asym_lr_zsub.pdf",
-   "fig_confusion_de_asym_lr_zsub.png"
-  ],
-  "title": "Matrici di confusione, Differential entropy + z-score",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 32.5,
-    "per_class_recall_pct": {
-     "Anger": 30.1,
-     "Disgust": 49.8,
-     "Fear": 31.7,
-     "Sadness": 23.0,
-     "Neutral": 43.8,
-     "Amusement": 39.9,
-     "Inspiration": 15.0,
-     "Joy": 19.1,
-     "Tenderness": 39.9
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 16.3,
-    "per_class_recall_pct": {
-     "Anger": 7.1,
-     "Disgust": 37.9,
-     "Fear": 14.5,
-     "Sadness": 8.6,
-     "Neutral": 29.8,
-     "Amusement": 19.5,
-     "Inspiration": 5.9,
-     "Joy": 6.1,
-     "Tenderness": 17.1
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "A",
-    "D"
-   ],
-   "inputs": [
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMb",
-  "configs": [
-   "tsception_ea"
-  ],
-  "files": [
-   "fig_confusion_tsception_ea.pdf",
-   "fig_confusion_tsception_ea.png"
-  ],
-  "title": "Matrici di confusione, TSception + Euclidean alignment",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 28.1,
-    "per_class_recall_pct": {
-     "Anger": 25.0,
-     "Disgust": 45.0,
-     "Fear": 26.2,
-     "Sadness": 18.5,
-     "Neutral": 30.8,
-     "Amusement": 38.0,
-     "Inspiration": 13.2,
-     "Joy": 18.5,
-     "Tenderness": 38.2
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 14.4,
-    "per_class_recall_pct": {
-     "Anger": 6.6,
-     "Disgust": 32.5,
-     "Fear": 10.1,
-     "Sadness": 7.9,
-     "Neutral": 22.7,
-     "Amusement": 19.8,
-     "Inspiration": 4.2,
-     "Joy": 9.1,
-     "Tenderness": 17.0
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "A",
-    "D"
-   ],
-   "inputs": [
-    "69469c2c-results_account1_nbA_1.zip",
-    "6d21ce9f-results_account1_nbA.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "aead8b57-results_account1_nbA_4.zip",
-    "b1b644ab-results_account1_nbA_3.zip",
-    "c445a764-results_account1_nbA_3.zip",
-    "dd043cc7-results_account1_nbA_2.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMc",
-  "configs": [
-   "cbramod_lora_r2"
-  ],
-  "files": [
-   "fig_confusion_cbramod_lora_r2.pdf",
-   "fig_confusion_cbramod_lora_r2.png"
-  ],
-  "title": "Matrici di confusione, CBraMod (LoRA)",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 69.7,
-    "per_class_recall_pct": {
-     "Anger": 71.2,
-     "Disgust": 68.5,
-     "Fear": 74.5,
-     "Sadness": 51.5,
-     "Neutral": 54.6,
-     "Amusement": 78.8,
-     "Inspiration": 72.2,
-     "Joy": 78.0,
-     "Tenderness": 78.0
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 12.3,
-    "per_class_recall_pct": {
-     "Anger": 13.8,
-     "Disgust": 14.9,
-     "Fear": 9.6,
-     "Sadness": 13.3,
-     "Neutral": 21.5,
-     "Amusement": 13.1,
-     "Inspiration": 7.9,
-     "Joy": 10.8,
-     "Tenderness": 6.1
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "B",
-    "C",
-    "D"
-   ],
-   "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMd",
-  "configs": [
-   "eegnet_lawhern_ea"
-  ],
-  "files": [
-   "fig_confusion_eegnet_lawhern_ea.pdf",
-   "fig_confusion_eegnet_lawhern_ea.png"
-  ],
-  "title": "Matrici di confusione, EEGNet + Euclidean alignment",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 51.5,
-    "per_class_recall_pct": {
-     "Anger": 45.3,
-     "Disgust": 47.4,
-     "Fear": 59.5,
-     "Sadness": 43.8,
-     "Neutral": 41.1,
-     "Amusement": 60.9,
-     "Inspiration": 57.1,
-     "Joy": 52.3,
-     "Tenderness": 55.8
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 11.4,
-    "per_class_recall_pct": {
-     "Anger": 7.1,
-     "Disgust": 17.1,
-     "Fear": 7.9,
-     "Sadness": 15.0,
-     "Neutral": 19.7,
-     "Amusement": 13.8,
-     "Inspiration": 7.6,
-     "Joy": 8.1,
-     "Tenderness": 6.6
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "E"
-   ],
-   "inputs": [
-    "28180021-results_account3_nbE_3.zip",
-    "6df6e247-results_account3_nbE_1.zip",
-    "78082f45-results_account3_nbE_2.zip",
-    "e540bc51-results_account3_nbE.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMe",
-  "configs": [
-   "cbramod_ft_official"
-  ],
-  "files": [
-   "fig_confusion_cbramod_ft_official.pdf",
-   "fig_confusion_cbramod_ft_official.png"
-  ],
-  "title": "Matrici di confusione, CBraMod",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (lnso10_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 73.4,
-    "per_class_recall_pct": {
-     "Anger": 74.9,
-     "Disgust": 71.5,
-     "Fear": 76.2,
-     "Sadness": 59.9,
-     "Neutral": 68.2,
-     "Amusement": 77.8,
-     "Inspiration": 74.2,
-     "Joy": 79.6,
-     "Tenderness": 78.2
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 11.6,
-    "per_class_recall_pct": {
-     "Anger": 11.2,
-     "Disgust": 11.6,
-     "Fear": 7.0,
-     "Sadness": 17.3,
-     "Neutral": 27.9,
-     "Amusement": 11.1,
-     "Inspiration": 6.4,
-     "Joy": 7.2,
-     "Tenderness": 4.4
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "B",
-    "C",
-    "D"
-   ],
-   "inputs": [
-    "032143a5-results_account2_nbB_6.zip",
-    "03319853-results_account2_nbB_5.zip",
-    "0602c72e-results_account2_nbB_2.zip",
-    "0be26af3-results_account3_nbC_2.zip",
-    "2d6d2a81-results_account3_nbC.zip",
-    "6214a785-results_account2_nbB_1.zip",
-    "7fd16747-results_rotation_nbD_3.zip",
-    "c24d3175-results_account2_nbB_3.zip",
-    "f2ceb877-results_account2_nbB.zip",
-    "f892e24a-results_rotation_nbD_2.zip",
-    "fea5b4fd-results_rotation_nbD_1.zip"
-   ],
-   "numbers": "index.json",
-   "code": "08592fb",
-   "date": "2026-12-17"
-  }
- },
- {
-  "id": "CMf",
-  "configs": [
-   "reve_base"
-  ],
-  "files": [
-   "fig_confusion_reve_base.pdf",
-   "fig_confusion_reve_base.png"
-  ],
-  "title": "Matrici di confusione, REVE",
-  "desc": "Matrici di confusione per finestra normalizzate per riga (% delle finestre della classe vera), clip viste a sinistra e clip nuove a destra (split_fm_lco, somma su fold e seed). La diagonale media è la recall media per classe.",
-  "numbers": {
-   "seen": {
-    "diag_mean_pct": 45.1,
-    "per_class_recall_pct": {
-     "Anger": 38.4,
-     "Disgust": 48.0,
-     "Fear": 52.3,
-     "Sadness": 38.5,
-     "Neutral": 32.2,
-     "Amusement": 53.8,
-     "Inspiration": 46.4,
-     "Joy": 47.3,
-     "Tenderness": 48.8
-    }
-   },
-   "unseen": {
-    "diag_mean_pct": 12.6,
-    "per_class_recall_pct": {
-     "Anger": 6.4,
-     "Disgust": 22.5,
-     "Fear": 9.5,
-     "Sadness": 16.3,
-     "Neutral": 14.3,
-     "Amusement": 16.7,
-     "Inspiration": 7.2,
-     "Joy": 11.0,
-     "Tenderness": 9.7
-    }
-   }
-  },
-  "section": "4.3 Memorizzazione dello stimolo",
-  "status": "definitiva",
-  "status_reason": "",
-  "source": {
-   "notebooks": [
-    "G",
-    "L"
-   ],
-   "inputs": [
-    "11460f02-results_nbG_reve.zip",
-    "745d55d4-results_nbL_reve_2.zip",
-    "cdd42114-results_nbG_reve_1.zip",
-    "ddd5fed5-results_nbG_reve_5.zip"
    ],
    "numbers": "index.json",
    "code": "08592fb",

@@ -191,9 +191,31 @@ def window_index(subject, clip) -> np.ndarray:
 F1_SETS = [
     ("23 test subjects (80 for training)", "split_fm_lco",
      ["de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea", "cbramod_ft_official", "reve_base"]),
-    ("All 123 subjects (10 subject folds)", "lnso10_lco", ["de_asym_lr_zsub", "tsception_ea", "cbramod_ft_official",
-                                                          "cbramod_lora_r2", "reve_base"]),
+    ("All 123 subjects (10 subject folds)", "lnso10_lco", ["de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea",
+                                                          "cbramod_ft_official", "cbramod_lora_r2", "reve_base"]),
 ]
+
+
+HIER_SEED, HIER_BOOT = 20261222, 10_000
+
+
+def hier_ci(df, config, protocol, cond, task="emo9"):
+    """Media e IC al 95% con bootstrap gerarchico (fold di soggetti, poi soggetti nel fold) per i protocolli a 10 fold
+    di soggetti: valore per soggetto mediato prima su fold di clip e seed; 10 000 ricampionamenti, seed 20261222
+    (stessa procedura di tools/revisione/f1_dieci_fold.py). Ritorna (media, ic_basso, ic_alto)."""
+    d = df[(df.config == config) & (df.protocol == protocol) & (df.task == task) & (df.variant == "base")
+           & (df.test_condition == cond)]
+    if d.empty:
+        return None
+    d = d.assign(sfold=d.fold // 3 if protocol.endswith("_lco") else d.fold)
+    s = d.groupby(["subject", "sfold"]).ba_win.mean().reset_index()
+    groups = [g.ba_win.values for _, g in s.groupby("sfold")]
+    rng = np.random.default_rng(HIER_SEED)
+    boots = np.empty(HIER_BOOT)
+    for b in range(HIER_BOOT):
+        fs = rng.integers(0, len(groups), len(groups))
+        boots[b] = np.concatenate([groups[f][rng.integers(0, len(groups[f]), len(groups[f]))] for f in fs]).mean()
+    return float(s.ba_win.mean()), float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
 
 
 def fig_seen_vs_new(df, out):
@@ -204,18 +226,28 @@ def fig_seen_vs_new(df, out):
         return None
     fig, axes = plt.subplots(1, len(sets), figsize=(5.4 * len(sets), 0.55 * max(len(s[2]) for s in sets) + 1.6),
                              squeeze=False, gridspec_kw={"wspace": 0.68})
-    nums = {}
+    nums, rows_ci = {}, []
     for ax, (title, proto, cfgs) in zip(axes[0], sets):
         for i, c in enumerate(cfgs[::-1]):
-            ms, hs = mci(subj(df, c, proto, "seen"))
-            mu, hu = mci(subj(df, c, proto, "unseen"))
+            if proto.startswith("lnso10"):          # 10 fold di soggetti: IC dal bootstrap gerarchico
+                ms, sl, sh = hier_ci(df, c, proto, "seen")
+                mu, ul, uh = hier_ci(df, c, proto, "unseen")
+                meth = "hier_boot"
+            else:                                    # 23 soggetti indipendenti: t di Student
+                ms, hs = mci(subj(df, c, proto, "seen"))
+                mu, hu = mci(subj(df, c, proto, "unseen"))
+                sl, sh, ul, uh = ms - hs, ms + hs, mu - hu, mu + hu
+                meth = "t_subjects"
             ax.plot([mu, ms], [i, i], color=GRID, lw=3, zorder=2, solid_capstyle="round")
-            ax.errorbar(ms, i, xerr=hs, fmt="o", color=color(c), ms=8, capsize=0, zorder=3)
-            ax.errorbar(mu, i, xerr=hu, fmt="o", mfc="white", mec=color(c), mew=2, color=color(c), ms=8,
-                        capsize=0, zorder=3)
-            ax.text(ms + hs + 0.012, i, f"{ms:.2f}", va="center", fontsize=8, color=TEXT2)
-            ax.text(min(mu - hu, 1 / 9) - 0.012, i, f"{mu:.2f}", va="center", ha="right", fontsize=8, color=TEXT2)
+            ax.errorbar(ms, i, xerr=[[ms - sl], [sh - ms]], fmt="o", color=color(c), ms=8, capsize=0, zorder=3)
+            ax.errorbar(mu, i, xerr=[[mu - ul], [uh - mu]], fmt="o", mfc="white", mec=color(c), mew=2, color=color(c),
+                        ms=8, capsize=0, zorder=3)
+            ax.text(sh + 0.012, i, f"{ms:.2f}", va="center", fontsize=8, color=TEXT2)
+            ax.text(min(ul, 1 / 9) - 0.012, i, f"{mu:.2f}", va="center", ha="right", fontsize=8, color=TEXT2)
             nums[f"{label(c)} ({proto})"] = {"seen": round(ms, 3), "new": round(mu, 3)}
+            rows_ci += [{"panel": "left" if proto == "split_fm_lco" else "right", "decoder": label(c), "condition": cn,
+                         "n_subjects": int(subj(df, c, proto, cn).size), "mean": m_, "ci_low": l_, "ci_high": h_,
+                         "method": meth} for cn, m_, l_, h_ in (("seen", ms, sl, sh), ("unseen", mu, ul, uh))]
         ax.set_yticks(range(len(cfgs)), [label(c) for c in cfgs[::-1]])
         ax.set_xlim(0.0, max(0.8, ax.get_xlim()[1]))
         ax.grid(axis="y", visible=False)
@@ -230,13 +262,17 @@ def fig_seen_vs_new(df, out):
                ["Seen clips", "Unseen clips", "Chance level (1/9)"], loc="upper center", ncol=3,
                bbox_to_anchor=(xc, 1.06))
     files = _save(fig, out, "fig01_seen_vs_new_clips")
+    pd.DataFrame(rows_ci).to_csv(Path(out) / "fig01_ci_values.csv", index=False)
     return {"id": "F1", "files": files, "title": "Clip viste contro clip nuove per modello",
             "desc": "Protocollo: **leave-clip-out** (`split_fm_lco` a sinistra, 23 soggetti di test; `lnso10_lco` a "
                     "destra, 10 fold sui 123 soggetti). Per ogni modello BA sulle clip viste in training (pieno), "
                     "cioè le 2/3 di clip del fold rimaste in training, e sulle clip nuove (vuoto). Attenzione: il "
                     "valore 'viste' NON è la BA di split FM di F2 (es. REVE 0.449 qui contro 0.420 in F2), perché "
                     "il modello è addestrato su meno clip e valutato solo su quelle. Mostra il rovesciamento: i "
-                    "modelli più accurati sulle clip viste sono i peggiori sulle nuove.", "numbers": nums}
+                    "modelli più accurati sulle clip viste sono i peggiori sulle nuove. Barre: IC al 95% con t di Student sui 23 "
+                    "soggetti a sinistra; a destra bootstrap gerarchico (fold di soggetti, poi soggetti; 10 000 "
+                    "ricampionamenti, seed 20261222), asimmetrico. EEGNet a destra: seed 3407 (notebook R3).",
+            "numbers": nums}
 
 
 # ------------------------------------------------------------------ F2: clip condivise contro clip nuove
@@ -336,7 +372,9 @@ def fig_decomposition(df, out):
     return {"id": "F3", "files": files, "title": "Di cosa è fatta l'accuratezza sopra il caso",
             "desc": "Per modello, in punti di BA sopra il caso: memorizzazione della clip (clip viste con label "
                     "permutate a livello di clip), guadagno emotivo sulle clip viste (label vere meno permutate) "
-                    "e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate.",
+                    "e generalizzazione alle clip nuove. Leave-clip-out su split FM, modelli con run permutate: 10 "
+                    "permutazioni per TSception ed EEGNet (revisione F6), 100 per DE + z-score, 3 per CBraMod LoRA, "
+                    "2 per REVE.",
             "numbers": nums}
 
 
@@ -387,7 +425,8 @@ def fig_highpass(df, out):
     return {"id": "F4", "files": files, "title": "L'impronta lenta: curva del passa-alto e bande",
             "desc": "A sinistra BA su split FM (clip condivise) al crescere della soglia del passa-alto; a destra "
                     "banda piena, solo 0-4 Hz, solo 4-47 Hz e sotto 30 Hz. L'accuratezza dei modelli accurati sta "
-                    "sotto 4 Hz, in gran parte sotto 1 Hz; sopra 30 Hz (EMG) non serve.", "numbers": nums}
+                    "sotto 4 Hz; la caduta è concentrata sotto 1 Hz per CBraMod e REVE, graduale per EEGNet; sopra 30 Hz "
+                    "(EMG) non serve. REVE: bande su 3 seed (0-2), banda piena su 10 seed (42-51).", "numbers": nums}
 
 
 # ------------------------------------------------------------------ F5: distribuzione per soggetto
@@ -724,7 +763,8 @@ def fig_protocol_ladder(df, out):
     return {"id": "F9", "files": files, "title": "Scala dei protocolli di valutazione",
             "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della "
                     "stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con "
-                    "clip nuove (leave-clip-out). 23 soggetti di test.", "numbers": nums}
+                    "clip nuove (leave-clip-out). 23 soggetti di test. REVE incluso (revisione F9, 3 seed); i seed "
+                    "aggiuntivi degli altri modelli arrivano con il notebook R4.", "numbers": nums}
 
 
 def fig_clip_identity(df, out):

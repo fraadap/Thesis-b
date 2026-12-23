@@ -1,6 +1,6 @@
 # Stato del Piano B
 
-Ultimo aggiornamento: 2026-12-01. Code A–L completate (I 147/147). **Esperimenti chiusi**: anche X, Y e Z completati (§2) per completare i confronti (§2).
+Ultimo aggiornamento: 2026-12-23. Code A–L completate (I 147/147), X, Y, Z, W, V, U, T completati. **Revisione del relatore (2026-12)**: §15; i valori della §15 prevalgono sulle sezioni 1–9 dove le contraddicono (inferenza a 10 fold, permutazioni di TSception ed EEGNet).
 
 **Come usare questo file per scrivere la tesi.**
 - Le sezioni 1–9 riportano **solo valori definitivi**, tutti da file in `analysis/finale_2026-11-30/` (stessi input,
@@ -733,6 +733,47 @@ Scala /100; 200 Hz; finestre da 10 s non sovrapposte; ultimi 30 s; mappa delle l
 `all_patch_reps`; poi AMP disattivato (la run ufficiale è in fp32). Non è servito: il Gate 1 è passato con AMP fp16.
 
 ---
+
+## 15. Revisione del relatore (dicembre 2026)
+
+Fonte: `analysis/revisione_2026-12/` (README con la tabella valore attuale → nuovo, CSV, script in `tools/revisione/`);
+notebook `nbR1`–`nbR5` (codice `480f8af`). R4 (F8 b-e, F10) da rieseguire: 27 job self-report falliti (tabella dei voti
+assente, corretto in `e5510b7`).
+
+**Inferenza a 10 fold (F1, G1, G2).** Sostituisce il Wilcoxon sui 123 soggetti: t di Nadeau e Bengio sulle medie per
+fold di soggetti (J = 10, gl 9, n1 = 99.7, n2 = 12.3), IC con bootstrap gerarchico (10 000, seed 20261222), Holm per
+blocco. Clip nuove contro il caso: DE + z-score 0.166 [0.153, 0.179] p 4e-5; TSception 0.145 p 3e-5; REVE 0.132 p 0.003;
+CBraMod LoRA 0.124 p 0.003; **CBraMod 0.116 p 0.22 (non sopra il caso)**; EEGNet + EA 0.118 p 0.08 (non sopra il
+caso). DE + z − TSception +2.1 punti, Holm 0.07 (non significativo); − REVE, − LoRA, − CBraMod significativi (Holm ≤
+0.01). Differenza minima rilevabile 2.2 punti (prima 1.5). Self-report sulle clip nuove: valenza DE + z p 0.063 (non
+significativa), arousal Holm 0.038. Versione a 103 soggetti (senza 81-100): stesse conclusioni, J = 9.
+G1 (Tab. 6.7, 123 soggetti): novità corretta DE + z −1.7 [−2.8, −0.5], p 0.035, Holm 0.071 (prima p 1e-4);
+TSception −0.3 [−2.3, +1.4], p 0.82. G2: Fig. 6.2 a destra con IC gerarchici e EEGNet.
+
+**Coorti (F2), definizione non verificata (1-61 a 250 Hz, 62-123 a 1000 Hz).** Clip viste: coorte 1-61 più accurata
+di 4-13 punti; clip nuove: differenze piccole (DE + z +2.9, REVE +1.6) o nulle.
+
+**Z-score non trasduttivo (F4).** Statistiche solo sulle clip viste: 0.166 → 0.162 (p 0.21), 0.145 → 0.141 (p 0.22):
+il risultato principale non dipende dalle clip nuove. Solo clip neutre: −1.2/−2.0 punti sulle nuove. EA sulle clip
+viste: nessun cambiamento.
+
+**Disgust ed EMG (F5).** Recall di disgust sulle clip nuove (123 soggetti) 36-39% in tutte le varianti (senza
+30-45 Hz, senza bordo, entrambe, controlli casuali); 9 celle su 9 sopra il caso: **non muscolare**.
+
+**Permutazioni (F6).** 10 per TSception ed EEGNet: memorizzazione EEGNet 40.1 punti, **guadagno emotivo EEGNet
++2.2 → +0.1** (non regge); novità corretta EEGNet +1.1 → +0.2, TSception tuned −1.9 → −1.3 (p 0.04).
+
+**Artefatti (F7).** Senza i 7 soggetti: +1.1 punti sulle clip condivise, nulla sulle nuove; clipping ±200 µV:
+nessun effetto.
+
+**EEGNet a 10 fold (F8 a).** Viste 0.623, nuove 0.118 (p 0.08), memorizzazione 49.1 punti.
+
+**REVE (F9).** Stesso soggetto 0.425 (contro 0.420 clip condivise); passa-alto 1/2/4 Hz 0.281/0.238/0.204; solo 0-4 Hz
+0.434; finestra 4 s viste 0.289, nuove 0.116. Figure 4 e 9 con REVE.
+
+**Altri dati.** 13 coppie DASM/RASM; 7 soggetti oltre 2000 µV (sub003, 004, 023, 030, 056, 064 di training; sub120 di
+test); `sr_val_bintr` 0.542/0.519 (DE + z), 0.528/0.520 (TSception 10 s). Deviazione standard tra seed sullo split
+fisso: massimo 0.013 (CBraMod LoRA, REVE).
 
 ## 14. Registro delle sessioni (cronologia)
 
