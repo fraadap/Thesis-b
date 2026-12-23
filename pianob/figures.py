@@ -344,7 +344,7 @@ def fig_decomposition(df, out):
 def fig_highpass(df, out):
     plt = _plt()
     cuts = [(0, "base"), (1, "bp1-47"), (2, "bp2-47"), (4, "bp4-47")]
-    cfgs = ["cbramod_lora_r2", "eegnet_lawhern_ea", "tsception_ea"]
+    cfgs = ["cbramod_lora_r2", "reve_base", "eegnet_lawhern_ea", "tsception_ea"]
     lines = {}
     for c in cfgs:
         pts = [(hz, *mci(s)) for hz, v in cuts if (s := subj(df, c, variant=v)) is not None]
@@ -698,7 +698,7 @@ def fig_confusion(jobs, out, config, protocol):
 
 
 # ------------------------------------------------------------------ figure condizionate a run future
-LADDER_CFGS = ["de_asym_lr_zsub", "tsception_ding_ea", "eegnet_lawhern_ea", "cbramod_ft_official"]
+LADDER_CFGS = ["de_asym_lr_zsub", "tsception_ding_ea", "eegnet_lawhern_ea", "reve_base", "cbramod_ft_official"]
 
 
 def fig_protocol_ladder(df, out):
@@ -729,7 +729,7 @@ def fig_protocol_ladder(df, out):
 
 def fig_clip_identity(df, out):
     plt = _plt()
-    cfgs = [c for c in LADDER_CFGS + ["tsception_ea", "reve_base"] if subj(df, c, task="clip28") is not None]
+    cfgs = [c for c in list(dict.fromkeys(LADDER_CFGS + ["tsception_ea", "reve_base"])) if subj(df, c, task="clip28") is not None]
     if len(cfgs) < 2:
         return None
     fig, ax = plt.subplots(figsize=(5.4, 4.0))

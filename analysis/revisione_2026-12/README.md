@@ -152,3 +152,77 @@ Nel codice e nei metadati non c'è la frequenza di campionamento originale per s
 250 Hz. La divisione 1-61 / 62-123 del prompt (1-based) non si può confermare da qui. Se vale, in numerazione da 0 i
 soggetti di test 100-122 sono tutti nella seconda coorte e il training dello split fisso (0-79) ne contiene 61 della
 prima e 19 della seconda.
+
+## Esecuzioni R1, R2, R3, R5 (R4 da rieseguire)
+
+Zip: `results_nbR1_revisione_cpu_1`, `results_nbR2_revisione_reve_1`, `results_nbR3_revisione_eegnet10_1`,
+`results_nbR5_revisione_permutazioni_1`, codice `480f8af`. Tutti i job delle quattro code completati (nessun fold
+mancante). Analisi: `tools/revisione/r_runs.py`. Confronti appaiati: Wilcoxon sui 23 soggetti, t di Nadeau e Bengio sui
+10 fold. R4 (F8 b-e, F10) ha 27 job self-report falliti (tabella dei voti assente, corretto in `e5510b7`): le sue
+righe non sono usate qui.
+
+### F4. Z-score non trasduttivo (`f4_zscore_non_trasduttivo.csv`)
+
+| Variante | Protocollo, task | Clip nuove: attuale → nuova | Differenza, p |
+|---|---|---|---|
+| zsub_seen | split_fm_lco, 9 classi | 0.145 → 0.141 | −0.4 [−1.2, +0.4], p 0.22 |
+| zsub_seen | lnso10_lco, 9 classi | 0.166 → 0.162 | −0.4 [−0.8, +0.1], p 0.21 |
+| zsub_seen | lnso10_lco, valenza | 0.557 → 0.552 | −0.5, p 0.18 |
+| zsub_neutral | split_fm_lco, 9 classi | 0.145 → 0.133 | −1.2, p 0.52 |
+| zsub_neutral | lnso10_lco, 9 classi | 0.166 → 0.153 | −1.3 [−2.6, −0.1], p 0.10 |
+| zsub_neutral | lnso10_lco, valenza | 0.557 → 0.538 | −2.0, p 0.046 |
+
+Statistiche solo sulle clip viste: risultati invariati (clip viste identiche). Con la sola calibrazione neutra il calo
+sulle clip viste è di 2.8-4.4 punti, sulle nuove di 1.2-2.0. EA stimata sulle clip viste (`easeen`, 3 seed):
+TSception 10 s 0.143 → 0.142, EEGNet 0.115 → 0.115 sulle nuove (p 0.83 e 0.85). F4 (c) causale non eseguita.
+
+### F5. Disgust ed EMG (`f5_disgust_emg.csv`)
+
+Con 123 soggetti, clip nuove: recall di disgust 37.9% (base), 36.7% senza 30-45 Hz, 37.2% senza bordo, 35.8% con
+entrambe; controlli con 8 canali casuali 36.8-39.2% (con e senza banda alta). Classi predette come disgust 9.5-11.5%
+in tutte le varianti. Le 9 celle clip x finestra di disgust restano tutte sopra il caso in ogni variante (media
+35.8-39.3%). BA sulle clip nuove: 0.166 base, 0.157 senza banda alta (p 0.14), 0.163 senza bordo (p 0.61), 0.153
+con entrambe (p 0.038), controlli casuali senza banda alta 0.153-0.156 (p 0.04-0.06). **Il riconoscimento di disgust
+non dipende dalla banda alta né dai canali di bordo**; togliere la banda alta costa circa 1 punto di BA in generale,
+lo stesso con canali casuali. Con 23 soggetti l'andamento è lo stesso (recall 28.5-34.3%). La heatmap di base su
+`split_fm_lco` manca (predizioni del job originale non salvate).
+
+### F6. Permutazioni (`f6_permutazioni.csv`, `fig03_accuracy_decomposition`)
+
+| Modello (leave-clip-out, 23 soggetti) | Permutazioni | BA viste permutate, media (sd tra permutazioni) | Memorizzazione: attuale → nuova | Guadagno emotivo |
+|---|---|---|---|---|
+| TSception 10 s | 2 → 10 | 0.230 (0.018) | 12.0 → 11.9 | +0.2 → +0.4 |
+| EEGNet + EA | 2 → 10 | 0.512 (0.018) | 38.0 → 40.1 | +2.2 → +0.1 |
+| TSception tuned | 5 → 10 | 0.251 (0.016) | 14.2 → 13.9 | −0.6 → −0.4 |
+| DE + z-score | 100 | 0.241 (0.015) | 13.0 | +2.9 |
+| CBraMod LoRA / REVE | 3 / 2 | 0.556 (0.012) / 0.452 (0.029) | 44.5 / 34.1 | +0.3 / −0.3 |
+
+Parità di dati (permutati a parità di dati 2 → 10 per EEGNet, 5 → 10 per TSception tuned): novità corretta EEGNet
++1.1 → +0.2 [−1.3, +1.7] (p 0.94), TSception tuned −1.9 → −1.3 [−2.4, −0.2] (p 0.04). Il guadagno emotivo di EEGNet
+(+2.2, p di Holm 0.045 nel test del 2026-12-14) non regge con 10 permutazioni (+0.1).
+
+### F7. Artefatti (`f7_artefatti.csv`)
+
+Senza i 7 soggetti (22 di test): clip condivise 0.234 → 0.246 (+1.1, p 0.025), viste +0.7 (p 0.04), nuove 0.147 →
+0.145 (p 0.58). Clipping a ±200 µV: nessuna differenza (clip condivise +0.4, p 0.33; nuove −0.5, p 0.17).
+
+### F8 (a). EEGNet + EA a 10 fold (`f8a_eegnet_dieci_fold.csv`)
+
+Clip viste 0.623 [0.577, 0.670]; clip nuove 0.118 [0.110, 0.128], p 0.081 (non sopra il caso), 58% dei soggetti
+sopra il caso. Memorizzazione 49.1 punti (una permutazione), guadagno emotivo +2.1 (p 0.028). Sulle nuove: DE + z
++4.7 (p 2e-4), TSception +2.7 (p 0.003), REVE +1.4 (p 0.034) sopra EEGNet; LoRA e CBraMod non diversi (p 0.39, 0.74).
+
+### F9. REVE (`f9_reve.csv`, `fig04_slow_activity_highpass`, `fig09_protocol_ladder`)
+
+- Soggetto visto (`split_fm_within`, 3 seed): 0.425 (sd tra seed 0.009), contro 0.420 con altri soggetti e clip
+  condivise e 0.128 con clip nuove.
+- Bande (3 seed, clip condivise; banda piena 0.420 su 10 seed): passa-alto 1 Hz 0.281 (−13.9), 2 Hz 0.238 (−18.3),
+  4 Hz 0.204 (−21.6); solo 0-4 Hz 0.434 (+1.4); solo 0-30 Hz 0.412. Filtro applicato nello stesso punto delle bande
+  esistenti (`adapter.trials(band=...)`).
+- Finestra da 4 s (`reve_base_w4`): viste 0.289, nuove 0.116, contro 0.449 e 0.128 a 10 s.
+- `fig09` include REVE; la versione con 3 seed e barre di variabilità attende R4 (F10). Le figure che dipendono da F1
+  non sono state rigenerate.
+
+### F3
+
+`f3_seed_permutazioni.csv` aggiornato con R1, R2, R3, R5 (2022 righe); `f2_coorti.csv` include ora EEGNet a 10 fold.
