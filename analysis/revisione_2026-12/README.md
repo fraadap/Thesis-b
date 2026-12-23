@@ -250,3 +250,65 @@ asimmetriche; pannello sinistro invariato (t di Student). Gli IC delle clip nuov
 quelli delle clip viste differiscono al più di 0.002 (variabilità Monte Carlo del bootstrap). EEGNet + EA aggiunto
 (R3 completo). Clip viste: DE + z 0.323 [0.296, 0.351], TSception 0.281 [0.263, 0.298], EEGNet 0.623 [0.578, 0.669],
 CBraMod 0.732 [0.682, 0.785], LoRA 0.696 [0.646, 0.748], REVE 0.560 [0.519, 0.602].
+
+## Terza parte: H1-H4 (`tools/revisione/h_holm.py`)
+
+### H3. Novità corretta, 23 soggetti, Holm sui cinque decoder (`h3_novita_23.csv`)
+
+| Decoder | Permutazioni a parità di dati | Novità corretta (punti) | p Wilcoxon | p di Holm (5) |
+|---|---|---|---|---|
+| DE + z-score | 50 per estrazione, 2 estrazioni | −1.5 [−3.0, 0.0] | 0.11 | 0.33 |
+| TSception tuned | 10 (prima 5) | −1.3 [−2.4, −0.2] | 0.042 | 0.17 |
+| EEGNet + EA | 10 (prima 2) | +0.2 [−1.3, 1.7] | 0.94 | 0.94 |
+| REVE | 2 | +0.6 [−1.3, 2.3] | 0.34 | 0.69 |
+| CBraMod LoRA | 2 | +2.2 [0.8, 3.7] | 0.0060 | **0.030** |
+
+**Origine dei p in tesi.**
+- 0.008 contro 0.006 (CBraMod LoRA). Stesso test di Wilcoxon bilaterale su gli stessi 23 valori, ma `primary_hypotheses`
+  (ipotesi H3 di `ipotesi_primarie.json`) lo applica ai valori per soggetto arrotondati a 4 decimali da
+  `stim_decomposition` (`np.round(x, 4)`): l'arrotondamento crea pareggi e scipy passa dalla distribuzione esatta
+  all'approssimazione normale (p 0.0078). La scomposizione di `risultati.md` usa i valori non arrotondati (p 0.0060,
+  esatto). Il valore corretto è 0.0060.
+- "Holm p = 0.022" non viene da cinque decoder: è la correzione di Holm sulla famiglia delle ipotesi primarie H1-H4
+  (p 0.212, 4.8e-7, 0.0078, 0.0075). Ordinati: H2 x 4, H4 x 3 = 0.0224, H3 x 2 = 0.0156, che per la monotonia di Holm
+  diventa 0.0224. Quindi 0.022 è il p corretto di H4 ereditato da H3.
+- Con Holm sui cinque decoder e i p esatti, CBraMod LoRA resta l'unico significativo (Holm 0.030).
+
+### H2. Guadagno emotivo, 23 soggetti, 10 permutazioni (`h2_guadagno_23.csv`)
+
+Stesso test del 14 dicembre (Wilcoxon unilaterale > 0, Holm sui sei decoder di Fig. 6.4).
+
+| Decoder | Permutazioni | Guadagno (punti) | p | p di Holm: 14/12 → nuovo |
+|---|---|---|---|---|
+| DE + z-score | 100 | +2.9 [1.5, 4.3] | 0.0017 | 0.010 → 0.010 |
+| EEGNet + EA | 10 | +0.1 [−1.2, 1.3] | 0.31 | 0.045 → 1 |
+| TSception 10 s | 10 | +0.4 | 0.23 | 1 → 1 |
+| TSception tuned | 10 | −0.4 | 0.90 | 1 → 1 |
+| CBraMod LoRA | 3 | +0.3 | 0.34 | 1 → 1 |
+| REVE | 2 | −0.3 | 0.53 | 1 → 1 |
+
+### H1. Famiglie di Holm a 10 fold con EEGNet (`h1_dieci_fold_eegnet.csv`)
+
+Famiglie: 6 decoder contro il caso (clip viste e nuove, separate), 13 coppie appaiate sulle clip nuove (le 8 di F1 più
+EEGNet contro gli altri 5), memorizzazione e guadagno emotivo a 3 decoder (EEGNet: una permutazione, seed 3407).
+
+| Stima | 123 soggetti: p (Holm) | 103 soggetti: p (Holm) |
+|---|---|---|
+| Nuove contro il caso: DE + z / TSception / REVE / LoRA | Holm 2e-4 / 2e-4 / 0.012 / 0.012 | 2e-4 / 2e-4 / 0.012 / 0.022 |
+| Nuove contro il caso: CBraMod / EEGNet | 0.22 / 0.16 | 0.23 / 0.23 |
+| DE + z − TSception / − REVE / − LoRA / − CBraMod | 0.11 / 0.002 / 0.015 / 0.015 | 0.10 / 0.005 / 0.016 / 0.022 |
+| DE + z − EEGNet / TSception − EEGNet / REVE − EEGNet | 0.002 / **0.029** / 0.24 | 0.003 / **0.059** / 0.098 |
+| TSception − REVE, REVE − LoRA, REVE − CBraMod, CBraMod − LoRA, LoRA − EEGNet, CBraMod − EEGNet | tutte ≥ 0.47 | tutte ≥ 0.67 |
+| Memorizzazione DE + z / TSception / EEGNet | 17.0 / 15.7 / 49.1 punti, Holm ≤ 4e-7 | 17.5 / 16.2 / 50.1 |
+| Guadagno DE + z / TSception / EEGNet | 4.2 (5e-6) / 1.3 (**0.056**) / 2.1 (**0.056**) | 4.3 (5e-5) / 1.2 (**0.046**) / 2.5 (**0.027**) |
+
+Con EEGNet nelle famiglie le conclusioni principali sono uguali a 123 e 103 soggetti. Cambiano tre confronti al limite
+di 0.05: TSception − EEGNet (significativo a 123, non a 103) e il guadagno emotivo di TSception ed EEGNet (non
+significativi a 123, significativi a 103). La frase "a 103 soggetti stesse conclusioni" va limitata a questi casi.
+Rispetto a F1 (famiglie a 5 decoder e 8 coppie), il guadagno di TSception passa da Holm 0.031 a 0.056 e DE + z −
+TSception da 0.07 a 0.11.
+
+### H4. Fig. 6.3 con EEGNet (`figures/fig05_*_clips_per_subject`)
+
+EEGNet + EA aggiunto dopo TSception. Clip nuove: 58% dei soggetti sopra il caso (le altre quote invariate: 83, 85,
+72, 60, 54%); clip viste: 100%.

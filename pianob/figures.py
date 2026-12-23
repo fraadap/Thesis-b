@@ -432,7 +432,7 @@ def fig_highpass(df, out):
 # ------------------------------------------------------------------ F5: distribuzione per soggetto
 def fig_per_subject(df, out, cond="unseen"):
     plt = _plt()
-    cfgs = [c for c in ("de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official")
+    cfgs = [c for c in ("de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official")
             if subj(df, c, "lnso10_lco", cond) is not None]
     if not cfgs:
         return None
@@ -891,8 +891,9 @@ THESIS_SECTION = {
 FIG_CONFIGS = {
     "F1": [c for _, _, cs in F1_SETS for c in cs], "F2": F2_CFGS, "F3": [c for c, _ in F3_CFGS],
     "F4": ["cbramod_lora_r2", "eegnet_lawhern_ea", "tsception_ea"],
-    "F5": ["de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official"],
-    "F5_seen": ["de_asym_lr_zsub", "tsception_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official"],
+    "F5": ["de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea", "reve_base", "cbramod_lora_r2", "cbramod_ft_official"],
+    "F5_seen": ["de_asym_lr_zsub", "tsception_ea", "eegnet_lawhern_ea", "reve_base", "cbramod_lora_r2",
+                "cbramod_ft_official"],
     "F6": ["cbramod_ft_official", "cbramod_scratch_ft_warmup", "tsception_ea", "cbramod_lora_r2",
            "cbramod_twophase_pre", "reve_base"],
     "F7": ["cbramod_ft_official", "cbramod_scratch_ft_warmup"],

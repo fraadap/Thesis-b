@@ -768,6 +768,8 @@ nessun effetto.
 
 **EEGNet a 10 fold (F8 a).** Viste 0.623, nuove 0.118 (p 0.08), memorizzazione 49.1 punti.
 
+**Holm e permutazioni (H1-H3, 2026-12-23).** Novità corretta a 23 soggetti con Holm su 5 decoder: solo CBraMod LoRA (+2.2, p 0.006, Holm 0.030); il p 0.008 in tesi viene da valori arrotondati, il "Holm 0.022" dalla famiglia H1-H4. Guadagno emotivo (10 permutazioni): solo DE + z (Holm 0.010), EEGNet Holm 1. Famiglie a 10 fold con EEGNet: TSception − EEGNet Holm 0.029 (123) e 0.059 (103); guadagno TSception ed EEGNet Holm 0.056 a 123, 0.046 e 0.027 a 103. Fig. 6.3 con EEGNet (58% sopra il caso).
+
 **REVE (F9).** Stesso soggetto 0.425 (contro 0.420 clip condivise); passa-alto 1/2/4 Hz 0.281/0.238/0.204; solo 0-4 Hz
 0.434; finestra 4 s viste 0.289, nuove 0.116. Figure 4 e 9 con REVE.
 

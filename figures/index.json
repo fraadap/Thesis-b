@@ -76,7 +76,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -150,7 +150,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -217,7 +217,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -290,7 +290,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -311,6 +311,11 @@
    "TSception + Euclidean alignment": {
     "mean": 0.145,
     "frac_above_chance": 0.854,
+    "n": 123
+   },
+   "EEGNet + Euclidean alignment": {
+    "mean": 0.118,
+    "frac_above_chance": 0.577,
     "n": 123
    },
    "REVE": {
@@ -338,19 +343,21 @@
     "B",
     "C",
     "D",
+    "E",
     "G",
     "L"
    ],
    "inputs": [
     "35f095dd-results_rotation_nbD_3.zip",
     "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
     "94198305-results_account1_nbA_4.zip",
     "a3e02873-results_account2_nbB_6.zip",
     "eccf67db-results_account3_nbC_2.zip",
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -370,6 +377,11 @@
    },
    "TSception + Euclidean alignment": {
     "mean": 0.281,
+    "frac_above_chance": 1.0,
+    "n": 123
+   },
+   "EEGNet + Euclidean alignment": {
+    "mean": 0.623,
     "frac_above_chance": 1.0,
     "n": 123
    },
@@ -398,19 +410,21 @@
     "B",
     "C",
     "D",
+    "E",
     "G",
     "L"
    ],
    "inputs": [
     "35f095dd-results_rotation_nbD_3.zip",
     "3f46cdbe-results_nbG_reve_5.zip",
+    "88d061dd-results_account3_nbE_3.zip",
     "94198305-results_account1_nbA_4.zip",
     "a3e02873-results_account2_nbB_6.zip",
     "eccf67db-results_account3_nbC_2.zip",
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -511,7 +525,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -546,7 +560,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -611,7 +625,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -675,7 +689,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -738,7 +752,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -807,7 +821,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -856,7 +870,7 @@
     "94198305-results_account1_nbA_4.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -907,7 +921,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -960,7 +974,7 @@
     "94198305-results_account1_nbA_4.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1011,7 +1025,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1058,7 +1072,7 @@
     "88d061dd-results_account3_nbE_3.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1105,7 +1119,7 @@
     "88d061dd-results_account3_nbE_3.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1154,7 +1168,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1212,7 +1226,7 @@
     "94198305-results_account1_nbA_4.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1270,7 +1284,7 @@
     "94198305-results_account1_nbA_4.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1330,7 +1344,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1386,7 +1400,7 @@
     "88d061dd-results_account3_nbE_3.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1446,7 +1460,7 @@
     "eccf67db-results_account3_nbC_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
@@ -1504,7 +1518,7 @@
     "ef0a20b9-results_nbL_reve_2.zip"
    ],
    "numbers": "index.json",
-   "code": "1b768ad",
+   "code": "e5cd75f",
    "date": "2026-12-23"
   }
  },
