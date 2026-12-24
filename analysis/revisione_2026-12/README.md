@@ -312,3 +312,60 @@ TSception da 0.07 a 0.11.
 
 EEGNet + EA aggiunto dopo TSception. Clip nuove: 58% dei soggetti sopra il caso (le altre quote invariate: 83, 85,
 72, 60, 54%); clip viste: 100%.
+
+## R4: F8 (b-e) e F10 (`f8_f10_r4.csv`, `tools/revisione/r4_runs.py`)
+
+Zip `results_nbR4_revisione_eegnet_2` (codice `408d5cf`, tabella dei voti costruita dal passo 0 automatico): 96 job
+su 96. Test: Wilcoxon sui 23 soggetti di test, Holm per blocco.
+
+### F8 (b) Canali, EEGNet + EA (Tab. 6.8, clip condivise, 3 seed; controlli: 3 estrazioni, un seed ciascuna)
+
+| Canali e banda | BA | Differenza, p (Holm) |
+|---|---|---|
+| Tutti, banda piena | 0.455 | |
+| Senza gli 8 di bordo | 0.438 | −1.7 punti, p 0.008 (0.033) |
+| Senza 8 casuali | 0.461 | +0.5, p 0.48 |
+| Tutti, 4-30 Hz | 0.299 | −15.6, p < 1e-4 |
+| 4-30 Hz senza bordo | 0.274 | −2.5 rispetto a 4-30 Hz, p 0.013 |
+| 4-30 Hz senza 8 casuali | 0.309 | +1.0, p 0.23 |
+| Effetto del bordo a 4-30 Hz (casuali − bordo) | | +3.5 [2.0, 5.1], p 0.001 (Holm 0.005) |
+
+Come per CBraMod LoRA, il bordo pesa poco a banda piena e un poco di più a 4-30 Hz; la caduta vera viene dal togliere
+l'attività sotto 4 Hz (−15.6 punti).
+
+### F8 (c) Finestra da 4 s (Tab. 6.9)
+
+EEGNet + EA 4 s: viste 0.309 (contro 0.513 a 10 s, −20.4 punti), nuove 0.113 (contro 0.115, p 0.44; contro il caso
+p 0.43).
+
+### F8 (d) Valenza binaria (Tab. 6.11)
+
+Viste 0.699, nuove 0.541 (+4.1 sul caso, p 1e-4, Holm 7e-4). Sulle nuove non differisce da DE + z-score (0.547),
+CBraMod (0.549) o REVE (0.545) (p ≥ 0.45); supera TSception tuned di 2.6 punti (p 0.033, Holm 0.13).
+
+### F8 (e) Self-report (Tab. 6.12)
+
+Valenza riportata 0.552 / 0.497, arousal 0.534 / 0.492, emozione più votata 0.272 / 0.133 (viste / nuove). Sopra il
+caso solo sulle clip viste; sulle nuove p 0.66, 0.78, 0.14.
+
+### F10 Seed aggiuntivi (deviazione standard tra seed)
+
+| Esperimento | Seed | BA | sd tra seed |
+|---|---|---|---|
+| Soggetto visto: EEGNet + EA | 0, 1, 2 | 0.453 | 0.013 |
+| Soggetto visto: TSception 10 s | 0, 1, 2 | 0.296 | 0.011 |
+| Soggetto visto: CBraMod | 3407, 1, 2 | 0.563 | 0.012 |
+| Soggetto visto: REVE (F9) | 0, 1, 2 | 0.425 | 0.009 |
+| CBraMod 4 s, viste / nuove | 3407, 1, 2 | 0.364 / 0.108 | 0.001 / 0.002 |
+| TSception 4 s, viste / nuove | 0, 1, 2 | 0.204 / 0.131 | 0.012 / 0.004 |
+| TSception 2 s, viste / nuove | 0, 1, 2 | 0.185 / 0.128 | 0.012 / 0.005 |
+
+Valori rispetto al seed singolo: soggetto visto EEGNet 0.457 → 0.453, TSception 0.308 → 0.296, CBraMod 0.573 → 0.563;
+finestre CBraMod 4 s 0.362 / 0.110 → 0.364 / 0.108, TSception 4 s 0.214 / 0.135 → 0.204 / 0.131, 2 s 0.195 / 0.130
+→ 0.185 / 0.128. Scala dei protocolli: aver visto il soggetto vale 0.5 punti per CBraMod (prima 1.5), −0.2 per EEGNet
+(prima +0.2), +0.5 per REVE.
+
+### Figure
+
+`fig09_protocol_ladder` (media su 3 seed, barre al 95% sui soggetti) e `fig13_window_length` (3 seed) rigenerate;
+INDEX aggiornato. `f3_seed_permutazioni.csv` ora comprende tutte le code R1-R5 (2068 righe).

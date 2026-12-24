@@ -763,8 +763,8 @@ def fig_protocol_ladder(df, out):
     return {"id": "F9", "files": files, "title": "Scala dei protocolli di valutazione",
             "desc": "BA dello stesso modello con tre protocolli: finestre diverse dello stesso soggetto e della "
                     "stessa clip (entro soggetto), altri soggetti con clip condivise (split FM), altri soggetti con "
-                    "clip nuove (leave-clip-out). 23 soggetti di test. REVE incluso (revisione F9, 3 seed); i seed "
-                    "aggiuntivi degli altri modelli arrivano con il notebook R4.", "numbers": nums}
+                    "clip nuove (leave-clip-out). 23 soggetti di test. Media su 3 seed per tutte le reti "
+                    "(revisione F9 e F10); DE + z-score è deterministico.", "numbers": nums}
 
 
 def fig_clip_identity(df, out):

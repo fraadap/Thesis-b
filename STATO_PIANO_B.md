@@ -737,8 +737,7 @@ Scala /100; 200 Hz; finestre da 10 s non sovrapposte; ultimi 30 s; mappa delle l
 ## 15. Revisione del relatore (dicembre 2026)
 
 Fonte: `analysis/revisione_2026-12/` (README con la tabella valore attuale → nuovo, CSV, script in `tools/revisione/`);
-notebook `nbR1`–`nbR5` (codice `480f8af`). R4 (F8 b-e, F10) da rieseguire: 27 job self-report falliti (tabella dei voti
-assente, corretto in `e5510b7`).
+notebook `nbR1`–`nbR5` (codice `480f8af`). R4 (F8 b-e, F10) completato il 2026-12-24 (codice `408d5cf`).
 
 **Inferenza a 10 fold (F1, G1, G2).** Sostituisce il Wilcoxon sui 123 soggetti: t di Nadeau e Bengio sulle medie per
 fold di soggetti (J = 10, gl 9, n1 = 99.7, n2 = 12.3), IC con bootstrap gerarchico (10 000, seed 20261222), Holm per
@@ -769,6 +768,12 @@ nessun effetto.
 **EEGNet a 10 fold (F8 a).** Viste 0.623, nuove 0.118 (p 0.08), memorizzazione 49.1 punti.
 
 **Holm e permutazioni (H1-H3, 2026-12-23).** Novità corretta a 23 soggetti con Holm su 5 decoder: solo CBraMod LoRA (+2.2, p 0.006, Holm 0.030); il p 0.008 in tesi viene da valori arrotondati, il "Holm 0.022" dalla famiglia H1-H4. Guadagno emotivo (10 permutazioni): solo DE + z (Holm 0.010), EEGNet Holm 1. Famiglie a 10 fold con EEGNet: TSception − EEGNet Holm 0.029 (123) e 0.059 (103); guadagno TSception ed EEGNet Holm 0.056 a 123, 0.046 e 0.027 a 103. Fig. 6.3 con EEGNet (58% sopra il caso).
+
+**R4 (F8 b-e, F10, 2026-12-24).** EEGNet + EA: senza bordo −1.7 punti, 8 casuali +0.5; 4-30 Hz 0.299 (−15.6); a 4-30 Hz
+il bordo costa 3.5 punti più dei casuali (p 0.001). Finestra 4 s: viste 0.309, nuove 0.113. Valenza binaria 0.699 /
+0.541 (sopra il caso, p 1e-4; pari a DE + z, CBraMod, REVE). Self-report: sopra il caso solo sulle viste. Seed aggiuntivi
+(sd tra seed ≤ 0.013): soggetto visto EEGNet 0.453, TSception 0.296, CBraMod 0.563; finestre CBraMod 4 s 0.364 / 0.108,
+TSception 4 s 0.204 / 0.131, 2 s 0.185 / 0.128. Figure 9 e 13 con 3 seed.
 
 **REVE (F9).** Stesso soggetto 0.425 (contro 0.420 clip condivise); passa-alto 1/2/4 Hz 0.281/0.238/0.204; solo 0-4 Hz
 0.434; finestra 4 s viste 0.289, nuove 0.116. Figure 4 e 9 con REVE.
