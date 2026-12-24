@@ -31,6 +31,26 @@ def print_env() -> dict:
     return info
 
 
+def ensure_votes_table(qpath: Path, synthetic: bool = False) -> None:
+    """Se la coda contiene job con label da self-report (sr_*) e la tabella dei voti non è nello stato, esegue il
+    passo 0 prima di avviare i worker (indipendente dal notebook: prima i job fallivano con FileNotFoundError)."""
+    import json
+    from .experiments.queue import DONE_STATUSES, done_status
+    jobs = json.loads(Path(qpath).read_text())
+    jobs = jobs["jobs"] if isinstance(jobs, dict) else jobs
+    done = done_status()
+    todo = [j for j in jobs if str(j.get("task", "")).startswith("sr_")
+            and done.get(j.get("job_id"), {}).get("status") not in DONE_STATUSES]
+    if not todo:
+        return
+    from .selfreport.table import run_step0, selfreport_dir
+    d = selfreport_dir()
+    if (d / "selfreport.csv").exists() or (d / "selfreport.parquet").exists():
+        return
+    banner(f"Tabella dei voti assente: passo 0 per {len(todo)} job self-report")
+    run_step0(synthetic=synthetic)
+
+
 def run_queue(queue: str, gpus: str = "auto", synthetic: bool = False, skip_bench: bool = False,
               cpu_workers: int = 0) -> int:
     """Esegue `python -m pianob.run` in un sottoprocesso mostrando l'output riga per riga."""
@@ -38,6 +58,7 @@ def run_queue(queue: str, gpus: str = "auto", synthetic: bool = False, skip_benc
     qpath = code_root / "queues" / f"{queue}.json"
     assert qpath.exists(), f"coda non trovata: {qpath}"
     check_queue_hpo(qpath)
+    ensure_votes_table(qpath, synthetic)
     cmd = [sys.executable, "-u", "-m", "pianob.run", "--queue", str(qpath), "--gpus", gpus]
     if synthetic:
         cmd.append("--synthetic")
